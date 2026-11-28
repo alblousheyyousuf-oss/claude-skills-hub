@@ -1,0 +1,160 @@
+{
+ "meta": {
+  "title": "Untitled",
+  "fps": 24,
+  "duration": 12,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "seed": 1,
+  "logline": ""
+ },
+ "look": {
+  "mood": "golden_hour",
+  "view_transform": "AgX",
+  "look": "AgX - Punchy",
+  "exposure": 0.0,
+  "motion_blur": 0.5,
+  "fog": true,
+  "grade": "warm_film",
+  "letterbox": 2.39,
+  "grain": 0.02,
+  "vignette": 0.2
+ },
+ "environment": {
+  "kit": "ruins",
+  "area": [
+   [
+    -8,
+    -8
+   ],
+   [
+    16,
+    10
+   ]
+  ],
+  "density": 1.0,
+  "surface": "stone",
+  "acoustics": "ruins_open",
+  "wind": {
+   "dir": [
+    1,
+    0,
+    0
+   ],
+   "strength": 0.4
+  }
+ },
+ "actors": [
+  {
+   "id": "hero",
+   "asset": "builtin:mannequin",
+   "start": [
+    0,
+    0,
+    0
+   ],
+   "heading": 0,
+   "weight": 1.0
+  }
+ ],
+ "props": [],
+ "actions": [
+  {
+   "actor": "hero",
+   "type": "walk",
+   "start": 0.5,
+   "end": 8.0,
+   "path": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0.4
+    ],
+    [
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "actor": "hero",
+   "type": "look_at",
+   "start": 8.0,
+   "end": 12,
+   "target": [
+    10,
+    3,
+    1.5
+   ]
+  }
+ ],
+ "vfx": [
+  {
+   "type": "dust_motes",
+   "at": [
+    3,
+    0,
+    1.5
+   ],
+   "radius": 6
+  }
+ ],
+ "shots": [
+  {
+   "id": "S01",
+   "start": 0,
+   "end": 4,
+   "size": "wide",
+   "subject": "hero",
+   "camera": {
+    "move": "crane_up",
+    "angle": -40
+   }
+  },
+  {
+   "id": "S02",
+   "start": 4,
+   "end": 8,
+   "size": "medium_wide",
+   "subject": "hero",
+   "camera": {
+    "move": "follow",
+    "angle": 160,
+    "height": 1.7
+   }
+  },
+  {
+   "id": "S03",
+   "start": 8,
+   "end": 12,
+   "size": "close",
+   "subject": "hero",
+   "camera": {
+    "move": "push_in",
+    "angle": 30
+   }
+  }
+ ],
+ "audio": {
+  "ambience": [
+   "wind"
+  ],
+  "auto_foley": true,
+  "target_lufs": -16,
+  "dialogue": [],
+  "cues": [],
+  "score": {
+   "style": "dark_drone",
+   "hits": []
+  }
+ },
+ "deliver": {
+  "video": "mp4",
+  "xr": false
+ }
+}

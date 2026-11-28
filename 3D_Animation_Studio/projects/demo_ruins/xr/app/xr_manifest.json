@@ -1,0 +1,223 @@
+{
+ "title": "The Relic (demo)",
+ "fps": 24,
+ "duration": 16,
+ "lights": [
+  {
+   "name": "artifact_light",
+   "type": "POINT",
+   "color": [
+    0.3499999940395355,
+    0.75,
+    1.0
+   ],
+   "energy": 90.0,
+   "pos": [
+    8.25,
+    0.550000011920929,
+    0.6200000047683716
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "parent": "artifact"
+  },
+  {
+   "name": "BurstLight_1",
+   "type": "POINT",
+   "color": [
+    0.3499999940395355,
+    0.75,
+    1.0
+   ],
+   "energy": 0.0,
+   "pos": [
+    8.25,
+    0.550000011920929,
+    0.9200000166893005
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "parent": null
+  },
+  {
+   "name": "SparkLight_1",
+   "type": "POINT",
+   "color": [
+    0.3499999940395355,
+    0.75,
+    1.0
+   ],
+   "energy": 0.0,
+   "pos": [
+    8.25,
+    0.550000011920929,
+    0.6200000047683716
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "parent": null
+  },
+  {
+   "name": "Sun",
+   "type": "SUN",
+   "color": [
+    0.550000011920929,
+    0.6499999761581421,
+    1.0
+   ],
+   "energy": 0.6000000238418579,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dir": [
+    0.7094064950942993,
+    0.4095759391784668,
+    -0.5735764503479004
+   ],
+   "parent": null
+  }
+ ],
+ "particles": [
+  {
+   "type": "rain",
+   "center": [
+    8,
+    1,
+    0
+   ],
+   "radius": 14,
+   "count": 1500,
+   "color": null
+  },
+  {
+   "type": "dust_motes",
+   "center": [
+    8,
+    1,
+    1.5
+   ],
+   "radius": 5,
+   "count": 250,
+   "color": null
+  }
+ ],
+ "audio": [
+  {
+   "sound": "magic_hum",
+   "pos": [
+    8.25,
+    0.550000011920929,
+    0.6200000047683716
+   ],
+   "follow": "artifact",
+   "loop": true,
+   "ref_distance": 1.5
+  },
+  {
+   "sound": "wind",
+   "loop": true,
+   "ambient": true
+  },
+  {
+   "sound": "rain",
+   "loop": true,
+   "ambient": true
+  }
+ ],
+ "interactions": [
+  {
+   "object": "pedestal",
+   "on": "select",
+   "do": "grab"
+  },
+  {
+   "object": "artifact",
+   "on": "select",
+   "do": "surge",
+   "sound": "energy_burst",
+   "color": [
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "object": "hero",
+   "on": "proximity",
+   "radius": 6.0,
+   "do": "play_timeline"
+  },
+  {
+   "object": "giant",
+   "on": "proximity",
+   "radius": 6.0,
+   "do": "play_timeline"
+  }
+ ],
+ "actors": [
+  {
+   "id": "hero",
+   "clip": "hero_act"
+  },
+  {
+   "id": "giant",
+   "clip": "giant_act"
+  }
+ ],
+ "fog": {
+  "color": [
+   0.45,
+   0.5,
+   0.6
+  ],
+  "density": 0.03
+ },
+ "spawn": {
+  "pos": [
+   14.7342,
+   -11.3565,
+   0.0
+  ],
+  "look_at": [
+   1.2,
+   0,
+   1.5
+  ]
+ },
+ "background": [
+  0.012,
+  0.016,
+  0.03
+ ],
+ "lightning": [
+  {
+   "t": 1.6,
+   "pos": [
+    -20.0,
+    38.0,
+    0.0
+   ],
+   "intensity": 0.6
+  },
+  {
+   "t": 13.7,
+   "pos": [
+    19.0,
+    11.0,
+    0.0
+   ],
+   "intensity": 1.2
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "meta": {"title": "The Relic (demo)", "fps": 24, "duration": 16, "resolution": [1920, 1080], "seed": 3, "logline": "A wanderer crosses storm-lit ruins, finds a glowing relic, and wakes something enormous."},
+ "look": {"mood": "night_storm", "view_transform": "AgX", "look": "AgX - Punchy", "exposure": 0.35, "motion_blur": 0.5, "fog": true, "fog_density": 0.01, "grade": "cold_night", "letterbox": 2.39, "grain": 0.035, "vignette": 0.3},
+ "environment": {"kit": "ruins", "area": [[-6, -9], [22, 12]], "density": 1.0, "surface": "stone", "acoustics": "ruins_open", "wind": {"dir": [0.6, 0.8, 0], "strength": 0.6}},
+ "actors": [
+  {"id": "hero", "asset": "builtin:mannequin", "start": [1.2, 0, 0], "heading": 0, "weight": 1.0, "tint": [0.42, 0.36, 0.3]},
+  {"id": "giant", "asset": "builtin:giant", "start": [16.5, 6.5, 0], "heading": -146, "weight": 2.6, "tint": [0.06, 0.06, 0.07], "springs": {"stiffness": 20, "damping": 4}}
+ ],
+ "props": [
+  {"id": "pedestal", "type": "box", "at": [8.25, 0.55, 0.25], "size": 0.5, "color": [0.3, 0.28, 0.25]},
+  {"id": "artifact", "type": "magic_orb", "at": [8.25, 0.55, 0.62], "radius": 0.09, "color": [0.35, 0.75, 1.0], "light": 90, "activate": [11.2]}
+ ],
+ "actions": [
+  {"actor": "hero", "type": "walk", "start": 0.3, "end": 7.8, "path": [[1.2, 0], [4.2, 0.6], [7.55, 0.5]]},
+  {"actor": "hero", "type": "look_at", "start": 5.8, "end": 12.6, "target": "artifact"},
+  {"actor": "hero", "type": "kneel", "start": 7.8, "end": 9.0, "knee": "R"},
+  {"actor": "hero", "type": "pickup", "start": 8.7, "end": 16, "target": "artifact", "hand": "R", "raise": 0.8},
+  {"actor": "hero", "type": "react", "start": 11.25, "end": 12.3, "intensity": 0.9},
+  {"actor": "hero", "type": "stand", "start": 12.3, "end": 13.3},
+  {"actor": "hero", "type": "turn", "start": 13.3, "end": 14.1, "face": "giant"},
+  {"actor": "hero", "type": "look_at", "start": 13.3, "end": 16, "target": "giant"},
+  {"actor": "giant", "type": "idle", "start": 0, "end": 12.6},
+  {"actor": "giant", "type": "walk", "start": 12.6, "end": 16, "path": [[16.5, 6.5], [13.2, 4.2]], "weight": 2.6},
+  {"actor": "giant", "type": "look_at", "start": 12.6, "end": 16, "target": "hero"}
+ ],
+ "vfx": [
+  {"type": "rain", "radius": 14, "count": 2500, "at": [8, 1, 0]},
+  {"type": "dust_motes", "at": [8, 1, 1.5], "radius": 5, "count": 250, "glow": 1.0},
+  {"type": "lightning", "t": 1.6, "from": [-25, 40, 45], "to": [-20, 38, 0], "intensity": 0.6},
+  {"type": "lightning", "t": 13.7, "from": [22, 14, 40], "to": [19, 11, 0], "intensity": 1.2}
+ ],
+ "shots": [
+  {"id": "S01", "start": 0, "end": 3.5, "size": "extreme_wide", "subject": "hero", "camera": {"move": "crane_up", "angle": -40, "rise": 2.5}},
+  {"id": "S02", "start": 3.5, "end": 6.5, "size": "medium_wide", "subject": "hero", "camera": {"move": "follow", "angle": 172, "lag": 0.1, "height": 1.7}},
+  {"id": "S03", "start": 6.5, "end": 8.5, "size": "insert", "subject": "artifact", "subject_height": 0.9, "camera": {"move": "dolly_in", "angle": -80, "height": 0.75, "from": 1.5}},
+  {"id": "S04", "start": 8.5, "end": 11.0, "size": "medium", "subject": "hero", "camera": {"move": "orbit", "from_angle": 35, "to_angle": 75}, "lighting": {"key": 150, "rim": 420, "fill": 30}},
+  {"id": "S05", "start": 11.0, "end": 12.4, "size": "close", "subject": "hero", "camera": {"move": "handheld", "angle": 60, "shake": 0.15}, "lighting": {"key": 130, "rim": 400, "fill": 25}},
+  {"id": "S06", "start": 12.4, "end": 16, "size": "wide", "subjects": ["hero", "giant"], "camera": {"move": "pan", "pos": [8.5, -5.6, 0.5], "lens": 24}}
+ ],
+ "audio": {"music": null, "ambience": ["wind", "rain"], "auto_foley": true, "target_lufs": -16, "dialogue": [{"t": 12.9, "text": "What... are you?", "file": "audio/src/line01.wav", "actor": "hero", "fx": "cleanup", "gain_db": -2}], "score": {"style": "dark_drone", "hits": [11.2, 13.7]}, "cues": [{"t": 14.3, "gen": "creature_roar", "params": {"dur": 2.4, "size": 2.2}, "actor": "giant", "gain_db": 0, "voice_fx": "giant"}]},
+ "deliver": {"video": "mp4", "xr": true}
+}

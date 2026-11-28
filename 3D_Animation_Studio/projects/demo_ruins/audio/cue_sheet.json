@@ -1,0 +1,590 @@
+[
+{
+"t": 0.0,
+"frame": 1,
+"gen": "magic_hum",
+"bus": "sfx",
+"gain_db": -30.6,
+"az_deg": -8,
+"dist": 13.6
+},
+{
+"t": 1.25,
+"frame": 31,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -25.5,
+"az_deg": 13,
+"dist": 18.9
+},
+{
+"t": 1.2,
+"frame": 30,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -41.5,
+"az_deg": 13,
+"dist": 18.8
+},
+{
+"t": 1.6,
+"frame": 39,
+"gen": "lightning_crack",
+"bus": "sfx",
+"gain_db": -0.4,
+"az_deg": 0,
+"dist": 62.6
+},
+{
+"t": 1.725,
+"frame": 42,
+"gen": "thunder",
+"bus": "sfx",
+"gain_db": -3.0,
+"az_deg": 0,
+"dist": 62.9
+},
+{
+"t": 1.875,
+"frame": 46,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -26.1,
+"az_deg": 13,
+"dist": 20.3
+},
+{
+"t": 1.825,
+"frame": 45,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -42.1,
+"az_deg": 12,
+"dist": 20.2
+},
+{
+"t": 2.292,
+"frame": 56,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -26.4,
+"az_deg": 13,
+"dist": 20.9
+},
+{
+"t": 2.242,
+"frame": 55,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -42.3,
+"az_deg": 13,
+"dist": 20.8
+},
+{
+"t": 2.708,
+"frame": 66,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -26.6,
+"az_deg": 13,
+"dist": 21.5
+},
+{
+"t": 2.658,
+"frame": 65,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -42.6,
+"az_deg": 12,
+"dist": 21.5
+},
+{
+"t": 3.125,
+"frame": 76,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -26.7,
+"az_deg": 13,
+"dist": 21.6
+},
+{
+"t": 3.075,
+"frame": 75,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -42.7,
+"az_deg": 13,
+"dist": 21.6
+},
+{
+"t": 3.542,
+"frame": 86,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -13.3,
+"az_deg": 0,
+"dist": 4.7
+},
+{
+"t": 3.492,
+"frame": 85,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -29.3,
+"az_deg": 0,
+"dist": 4.7
+},
+{
+"t": 3.958,
+"frame": 96,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -13.8,
+"az_deg": -2,
+"dist": 4.9
+},
+{
+"t": 3.908,
+"frame": 95,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -29.9,
+"az_deg": -2,
+"dist": 4.9
+},
+{
+"t": 4.375,
+"frame": 106,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -13.9,
+"az_deg": 0,
+"dist": 5.0
+},
+{
+"t": 4.325,
+"frame": 105,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -30.0,
+"az_deg": 0,
+"dist": 5.0
+},
+{
+"t": 4.792,
+"frame": 116,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -14.0,
+"az_deg": -2,
+"dist": 5.0
+},
+{
+"t": 4.742,
+"frame": 115,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -30.1,
+"az_deg": -2,
+"dist": 5.1
+},
+{
+"t": 5.208,
+"frame": 126,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -14.0,
+"az_deg": 0,
+"dist": 5.0
+},
+{
+"t": 5.158,
+"frame": 125,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -30.1,
+"az_deg": 0,
+"dist": 5.1
+},
+{
+"t": 5.625,
+"frame": 136,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -14.0,
+"az_deg": -2,
+"dist": 5.0
+},
+{
+"t": 5.575,
+"frame": 135,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -30.1,
+"az_deg": -2,
+"dist": 5.1
+},
+{
+"t": 6.042,
+"frame": 146,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -14.0,
+"az_deg": 0,
+"dist": 5.0
+},
+{
+"t": 5.992,
+"frame": 145,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -30.0,
+"az_deg": 0,
+"dist": 5.1
+},
+{
+"t": 6.583,
+"frame": 159,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -13.2,
+"az_deg": 4,
+"dist": 4.6
+},
+{
+"t": 6.533,
+"frame": 158,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -29.2,
+"az_deg": 4,
+"dist": 4.6
+},
+{
+"t": 7.708,
+"frame": 186,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -11.4,
+"az_deg": 2,
+"dist": 3.7
+},
+{
+"t": 7.658,
+"frame": 185,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -27.5,
+"az_deg": 2,
+"dist": 3.7
+},
+{
+"t": 8.75,
+"frame": 211,
+"gen": "impact",
+"bus": "foley",
+"gain_db": -13.9,
+"az_deg": -9,
+"dist": 3.1
+},
+{
+"t": 8.45,
+"frame": 204,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -19.4,
+"az_deg": 3,
+"dist": 3.7
+},
+{
+"t": 9.308,
+"frame": 224,
+"gen": "scrape",
+"bus": "foley",
+"gain_db": -14.6,
+"az_deg": 5,
+"dist": 2.1
+},
+{
+"t": 9.158,
+"frame": 221,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -18.5,
+"az_deg": 5,
+"dist": 2.1
+},
+{
+"t": 11.2,
+"frame": 270,
+"gen": "sparks_sizzle",
+"bus": "sfx",
+"gain_db": -14.0,
+"az_deg": 19,
+"dist": 1.5
+},
+{
+"t": 11.2,
+"frame": 270,
+"gen": "energy_burst",
+"bus": "sfx",
+"gain_db": -2.0,
+"az_deg": 19,
+"dist": 1.5
+},
+{
+"t": 11.25,
+"frame": 271,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -10.0,
+"az_deg": 0,
+"dist": 0.0
+},
+{
+"t": 11.25,
+"frame": 271,
+"gen": "whoosh",
+"bus": "foley",
+"gain_db": -16.0,
+"az_deg": 0,
+"dist": 0.0
+},
+{
+"t": 13.333,
+"frame": 321,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -22.8,
+"az_deg": -11,
+"dist": 13.8
+},
+{
+"t": 13.283,
+"frame": 320,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -38.8,
+"az_deg": -11,
+"dist": 13.8
+},
+{
+"t": 13.7,
+"frame": 330,
+"gen": "lightning_crack",
+"bus": "sfx",
+"gain_db": 0.0,
+"az_deg": -13,
+"dist": 19.6
+},
+{
+"t": 13.75,
+"frame": 331,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -15.9,
+"az_deg": 29,
+"dist": 6.3
+},
+{
+"t": 13.7,
+"frame": 330,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -31.9,
+"az_deg": 30,
+"dist": 6.3
+},
+{
+"t": 13.764,
+"frame": 331,
+"gen": "thunder",
+"bus": "sfx",
+"gain_db": -3.0,
+"az_deg": -13,
+"dist": 19.6
+},
+{
+"t": 13.792,
+"frame": 332,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -22.2,
+"az_deg": -12,
+"dist": 13.0
+},
+{
+"t": 13.742,
+"frame": 331,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -38.2,
+"az_deg": -12,
+"dist": 13.0
+},
+{
+"t": 14.042,
+"frame": 338,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -15.7,
+"az_deg": 28,
+"dist": 6.1
+},
+{
+"t": 13.992,
+"frame": 337,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -31.7,
+"az_deg": 28,
+"dist": 6.1
+},
+{
+"t": 14.208,
+"frame": 342,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -21.8,
+"az_deg": -11,
+"dist": 12.4
+},
+{
+"t": 14.158,
+"frame": 341,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -37.8,
+"az_deg": -11,
+"dist": 12.4
+},
+{
+"t": 14.625,
+"frame": 352,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -21.2,
+"az_deg": -12,
+"dist": 11.5
+},
+{
+"t": 14.575,
+"frame": 351,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -37.2,
+"az_deg": -12,
+"dist": 11.5
+},
+{
+"t": 15.042,
+"frame": 362,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -20.8,
+"az_deg": -10,
+"dist": 11.0
+},
+{
+"t": 14.992,
+"frame": 361,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -36.8,
+"az_deg": -10,
+"dist": 11.0
+},
+{
+"t": 15.875,
+"frame": 382,
+"gen": "footstep",
+"bus": "foley",
+"gain_db": -20.6,
+"az_deg": -13,
+"dist": 10.8
+},
+{
+"t": 15.825,
+"frame": 381,
+"gen": "cloth",
+"bus": "foley",
+"gain_db": -36.6,
+"az_deg": -13,
+"dist": 10.8
+},
+{
+"t": 12.9,
+"frame": 311,
+"gen": "dialogue",
+"bus": "dialogue",
+"gain_db": -8.4,
+"az_deg": 29,
+"dist": 6.3
+},
+{
+"t": 14.3,
+"frame": 344,
+"gen": "creature_roar",
+"bus": "sfx",
+"gain_db": -6.6,
+"az_deg": -12,
+"dist": 12.8
+},
+{
+"t": 0,
+"gen": "wind",
+"bus": "ambience",
+"gain_db": -6
+},
+{
+"t": 0,
+"gen": "rain",
+"bus": "ambience",
+"gain_db": -6
+},
+{
+"t": 0.0,
+"frame": 1,
+"gen": "drone",
+"bus": "music",
+"gain_db": -10.0,
+"az_deg": 0,
+"dist": 0.0
+},
+{
+"t": 9.6,
+"frame": 231,
+"gen": "riser",
+"bus": "music",
+"gain_db": -12.0,
+"az_deg": 0,
+"dist": 0.0
+},
+{
+"t": 11.2,
+"frame": 270,
+"gen": "braam",
+"bus": "music",
+"gain_db": -4.0,
+"az_deg": 0,
+"dist": 0.0
+},
+{
+"t": 12.1,
+"frame": 291,
+"gen": "riser",
+"bus": "music",
+"gain_db": -12.0,
+"az_deg": 0,
+"dist": 0.0
+},
+{
+"t": 13.7,
+"frame": 330,
+"gen": "braam",
+"bus": "music",
+"gain_db": -4.0,
+"az_deg": 0,
+"dist": 0.0
+}
+]

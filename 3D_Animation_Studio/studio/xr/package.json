@@ -1,0 +1,10 @@
+{
+  "name": "studio-xr-tools",
+  "private": true,
+  "description": "Local WebXR tooling for 3D Animation Studio (three.js runtime, IWER emulator for headless tests, glTF-Transform optimizer)",
+  "dependencies": {
+    "three": "0.187.0",
+    "iwer": "2.8.0",
+    "@gltf-transform/cli": "4.5.1"
+  }
+}

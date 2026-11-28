@@ -1,0 +1,74 @@
+{
+ "project": "demo_ruins",
+ "stage": "qc",
+ "stages": {
+  "build": {
+   "at": "2026-11-28 03:16:44",
+   "hash": "e3f9813a61e9f6d6",
+   "frames": 384,
+   "shots": 6
+  },
+  "qc": {
+   "at": "2026-11-28 03:23:26",
+   "verdict": "WARN"
+  },
+  "audio": {
+   "at": "2026-11-28 03:16:58",
+   "mix_stereo.wav": {
+    "lufs": -16.0,
+    "true_peak_db": -1.2
+   },
+   "mix_binaural.wav": {
+    "lufs": -16.0,
+    "true_peak_db": -1.1
+   },
+   "mix_51.wav": {
+    "lufs": -18.5,
+    "true_peak_db": -2.2
+   },
+   "mix_foa_ambix.wav": {
+    "lufs": -17.0,
+    "true_peak_db": -0.6
+   }
+  },
+  "xr": {
+   "at": "2026-11-28 03:20:17",
+   "app": "/home/user/claude-skills-hub/3D_Animation_Studio/projects/demo_ruins/xr/app/index.html",
+   "glb_mb": 0.32,
+   "raw_mb": 1.77,
+   "tris": 23436,
+   "draw_calls": 10,
+   "three_modules": 7,
+   "sounds": [
+    "energy_burst",
+    "magic_hum",
+    "rain",
+    "thunder",
+    "wind"
+   ],
+   "removed": {
+    "cameras": 6,
+    "shot_lights": 18,
+    "volumes": 2,
+    "particles": 4
+   },
+   "merged": 50,
+   "budget": "OK",
+   "test": {
+    "error": "ltResolve (node:internal/modules/esm/resolve:989:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {\n  code: 'ERR_MODULE_NOT_FOUND'\n}\n\nNode.js v22.23.5\n"
+   }
+  },
+  "preview_animatic": {
+   "at": "2026-11-28 03:23:20",
+   "sec_per_frame": null,
+   "resolution": [
+    480,
+    201
+   ]
+  }
+ },
+ "decisions": [],
+ "tasks": [],
+ "notes": [],
+ "updated": "2026-11-28 03:23:26"
+}

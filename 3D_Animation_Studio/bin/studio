@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# studio — 3D Animation Studio CLI launcher (resolves its own install location; no PATH edits needed inside the repo)
+HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+export STUDIO_HOME="${STUDIO_HOME:-$HERE}"
+cd "$STUDIO_HOME" 2>/dev/null && exec "${STUDIO_PYTHON:-python3}" -m studio "$@"

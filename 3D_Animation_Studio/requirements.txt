@@ -1,0 +1,9 @@
+# core (required)
+numpy>=2.0
+scipy>=1.13
+soundfile>=0.12
+pillow>=10
+# Blender: either this wheel (Python 3.13 only) or a Blender 5.x binary via BLENDER=/path/to/blender
+bpy==5.3.0
+# optional
+opencv-python-headless

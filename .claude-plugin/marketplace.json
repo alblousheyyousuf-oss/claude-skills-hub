@@ -1,0 +1,11 @@
+{
+  "name": "claude-skills-hub",
+  "owner": { "name": "claude-skills-hub" },
+  "plugins": [
+    {
+      "name": "3d-animation-studio",
+      "source": "./3D_Animation_Studio",
+      "description": "Cinematic 3D animation, VFX, audio and WebXR production studio (skills + studio CLI)."
+    }
+  ]
+}

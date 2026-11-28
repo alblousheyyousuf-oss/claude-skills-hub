@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio XR</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #07080b; overflow: hidden; font: 13px system-ui, sans-serif; }
+  #hud { position: fixed; left: 10px; top: 10px; color: #cde; background: #000a; padding: 4px 8px; border-radius: 4px; pointer-events: none; }
+  #help { position: fixed; left: 10px; bottom: 10px; color: #9ab; max-width: 520px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="hud">loading…</div>
+<div id="help">VR: left stick move · right stick snap-turn · point + trigger on floor to teleport · trigger on glowing objects to interact · grip to grab.
+Desktop: click to look, WASD to move, click objects to interact, H toggles this HUD.</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

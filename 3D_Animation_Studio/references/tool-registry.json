@@ -1,0 +1,364 @@
+{
+ "tools": [
+  {
+   "name": "Blender bpy 5.3 (PyPI)",
+   "status": "adopted",
+   "use": "headless Blender engine: build, animate, simulate, render, export",
+   "link": "https://pypi.org/project/bpy/",
+   "license": "GPL-3.0",
+   "note": "py3.13 wheel; Cycles CPU+Workbench work headless; EEVEE needs EGL (Mesa llvmpipe works, slow)",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "FFmpeg 6.1",
+   "status": "adopted",
+   "use": "encode/mux, LUT grading, grain, loudness filters",
+   "link": "https://ffmpeg.org",
+   "license": "LGPL/GPL",
+   "note": "has loudnorm, ebur128, sofalizer, arnndn, rubberband filters",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Rubber Band CLI",
+   "status": "adopted",
+   "use": "pitch/time/formant-preserving shifts (voice presets)",
+   "link": "https://breakfastquay.com/rubberband/",
+   "license": "GPL-2.0",
+   "note": "apt rubberband-cli",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "SoX",
+   "status": "adopted-optional",
+   "use": "audio utility (not required by pipeline)",
+   "link": "https://sourceforge.net/projects/sox/",
+   "license": "GPL/LGPL",
+   "note": "",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "numpy/scipy/soundfile",
+   "status": "adopted",
+   "use": "DSP core, synthesis, BS.1770 loudness",
+   "link": "https://scipy.org",
+   "license": "BSD",
+   "note": "",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Pillow / OpenCV-headless",
+   "status": "adopted",
+   "use": "contact sheets, image QC",
+   "link": "https://python-pillow.org",
+   "license": "HPND/Apache-2.0",
+   "note": "",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "pedalboard (Spotify)",
+   "status": "installed-optional",
+   "use": "alt. high-quality FX (not required)",
+   "link": "https://github.com/spotify/pedalboard",
+   "license": "GPL-3.0",
+   "note": "kept optional to avoid GPL coupling in core",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "espeak-ng",
+   "status": "adopted-optional",
+   "use": "scratch TTS for timing",
+   "link": "https://github.com/espeak-ng/espeak-ng",
+   "license": "GPL-3.0",
+   "note": "robotic; not for finals",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "three.js 0.187",
+   "status": "adopted",
+   "use": "WebXR runtime (vendored subset into each app)",
+   "link": "https://threejs.org",
+   "license": "MIT",
+   "note": "",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "IWER 2.8 (Meta)",
+   "status": "adopted",
+   "use": "WebXR emulation for headless tests (forceInstall in headless Chromium)",
+   "link": "https://github.com/meta-quest/immersive-web-emulation-runtime",
+   "license": "MIT",
+   "note": "",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "glTF-Transform CLI 4.5",
+   "status": "adopted",
+   "use": "GLB optimize: meshopt, WebP, resample",
+   "link": "https://gltf-transform.dev",
+   "license": "MIT",
+   "note": "keep --join/--flatten false to preserve names",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Playwright + Chromium",
+   "status": "adopted",
+   "use": "headless WebXR tests, screenshots",
+   "link": "https://playwright.dev",
+   "license": "Apache-2.0",
+   "note": "pre-installed; use createRequire from ESM",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "EL4CTEO/blender-skills",
+   "status": "vendored",
+   "use": "deep Blender workflows (baking, LODs, cloth, hair, sims, rigging)",
+   "link": "https://github.com/EL4CTEO/blender-skills",
+   "license": "MIT",
+   "note": "some scripts use pre-5.0 action.fcurves",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "CoplayDev/unity-mcp",
+   "status": "vendored",
+   "use": "drive Unity editor (Quest/OpenXR route)",
+   "link": "https://github.com/CoplayDev/unity-mcp",
+   "license": "MIT",
+   "note": "",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "gomesgustavoo/vr-dev-skills",
+   "status": "vendored",
+   "use": "Quest build/deploy, Horizon OS MCP",
+   "link": "https://github.com/gomesgustavoo/vr-dev-skills",
+   "license": "MIT",
+   "note": "",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "kanaworksai-hue/effekseer-vfx-skill",
+   "status": "vendored",
+   "use": "VFX review rubric scoring",
+   "link": "https://github.com/kanaworksai-hue/effekseer-vfx-skill",
+   "license": "MIT",
+   "note": "",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "egorfedorov/claude-context-optimizer",
+   "status": "vendored",
+   "use": "context hygiene helpers",
+   "link": "https://github.com/egorfedorov/claude-context-optimizer",
+   "license": "MIT",
+   "note": "",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "ahujasid/blender-mcp (mcp-for-blender)",
+   "status": "linked",
+   "use": "live Blender GUI control from Claude Desktop/Code",
+   "link": "https://github.com/ahujasid/blender-mcp",
+   "license": "MIT",
+   "note": "needs a desktop Blender; studio CLI covers headless needs; useful for interactive tweaking on user PC",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "ChiR24/Unreal_mcp",
+   "status": "linked",
+   "use": "Unreal editor control incl. Sequencer tools",
+   "link": "https://github.com/ChiR24/unreal_mcp",
+   "license": "see repo",
+   "note": "UE 5.0-5.6; evaluate before install",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "runreal/unreal-mcp",
+   "status": "linked",
+   "use": "Unreal Python remote execution MCP",
+   "link": "https://github.com/runreal/unreal-mcp",
+   "license": "see repo",
+   "note": "",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Epic built-in Unreal MCP",
+   "status": "unverified",
+   "use": "engine-native MCP (reported for recent UE)",
+   "link": "https://dev.epicgames.com",
+   "license": "Epic EULA",
+   "note": "third-party report only",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "FreeMoCap",
+   "status": "linked",
+   "use": "markerless multi-webcam mocap -> Blender",
+   "link": "https://github.com/freemocap/freemocap",
+   "license": "AGPL-3.0",
+   "note": "GPU/CUDA heavy",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "GVHMR / WHAM (via ComfyUI-MotionCapture)",
+   "status": "linked",
+   "use": "monocular video -> SMPL -> BVH",
+   "link": "https://github.com/PozzettiAndrea/ComfyUI-MotionCapture",
+   "license": "varies; SMPL licence",
+   "note": "research licences; GPU",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "CMU Motion Capture Database",
+   "status": "linked",
+   "use": "free BVH mocap source",
+   "link": "http://mocap.cs.cmu.edu",
+   "license": "free use",
+   "note": "widely converted to BVH",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Mixamo",
+   "status": "linked",
+   "use": "auto-rig + animation library (FBX)",
+   "link": "https://www.mixamo.com",
+   "license": "Adobe terms",
+   "note": "manual web upload",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Bandai Namco Research Motiondataset",
+   "status": "linked",
+   "use": "stylised mocap BVH",
+   "link": "https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset",
+   "license": "CC BY-NC 4.0",
+   "note": "non-commercial",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Rhubarb Lip Sync",
+   "status": "linked",
+   "use": "phoneme visemes from audio",
+   "link": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+   "license": "MIT",
+   "note": "optional binary; studio has amplitude fallback",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Kokoro-82M TTS",
+   "status": "linked",
+   "use": "high-quality open TTS",
+   "link": "https://github.com/hexgrad/kokoro",
+   "license": "Apache-2.0",
+   "note": "needs torch (~2 GB)",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Piper TTS",
+   "status": "linked",
+   "use": "fast local TTS",
+   "link": "https://github.com/OHF-Voice/piper1-gpl",
+   "license": "GPL-3.0 (new) / MIT (archived)",
+   "note": "check each voice licence",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Coqui XTTS-v2",
+   "status": "rejected",
+   "use": "voice cloning TTS",
+   "link": "https://github.com/coqui-ai/TTS",
+   "license": "CPML non-commercial weights",
+   "note": "licence + consent risk",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Freesound API",
+   "status": "linked",
+   "use": "CC sound library search",
+   "link": "https://freesound.org/docs/api/",
+   "license": "CC0/CC-BY/CC-BY-NC per sound",
+   "note": "track attribution per file",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Sonniss GDC bundles",
+   "status": "linked",
+   "use": "royalty-free pro SFX",
+   "link": "https://sonniss.com/gameaudiogdc",
+   "license": "royalty-free",
+   "note": "manual download",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "BBC Sound Effects",
+   "status": "linked",
+   "use": "huge SFX archive",
+   "link": "https://sound-effects.bbcrewind.co.uk",
+   "license": "RemArc: non-commercial",
+   "note": "",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Flamenco / SheepIt",
+   "status": "linked",
+   "use": "render farm options",
+   "link": "https://flamenco.blender.org",
+   "license": "GPL",
+   "note": "for long finals",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "rtk (Rust Token Killer)",
+   "status": "linked",
+   "use": "shell output filtering hook",
+   "link": "https://github.com/rtk-ai/rtk",
+   "license": "see repo",
+   "note": "only filters Bash; studio CLI already prints compact output",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "ccusage",
+   "status": "linked",
+   "use": "token usage analytics",
+   "link": "https://github.com/ryoppippi/ccusage",
+   "license": "MIT",
+   "note": "complements session_cost.py",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "KINGSTAR-OMEGA/claude-token-optimizer",
+   "status": "rejected-default",
+   "use": "always-on rules",
+   "link": "(vendored under _optional)",
+   "license": "MIT",
+   "note": "conflicts with normal tool use",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Mantaflow (built-in)",
+   "status": "adopted",
+   "use": "smoke/fire sims (optional, slow on CPU)",
+   "link": "https://docs.blender.org",
+   "license": "GPL",
+   "note": "",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Bullet rigid bodies (built-in)",
+   "status": "adopted",
+   "use": "fracture/destruction, baked to keys",
+   "link": "https://docs.blender.org",
+   "license": "zlib/GPL",
+   "note": "",
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "FLIP Fluids addon",
+   "status": "linked",
+   "use": "production liquids",
+   "link": "https://flipfluids.com",
+   "license": "GPL (paid distribution)",
+   "note": "not automated",
+   "checked": "2026-11-28"
+  }
+ ]
+}
