@@ -6,7 +6,7 @@
 "bus": "sfx",
 "gain_db": -30.6,
 "az_deg": -8,
-"dist": 13.6
+"dist": 13.5
 },
 {
 "t": 1.25,
@@ -15,14 +15,14 @@
 "bus": "foley",
 "gain_db": -25.5,
 "az_deg": 13,
-"dist": 18.9
+"dist": 18.8
 },
 {
 "t": 1.2,
 "frame": 30,
 "gen": "cloth",
 "bus": "foley",
-"gain_db": -41.5,
+"gain_db": -41.4,
 "az_deg": 13,
 "dist": 18.8
 },
@@ -51,7 +51,7 @@
 "bus": "foley",
 "gain_db": -26.1,
 "az_deg": 13,
-"dist": 20.3
+"dist": 20.2
 },
 {
 "t": 1.825,
@@ -60,16 +60,16 @@
 "bus": "foley",
 "gain_db": -42.1,
 "az_deg": 12,
-"dist": 20.2
+"dist": 20.1
 },
 {
 "t": 2.292,
 "frame": 56,
 "gen": "footstep",
 "bus": "foley",
-"gain_db": -26.4,
+"gain_db": -26.3,
 "az_deg": 13,
-"dist": 20.9
+"dist": 20.8
 },
 {
 "t": 2.242,
@@ -78,7 +78,7 @@
 "bus": "foley",
 "gain_db": -42.3,
 "az_deg": 13,
-"dist": 20.8
+"dist": 20.7
 },
 {
 "t": 2.708,
@@ -96,7 +96,7 @@
 "bus": "foley",
 "gain_db": -42.6,
 "az_deg": 12,
-"dist": 21.5
+"dist": 21.4
 },
 {
 "t": 3.125,
@@ -319,9 +319,9 @@
 "frame": 270,
 "gen": "sparks_sizzle",
 "bus": "sfx",
-"gain_db": -14.0,
-"az_deg": 19,
-"dist": 1.5
+"gain_db": -18.1,
+"az_deg": -5,
+"dist": 3.2
 },
 {
 "t": 11.2,
@@ -329,8 +329,8 @@
 "gen": "energy_burst",
 "bus": "sfx",
 "gain_db": -2.0,
-"az_deg": 19,
-"dist": 1.5
+"az_deg": -5,
+"dist": 3.2
 },
 {
 "t": 11.25,

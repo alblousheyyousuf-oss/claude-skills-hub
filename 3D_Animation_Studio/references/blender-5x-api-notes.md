@@ -17,3 +17,5 @@
 - Rendering in a fresh process: GN analytic particles and baked keys are frame-order safe; legacy particles/cloth need baked caches.
 - WebXR test: headless Chromium has a device-less `navigator.xr`; IWER requires `installRuntime({forceInstall: true})`.
 - ESM node scripts can't `import 'playwright'` from the global install; use `createRequire(import.meta.url)`.
+- Never seed from Python `hash()` (randomised per process → non-reproducible builds); use `bl_util.stable_hash` (CRC32).
+- Force-field empties must be created with `bpy.ops.object.effector_add` (data-API empties have `field = None`).

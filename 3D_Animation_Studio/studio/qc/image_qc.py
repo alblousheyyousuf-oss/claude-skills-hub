@@ -37,7 +37,8 @@ def analyse(frames_dir, events=None, fps=24, thresholds=None):
         for e in events.get("events", []):
             if e["type"] in ("lightning", "explosion", "energy_burst", "sparks", "cut", "ground_impact", "destruction"):
                 f = e.get("frame", int(e["t"] * fps) + 1)
-                whitelist.update(range(f - 1, f + 12))
+                dur = {"explosion": 2.0, "energy_burst": 0.9, "destruction": 1.5, "lightning": 0.6}.get(e["type"], 0.5)
+                whitelist.update(range(f - 2, f + int(dur * fps) + 2))  # the effect's visible life, plus rounding
                 if e["type"] == "cut" and f > 1:
                     planned_cuts.add(f)
     stats, issues = [], []

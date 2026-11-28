@@ -12,7 +12,7 @@ description: Render planning and execution: preview tiers (storyboard, animatic,
 | look | Cycles 16 spp, denoise | 640 w, chosen frames | lighting, exposure, FX | 7–10 s/frame (fog + volumes) |
 | draft | Cycles 24 spp, mblur | 960 w | client review | ~25 s/frame est. |
 | final | Cycles 128 spp adaptive, mblur | full | delivery | estimate printed first |
-Volumes (fog, smoke) are hidden in Workbench tiers.
+Volumes (fog, smoke) are hidden in Workbench tiers. Explosion/fire volume frames cost far more (≈ 6 min/frame at 640 px on 4 CPU cores): sample them sparingly in look tier and budget finals on GPU or a farm.
 
 ## Budget before spending
 `studio render <p> --tier final` (without --yes) prints an estimate from the look-tier timing. Ask the user before multi-hour runs.

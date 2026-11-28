@@ -423,6 +423,12 @@ def world_bbox(objs):
     return lo, hi
 
 
+def stable_hash(v):
+    """Process-independent hash for seeds (Python's hash() is randomised per run -> non-reproducible builds)."""
+    import zlib
+    return zlib.crc32(str(v).encode())
+
+
 def smoothstep(x):
     x = max(0.0, min(1.0, x))
     return x * x * (3 - 2 * x)

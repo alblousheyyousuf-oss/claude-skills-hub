@@ -270,7 +270,7 @@ class Actor:
     def do_idle(self, i0, i1, a):
         breathe = a.get("breathe", 0.25)
         amp = a.get("intensity", 1.0)
-        seed = hash(self.id) % 100
+        seed = U.stable_hash(self.id) % 100
         for i in range(i0, i1):
             t = i / self.fps
             P = self.stance_pose(t)
@@ -850,7 +850,7 @@ class Actor:
         self.smooth()
 
     def auto_face(self):
-        rnd = random.Random(hash(self.id) & 0xffff)
+        rnd = random.Random(U.stable_hash(self.id) & 0xffff)
         t, T = 1.0, self.N / self.fps
         while t < T:
             i = self.t2i(t)

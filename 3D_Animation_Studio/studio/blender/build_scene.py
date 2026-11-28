@@ -265,7 +265,7 @@ def build(j):
     for L in spec.get("lights", []):
         o = LIT.add_light(L)
         if L.get("flicker"):
-            LIT.flicker(o, (1, N), L.get("energy", 300), L.get("flicker_amount", 0.3), L.get("flicker_speed", 9), hash(L.get("id", "l")) % 50)
+            LIT.flicker(o, (1, N), L.get("energy", 300), L.get("flicker_amount", 0.3), L.get("flicker_speed", 9), U.stable_hash(L.get("id", "l")) % 50)
     # cameras / shots
     shake = [e for e in events if e.get("shake")]
     shots_out = []

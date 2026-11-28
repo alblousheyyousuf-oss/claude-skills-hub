@@ -29,7 +29,7 @@ def apply_look(rgb, L):
     lum = (x * [0.2126, 0.7152, 0.0722]).sum(-1, keepdims=True)
     x = lum + (x - lum) * L["sat"]
     c = L["con"]
-    x = 0.5 + (x - 0.5) * c
+    x = np.clip(0.5 + (x - 0.5) * c, 0, 1)  # clip before the power curve (negative ** fractional = NaN in the LUT)
     x = np.where(x < 0.5, 0.5 * (2 * x) ** c, 1 - 0.5 * (2 * (1 - x)) ** c) * 0.5 + x * 0.5  # soft S-curve blend
     if "sh" in L:
         tint, a = L["sh"]

@@ -34,7 +34,7 @@
   {"id": "S02", "start": 3.5, "end": 6.5, "size": "medium_wide", "subject": "hero", "camera": {"move": "follow", "angle": 172, "lag": 0.1, "height": 1.7}},
   {"id": "S03", "start": 6.5, "end": 8.5, "size": "insert", "subject": "artifact", "subject_height": 0.9, "camera": {"move": "dolly_in", "angle": -80, "height": 0.75, "from": 1.5}},
   {"id": "S04", "start": 8.5, "end": 11.0, "size": "medium", "subject": "hero", "camera": {"move": "orbit", "from_angle": 35, "to_angle": 75}, "lighting": {"key": 150, "rim": 420, "fill": 30}},
-  {"id": "S05", "start": 11.0, "end": 12.4, "size": "close", "subject": "hero", "camera": {"move": "handheld", "angle": 60, "shake": 0.15}, "lighting": {"key": 130, "rim": 400, "fill": 25}},
+  {"id": "S05", "start": 11.0, "end": 12.4, "size": "full", "subjects": ["hero", "artifact"], "camera": {"move": "handheld", "angle": 55, "shake": 0.15}, "lighting": {"key": 80, "rim": 300, "fill": 20}},
   {"id": "S06", "start": 12.4, "end": 16, "size": "wide", "subjects": ["hero", "giant"], "camera": {"move": "pan", "pos": [8.5, -5.6, 0.5], "lens": 24}}
  ],
  "audio": {"music": null, "ambience": ["wind", "rain"], "auto_foley": true, "target_lufs": -16, "dialogue": [{"t": 12.9, "text": "What... are you?", "file": "audio/src/line01.wav", "actor": "hero", "fx": "cleanup", "gain_db": -2}], "score": {"style": "dark_drone", "hits": [11.2, 13.7]}, "cues": [{"t": 14.3, "gen": "creature_roar", "params": {"dur": 2.4, "size": 2.2}, "actor": "giant", "gain_db": 0, "voice_fx": "giant"}]},

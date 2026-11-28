@@ -37,7 +37,7 @@
    {
     "shot": "S05",
     "samples": 5,
-    "max_cam_deg_s": 19,
+    "max_cam_deg_s": 18,
     "max_cam_m_s": 0.0
    },
    {
@@ -63,7 +63,7 @@
   "frames": 384,
   "mean_luma": 0.34,
   "cuts": {
-   "planned": 6,
+   "planned": 5,
    "detected_matching": 5
   },
   "issues": [
@@ -76,9 +76,34 @@
    }
   ]
  },
+ "image_look": {
+  "verdict": "WARN",
+  "frames": 384,
+  "mean_luma": 0.163,
+  "cuts": {
+   "planned": 5,
+   "detected_matching": 5
+  },
+  "issues": [
+   {
+    "level": "WARN",
+    "msg": "16 frames with >4.0% clipped highlights (lower exposure/key)",
+    "frames": [
+     187,
+     188,
+     189,
+     190,
+     191,
+     192,
+     193,
+     194
+    ]
+   }
+  ]
+ },
  "audio": {
   "lufs": -16.2,
-  "true_peak": -1.2,
+  "true_peak": -1.3,
   "sync": {
    "checked": 21,
    "unmatched": 2,

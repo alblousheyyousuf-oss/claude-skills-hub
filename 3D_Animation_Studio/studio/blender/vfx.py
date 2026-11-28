@@ -507,7 +507,7 @@ def fracture(e, fps, ev, objects, frame_range):
             bpy.ops.rigidbody.world_add()
     rw = sc.rigidbody_world
     rw.point_cache.frame_start, rw.point_cache.frame_end = f0, f1
-    rw.substeps_per_frame = 10
+    rw.substeps_per_frame = 20  # avoids fast fragments tunnelling through the ground
     if rw.collection is None:
         rw.collection = bpy.data.collections.new("RigidBodyWorld")
     def add_rb(o, kind):
@@ -527,13 +527,15 @@ def fracture(e, fps, ev, objects, frame_range):
         p.rigid_body.kinematic = False
         p.keyframe_insert('rigid_body.kinematic', frame=fb)
     center = Vector(e.get("impact", tgt.matrix_world.translation + Vector((0, 0, 1.0))))
-    fld = U.link(bpy.data.objects.new("FractureForce", None), U.collection("FX"))
-    fld.location = center
-    fld.field.type = "FORCE"
+    before = set(bpy.data.objects)
+    with bpy.context.temp_override(scene=sc):
+        bpy.ops.object.effector_add(type="FORCE", location=center)
+    fld = next(o for o in bpy.data.objects if o not in before)  # data-API empties have no field settings
+    fld.name = "FractureForce"
     fld.field.falloff_type = "SPHERE"
     fld.field.use_max_distance = True
     fld.field.distance_max = e.get("radius", 4.0)
-    st = e.get("force", 6000.0) * e.get("intensity", 1.0)
+    st = e.get("force", 90000.0) * e.get("intensity", 1.0)  # N; dense stone pieces (2400 kg/m3) need tens of kN
     U.set_keys(fld, "field.strength", 0, [fb - 1, fb, fb + 2, fb + 3], [0, st, st, 0], "CONSTANT")
     # simulate & bake transforms to keys
     recs = {p.name: [] for p in pieces}
