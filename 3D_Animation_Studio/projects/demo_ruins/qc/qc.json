@@ -1,0 +1,118 @@
+{
+ "scene": {
+  "verdict": "WARN",
+  "issues": [
+   {
+    "level": "WARN",
+    "shot": "S03",
+    "msg": "'Wall_4' is within 0.6 m of the lens (foreground clutter)",
+    "fix": "move camera or hide object for this shot"
+   }
+  ],
+  "stats": [
+   {
+    "shot": "S01",
+    "samples": 5,
+    "max_cam_deg_s": 4,
+    "max_cam_m_s": 2.8
+   },
+   {
+    "shot": "S02",
+    "samples": 5,
+    "max_cam_deg_s": 7,
+    "max_cam_m_s": 1.3
+   },
+   {
+    "shot": "S03",
+    "samples": 5,
+    "max_cam_deg_s": 2,
+    "max_cam_m_s": 1.0
+   },
+   {
+    "shot": "S04",
+    "samples": 5,
+    "max_cam_deg_s": 26,
+    "max_cam_m_s": 1.2
+   },
+   {
+    "shot": "S05",
+    "samples": 5,
+    "max_cam_deg_s": 18,
+    "max_cam_m_s": 0.0
+   },
+   {
+    "shot": "S06",
+    "samples": 5,
+    "max_cam_deg_s": 4,
+    "max_cam_m_s": 0.0
+   },
+   {
+    "actor": "hero",
+    "planted_foot_speed_p95_m_s": 0.0,
+    "planted_samples": 252
+   },
+   {
+    "actor": "giant",
+    "planted_foot_speed_p95_m_s": 0.0,
+    "planted_samples": 341
+   }
+  ]
+ },
+ "image_animatic": {
+  "verdict": "WARN",
+  "frames": 384,
+  "mean_luma": 0.34,
+  "cuts": {
+   "planned": 5,
+   "detected_matching": 5
+  },
+  "issues": [
+   {
+    "level": "WARN",
+    "msg": "1 frozen-picture runs (>=8 identical frames): held pose or stalled render?",
+    "frames": [
+     376
+    ]
+   }
+  ]
+ },
+ "image_look": {
+  "verdict": "WARN",
+  "frames": 384,
+  "mean_luma": 0.163,
+  "cuts": {
+   "planned": 5,
+   "detected_matching": 5
+  },
+  "issues": [
+   {
+    "level": "WARN",
+    "msg": "16 frames with >4.0% clipped highlights (lower exposure/key)",
+    "frames": [
+     187,
+     188,
+     189,
+     190,
+     191,
+     192,
+     193,
+     194
+    ]
+   }
+  ]
+ },
+ "audio": {
+  "lufs": -16.2,
+  "true_peak": -1.3,
+  "sync": {
+   "checked": 21,
+   "unmatched": 2,
+   "median_offset_frames": -0.3,
+   "within_tol": 21,
+   "max_abs_offset_frames": 0.36
+  },
+  "verdict": "PASS",
+  "issues": []
+ },
+ "verdict": "WARN"
+}

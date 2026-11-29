@@ -1,0 +1,147 @@
+{
+ "project": "demo_ruins",
+ "stage": "xr",
+ "stages": {
+  "build": {
+   "at": "2026-11-28 04:39:33",
+   "hash": "2493df02c1d7dcdb",
+   "frames": 384,
+   "shots": 6
+  },
+  "qc": {
+   "at": "2026-11-28 04:44:50",
+   "verdict": "WARN"
+  },
+  "audio": {
+   "at": "2026-11-28 04:39:58",
+   "mix_stereo.wav": {
+    "lufs": -16.0,
+    "true_peak_db": -1.3
+   },
+   "mix_binaural.wav": {
+    "lufs": -16.0,
+    "true_peak_db": -1.1
+   },
+   "mix_51.wav": {
+    "lufs": -18.1,
+    "true_peak_db": -2.0
+   },
+   "mix_foa_ambix.wav": {
+    "lufs": -17.0,
+    "true_peak_db": -0.6
+   }
+  },
+  "xr": {
+   "at": "2026-11-28 04:45:10",
+   "app": "/home/user/claude-skills-hub/3D_Animation_Studio/projects/demo_ruins/xr/app/index.html",
+   "glb_mb": 0.32,
+   "raw_mb": 1.77,
+   "tris": 23436,
+   "draw_calls": 10,
+   "three_modules": 7,
+   "sounds": [
+    "energy_burst",
+    "magic_hum",
+    "rain",
+    "thunder",
+    "wind"
+   ],
+   "removed": {
+    "cameras": 6,
+    "shot_lights": 18,
+    "volumes": 2,
+    "particles": 4
+   },
+   "merged": 50,
+   "budget": "OK",
+   "test": {
+    "desktop": {
+     "ready": true,
+     "fps": 24,
+     "calls": 10,
+     "triangles": 23188,
+     "presenting": false,
+     "interactions": 6,
+     "surges": 1
+    },
+    "xr": {
+     "button": "ENTER VR",
+     "session": true,
+     "presenting": true,
+     "fps": 23,
+     "calls": 18,
+     "triangles": 27632
+    },
+    "console_errors": []
+   }
+  },
+  "preview_animatic": {
+   "at": "2026-11-28 04:44:07",
+   "sec_per_frame": 0.48,
+   "resolution": [
+    480,
+    201
+   ]
+  },
+  "preview_look": {
+   "at": "2026-11-28 04:43:48",
+   "sec_per_frame": 6.73,
+   "resolution": [
+    633,
+    265
+   ]
+  },
+  "finish_look": {
+   "at": "2026-11-28 04:44:12",
+   "file": "/home/user/claude-skills-hub/3D_Animation_Studio/projects/demo_ruins/deliver/demo_ruins_look.mp4"
+  },
+  "preview_storyboard": {
+   "at": "2026-11-28 04:39:42",
+   "sec_per_frame": 0.57,
+   "resolution": [
+    633,
+    265
+   ]
+  }
+ },
+ "decisions": [
+  {
+   "at": "2026-11-28 04:34:09",
+   "text": "Accept S03 Wall_4 lens clutter: intentional foreground framing for the relic insert"
+  },
+  {
+   "at": "2026-11-28 04:34:09",
+   "text": "Accept S03 clipped highlights: relic core is meant to burn out"
+  },
+  {
+   "at": "2026-11-28 04:34:09",
+   "text": "S05 recomposed to medium_close at 40 deg (relic blocked the face in the close-up)"
+  },
+  {
+   "at": "2026-11-28 04:39:12",
+   "text": "S05 v3: two-subject medium (hero + relic) so the raised relic stays in frame"
+  },
+  {
+   "at": "2026-11-28 04:39:39",
+   "text": "S05 final: full two-shot (hero + relic); medium sizes cropped the raised relic in 2.39 scope"
+  },
+  {
+   "at": "2026-11-28 04:44:40",
+   "text": "Accept final 8-frame hold at the end of S06 (closing beat)"
+  }
+ ],
+ "tasks": [
+  {
+   "text": "Replace mannequins with production character assets",
+   "done": false,
+   "at": "2026-11-28 04:34:09"
+  },
+  {
+   "text": "Final render on a GPU machine: studio render demo_ruins --tier final",
+   "done": false,
+   "at": "2026-11-28 04:34:09"
+  }
+ ],
+ "notes": [],
+ "updated": "2026-11-28 04:45:10"
+}

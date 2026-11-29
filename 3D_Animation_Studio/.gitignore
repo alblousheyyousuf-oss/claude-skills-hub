@@ -1,0 +1,13 @@
+studio/xr/node_modules/
+__pycache__/
+*.pyc
+*.blend1
+projects/_test_*/
+projects/*/build/
+projects/*/logs/
+projects/*/renders/*/
+projects/*/audio/stems/
+projects/*/audio/*.wav
+projects/*/xr/scene_raw.glb
+projects/*/ue_export/
+projects/*/deliver/luts/

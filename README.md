@@ -1,5 +1,7 @@
 # Claude Skills Hub
 
+> **New: [3D_Animation_Studio/](3D_Animation_Studio/README.md)** — a production studio for cinematic 3D animation, VFX, sound design and WebXR: 26 skills + the `studio` CLI (Blender 5.3 headless). Install: `cd 3D_Animation_Studio && ./install.sh` (or `./install.sh studio` here for skills only; or `/plugin marketplace add` this repo and install `3d-animation-studio`).
+
 مهارات لـ Claude لإنتاج أسرع وأعلى كفاءة في الثري دي، ويونيتي، والواقع الافتراضي (Meta Quest)، والفن الضوئي.
 
 - **15 مهارة من تأليفنا** مستخلصة من مشروع حقيقي، في `skills/`.

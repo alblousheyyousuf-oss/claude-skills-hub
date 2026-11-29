@@ -7,6 +7,7 @@ DEST="${DEST:-$HOME/.claude/skills}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 declare -A B=(
   [core]="skills"
+  [studio]="3D_Animation_Studio/skills"
   [unity]="vendor/gomesgustavoo__vr-dev-skills vendor/CoplayDev__unity-mcp vendor/scenario-labs__skills/game-engines/unity"
   [blender]="vendor/EL4CTEO__blender-skills"
   [blender-extra]="vendor/arjun988__blender-skills vendor/scenario-labs__skills/dcc"

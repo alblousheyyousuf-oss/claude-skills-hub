@@ -19,6 +19,14 @@
 | unity-arabic-text | Arabic text in Unity via pre-rendered PIL+raqm images |
 | quest-alpha-release | auto-updating headsets through a Meta ALPHA channel |
 
+## 3D Animation Studio (`3D_Animation_Studio/skills/`, bundle `studio`)
+26 skills on top of the `studio` CLI: 3d-animation-director (entry), token-efficiency-manager, asset-intake-and-prep, cinematic-shot-planner,
+character-animation, rigging-and-retargeting, procedural-animation, cinematic-camera, cinematic-lighting, vfx-director, vfx-and-simulation,
+environment-animation, blender-production, animation-rendering, compositing-and-post-production, animation-quality-control,
+audio-production-director, cinematic-sound-design, foley-and-environmental-audio, voice-effects-and-processing, spatial-audio-designer,
+audio-visual-synchronization, vr-experience-designer, webxr-production, 3d-scene-optimization, unreal-cinematics.
+Evaluated tools and verdicts: `3D_Animation_Studio/references/tool-registry.json`.
+
 ## Vendored (copied with licence, see each `SOURCE.md`)
 | Source | Licence | Skills | Why |
 |---|---|---|---|

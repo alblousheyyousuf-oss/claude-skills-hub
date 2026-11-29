@@ -1,0 +1,8 @@
+{
+  "name": "3d-animation-studio",
+  "version": "1.0.0",
+  "description": "Production pipeline for cinematic 3D animation, VFX, sound design and WebXR from your 3D assets: 26 skills + the `studio` CLI (Blender 5.x headless, event-synced audio, automated QC). Run install.sh once for the CLI and dependencies.",
+  "author": { "name": "claude-skills-hub" },
+  "license": "MIT",
+  "keywords": ["blender", "animation", "cinematic", "vfx", "sound-design", "webxr", "vr", "unreal"]
+}
