@@ -27,6 +27,13 @@ audio-production-director, cinematic-sound-design, foley-and-environmental-audio
 audio-visual-synchronization, vr-experience-designer, webxr-production, 3d-scene-optimization, unreal-cinematics.
 Evaluated tools and verdicts: `3D_Animation_Studio/references/tool-registry.json`.
 
+## Contemporary Art Studio (`Contemporary_Art_Studio/`, bundles `art`, `art-extra`)
+16 own skills for fine-art ideation: art-idea-director (entry + shared library), seed-excavation, object-art-strategies (+ art_dice.py),
+concept-development, material-thinking, precedent-and-cliche-check, theory-lenses, art-movement-lens (56-movement library), installation-and-site,
+performance-and-time, gulf-arab-art-context, studio-crit, titles-and-wall-text, art-proposal, concept-mockup, idea-bank (+ idea_bank.py).
+26 vendored (MIT / CC0 / CC BY-NC-SA): lateral-thinking toolkit, generative-thinking, art-critique (Carroll), paks art methods, artist statement,
+exhibition planning, fine-artist/curator judgment, Valeria curatorial skills. Classified catalog: `Contemporary_Art_Studio/CATALOG.md`.
+
 ## Vendored (copied with licence, see each `SOURCE.md`)
 | Source | Licence | Skills | Why |
 |---|---|---|---|

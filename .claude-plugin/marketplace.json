@@ -1,11 +1,18 @@
 {
   "name": "claude-skills-hub",
-  "owner": { "name": "claude-skills-hub" },
+  "owner": {
+    "name": "claude-skills-hub"
+  },
   "plugins": [
     {
       "name": "3d-animation-studio",
       "source": "./3D_Animation_Studio",
       "description": "Cinematic 3D animation, VFX, audio and WebXR production studio (skills + studio CLI)."
+    },
+    {
+      "name": "contemporary-art-studio",
+      "source": "./Contemporary_Art_Studio",
+      "description": "Fine-art ideation studio: object art, installation, conceptual, performance and contemporary art (16 skills + shared library, Arabic/English)."
     }
   ]
 }
