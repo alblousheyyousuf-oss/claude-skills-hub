@@ -1,5 +1,7 @@
 # Claude Skills Hub
 
+> **جديد: [Contemporary_Art_Studio/](Contemporary_Art_Studio/README.md)** — استوديو لصياغة الأفكار الفنية وتطويرها: فن الشيء، التركيب، المفاهيمي، الأداء والفن المعاصر. 16 مهارة من تأليفنا + 26 مختارة من GitHub + مكتبة 56 حركة فنية. التثبيت: `cd Contemporary_Art_Studio && ./install.sh` (أو `./install.sh art` هنا).
+
 > **New: [3D_Animation_Studio/](3D_Animation_Studio/README.md)** — a production studio for cinematic 3D animation, VFX, sound design and WebXR: 26 skills + the `studio` CLI (Blender 5.3 headless). Install: `cd 3D_Animation_Studio && ./install.sh` (or `./install.sh studio` here for skills only; or `/plugin marketplace add` this repo and install `3d-animation-studio`).
 
 مهارات لـ Claude لإنتاج أسرع وأعلى كفاءة في الثري دي، ويونيتي، والواقع الافتراضي (Meta Quest)، والفن الضوئي.
@@ -16,7 +18,7 @@ git clone <رابط هذا المستودع> && cd claude-skills-hub
 ./install.sh list                # عرض الحزم
 ./install.sh core unity          # المقترح لمشروع يونيتي للنظارة
 ```
-الحزم: `core` · `unity` · `blender` · `blender-extra` · `webxr` · `vfx` · `godot` · `ai3d` · `tokens` · `optional`.
+الحزم: `core` · `art` · `art-extra` · `unity` · `blender` · `blender-extra` · `webxr` · `vfx` · `godot` · `ai3d` · `tokens` · `optional`.
 تُثبَّت في `~/.claude/skills`، أو في مجلد تختاره بـ `DEST=... ./install.sh core`.
 
 ## أهم أداة لمشروع يونيتي

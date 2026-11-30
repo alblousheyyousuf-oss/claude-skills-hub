@@ -1,0 +1,8 @@
+{
+  "name": "contemporary-art-studio",
+  "version": "1.0.0",
+  "description": "Studio for developing fine-art ideas — object art, installation, conceptual, performance and contemporary art: 16 original skills (seed → strategies → precedent/cliché check → concept → material, site, time → crit → titles, proposal → mockup → idea bank) with a shared library, plus curated open-licence skills. Arabic/English.",
+  "author": { "name": "claude-skills-hub" },
+  "license": "MIT",
+  "keywords": ["contemporary-art", "object-art", "conceptual-art", "installation", "performance", "ideation", "curating", "arabic", "gulf"]
+}

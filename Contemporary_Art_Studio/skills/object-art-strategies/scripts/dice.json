@@ -1,0 +1,73 @@
+{
+  "operation": [
+    ["designate an everyday thing as art", "تسمية شيء يومي عملاً فنياً"],
+    ["displace it to where it does not belong", "إزاحته إلى حيث لا ينتمي"],
+    ["insert a message into its real circulation", "دسّ رسالة في دورته الحقيقية"],
+    ["collect many of it by a strict rule", "جمع الكثير منه وفق قاعدة صارمة"],
+    ["enlarge it beyond the body", "تكبيره فوق مقياس الجسد"],
+    ["shrink it until it needs care", "تصغيره حتى يحتاج إلى رعاية"],
+    ["remake it in the wrong material", "إعادة صنعه بمادة خاطئة"],
+    ["keep the tool, kill its function", "إبقاء الأداة وإبطال وظيفتها"],
+    ["graft it onto its opposite", "تطعيمه بنقيضه"],
+    ["cut out the part that made it whole", "قطع الجزء الذي كان يكمله"],
+    ["hold a destruction still", "تجميد لحظة تدمير"],
+    ["compress or flatten it", "سحقه أو تسطيحه"],
+    ["fill or seal it until unusable", "حشوه أو ختمه حتى يتعطّل"],
+    ["wrap or veil it", "تغليفه أو حجبه"],
+    ["bind, weave or bundle it by hand", "ربطه أو نسجه أو حزمه باليد"],
+    ["cast the empty space around it", "صبّ الفراغ المحيط به"],
+    ["repeat it until the count means something", "تكراره حتى يصبح العدد معنى"],
+    ["let visitors take it away", "السماح للزوار بأخذه"],
+    ["let it decay, grow or melt", "تركه يتحلّل أو ينمو أو يذوب"],
+    ["show only the trace it left", "عرض أثره فقط"],
+    ["make it need a body to be complete", "جعله يحتاج جسداً ليكتمل"],
+    ["replace it with a word or definition", "استبداله بكلمة أو تعريف"],
+    ["turn it into an instruction anyone can perform", "تحويله إلى تعليمة يؤديها أي أحد"],
+    ["generate it from a self-imposed system", "توليده من نظام مفروض ذاتياً"],
+    ["make the institution itself the material", "جعل المؤسسة نفسها مادة العمل"],
+    ["fake its documents or archive", "اختلاق وثائقه أو أرشيفه"],
+    ["make it a situation of hospitality", "جعله موقف ضيافة"],
+    ["show it as a pure phenomenon", "عرضه كظاهرة خالصة"]
+  ],
+  "material": [
+    ["salt", "ملح"], ["sugar / candy", "سكر / حلوى"], ["wax", "شمع"], ["ash", "رماد"], ["concrete", "خرسانة"],
+    ["glass", "زجاج"], ["rope", "حبل"], ["cloth from a worn garment", "قماش من ثوب ملبوس"], ["human hair", "شعر"],
+    ["official paper / stamps", "أوراق رسمية / أختام"], ["plastic packaging", "تغليف بلاستيكي"], ["bitumen", "قار"],
+    ["imported sand", "رمل مستورد"], ["water from a named source", "ماء من مصدر مُسمّى"], ["palm frond / khoos", "سعف / خوص"],
+    ["frankincense", "لبان"], ["rosewater", "ماء الورد"], ["henna", "حناء"], ["copper", "نحاس"], ["gypsum / sarooj", "جص / صاروج"],
+    ["fishing net", "شباك صيد"], ["receipts", "إيصالات"], ["keys", "مفاتيح"], ["food that will rot", "طعام سيتعفّن"],
+    ["light only", "ضوء فقط"], ["sound only", "صوت فقط"], ["a living plant", "نبتة حيّة"], ["mirror", "مرآة"],
+    ["smell only", "رائحة فقط"], ["dust collected from a place", "غبار مجموع من مكان"]
+  ],
+  "scale": [
+    ["fits in a palm", "يتّسع في كفّ"], ["the size of a body", "بحجم جسد"], ["fills a room", "يملأ غرفة"],
+    ["larger than the building", "أكبر من المبنى"], ["invisible without a magnifier", "لا يُرى بلا عدسة"],
+    ["one of thousands", "واحد من آلاف"], ["a line 1 km long", "خطّ طوله كيلومتر"]
+  ],
+  "site": [
+    ["a white-cube gallery", "قاعة عرض بيضاء"], ["a home / majlis", "بيت / مجلس"], ["a market / souq", "سوق"],
+    ["the sea or shore", "البحر أو الشاطئ"], ["a wadi or desert", "وادٍ أو صحراء"], ["a mosque courtyard's surroundings (outside, respectfully)", "محيط ساحة عامة قرب مسجد (من الخارج وباحترام)"],
+    ["an airport or border point", "مطار أو منفذ حدودي"], ["a construction site", "موقع بناء"], ["a car park", "موقف سيارات"],
+    ["the internet / a phone screen", "الإنترنت / شاشة هاتف"], ["a museum's storage room", "مخزن متحف"], ["a hospital corridor", "ممرّ مستشفى"],
+    ["a falaj channel", "قناة فلج"], ["inside a vehicle", "داخل مركبة"]
+  ],
+  "duration": [
+    ["one second", "ثانية واحدة"], ["one day, then destroyed", "يوم واحد ثم يُتلف"], ["the length of the exhibition, changing daily", "مدة المعرض ويتغيّر يومياً"],
+    ["one year", "سنة كاملة"], ["until a material runs out", "حتى تنفد المادة"], ["only at a specific hour", "في ساعة محددة فقط"],
+    ["forever (archival)", "إلى الأبد (أرشيفي)"], ["repeated daily by someone", "يتكرّر يومياً على يد شخص"]
+  ],
+  "viewer": [
+    ["takes something away", "يأخذ شيئاً معه"], ["must walk through it", "يجب أن يعبره"], ["cannot enter, only look", "لا يدخل، ينظر فقط"],
+    ["is watched", "يُراقَب"], ["must touch it", "يجب أن يلمسه"], ["completes it with an action", "يكمله بفعل"],
+    ["hears it before seeing it", "يسمعه قبل أن يراه"], ["only learns the truth from the label", "يعرف الحقيقة من البطاقة فقط"],
+    ["is alone with it", "يكون وحيداً معه"], ["is fed or hosted", "يُطعَم أو يُضاف"]
+  ],
+  "constraint": [
+    ["no new materials — only what already exists", "لا مواد جديدة — فقط ما هو موجود"], ["budget under 100", "ميزانية أقل من 100"],
+    ["it must be invisible in photos", "يجب ألّا يظهر في الصور"], ["it must fit in a suitcase", "يجب أن يتّسع في حقيبة"],
+    ["no text anywhere", "بلا أي نص"], ["only text", "نص فقط"], ["made by someone else following your instruction", "يصنعه غيرك وفق تعليماتك"],
+    ["one gesture, no editing", "إيماءة واحدة بلا تعديل"], ["uses a number that matters", "يستخدم رقماً له معنى"],
+    ["must disappear completely", "يجب أن يختفي تماماً"], ["must be heavier than it looks", "يجب أن يكون أثقل مما يبدو"],
+    ["no electricity", "بلا كهرباء"]
+  ]
+}
