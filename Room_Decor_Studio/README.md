@@ -27,7 +27,8 @@ python3 skills/room-makeover/scripts/roomkit.py new my-room --use majlis
 python3 skills/room-makeover/scripts/roomkit.py all my-room/scene.json      # check + 3D + viewer + pack
 ```
 Pure Python 3.8+ (glTF writer, drawings, quantities, measurement). Pillow for PNG output. Node 18+ and
-Playwright only for automatic screenshots and the emulated VR test (`preview`).
+Playwright only for automatic screenshots and the emulated VR test (`preview`) and for looking at a
+reference page's photos (`refsheet`).
 
 ## Install
 
@@ -40,9 +41,9 @@ The skills call each other's files by relative path, so keep the six folders sid
 
 | test | result |
 |---|---|
-| `tests/check_structure.py` - frontmatter, sizes, referenced files, every command's `--help` | see the final report |
+| `tests/check_structure.py` - frontmatter, sizes, referenced files, every command's `--help` | OK: 6 skills, 16/16 commands |
 | `tests/test_measure_synthetic.py` - measuring a rendered room from two photos | tiles: median 1.3-1.7 cm, rug: 3.0-3.4 cm, A4 alone: unusable and flagged by the tool |
-| `roomkit preview --xr` - screenshots + emulated Quest 3 session + teleport | passes on the example |
+| `roomkit preview --xr` - screenshots + emulated Quest 3 session + teleport | passes on the example (emulated; no real headset) |
 | `examples/majlis-muscat/` - a full run with real references | see that folder's README |
 
 ## Files

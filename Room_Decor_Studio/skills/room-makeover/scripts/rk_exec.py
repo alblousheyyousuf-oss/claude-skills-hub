@@ -127,6 +127,7 @@ def boq(scene):
             add("textiles", f"{it.get('label', it['id'])} track/rod", "", round(it["lw"] + 0.2, 2), "m", "+10 cm each side")
 
     # furniture, decor, lighting
+    same = {}
     for it in n["items"]:
         if it["type"] in ("curtain", "wall-panel"):
             if it["type"] == "wall-panel":
@@ -137,11 +138,23 @@ def boq(scene):
         p = it.get("product") or {}
         size = f"{it['lw'] * 100:.0f}x{it['ld'] * 100:.0f}x{it['h'] * 100:.0f} cm"
         sec = "decor" if it["category"] in ("decor", "wall", "floor", "lamp") else "furniture"
-        add(sec, it.get("label", it["id"]), (p.get("name", "") + " " + size).strip(), it.get("qty", 1), "pcs",
-            p.get("note", ""), p.get("price"), p.get("currency", ""), p.get("url", ""), it.get("ref", ""))
+        key = (sec, it.get("label", it["id"]), (p.get("name", "") + " " + size).strip(), p.get("note", ""), p.get("price"),
+               p.get("currency", ""), p.get("url", ""), it.get("ref", ""))
+        same.setdefault(key, [0, []])
+        same[key][0] += it.get("qty", 1)
+        same[key][1].append(it["id"])
+    for (sec, label, spec, note, price, currency, url, ref), (qty, ids) in same.items():
+        # identical pieces on one line; the ids say where each one goes on the setting-out plan
+        add(sec, label, spec, qty, "pcs", "; ".join(x for x in (note, ", ".join(ids) if len(ids) > 1 else "") if x),
+            price, currency, url, ref)
+    # identical fittings on one line (the supplier quotes per fitting type), ids kept so the plan can be read
+    groups = {}
     for l in n["lights"]:
-        add("lighting", l["id"], f"{l.get('type')} {l.get('lumens', '')} lm {l.get('kelvin', '')} K".strip(), 1, "pcs",
-            l.get("note", ""), l.get("price"), l.get("currency", ""), l.get("url", ""), l.get("ref", ""))
+        spec = f"{l.get('type')} {l.get('lumens', '')} lm {l.get('kelvin', '')} K".strip()
+        key = (spec, l.get("note", ""), l.get("price"), l.get("currency", ""), l.get("url", ""), l.get("ref", ""))
+        groups.setdefault(key, []).append(l["id"])
+    for (spec, note, price, currency, url, ref), ids in groups.items():
+        add("lighting", ", ".join(ids), spec, len(ids), "pcs", note, price, currency, url, ref)
 
     total, cur = 0.0, set()
     for r in rows:

@@ -1,0 +1,25 @@
+﻿section,item,spec,qty,unit,unit_price,currency,line_total,note,url,ref
+floor,existing 60 x 60 porcelain (keep),"60x60 cm, straight",52,pcs,,,,17.08 m2 + 10% reserve,,
+walls,wall N paint,"warm white, matt - brand and code to choose",11.0,m2,,,,net of openings and panels,,
+walls,wall E paint,"warm white, matt - brand and code to choose",10.44,m2,,,,net of openings and panels,,
+walls,wall S paint,"warm white, matt - brand and code to choose",10.93,m2,,,,net of openings and panels,,
+walls,wall W paint,"warm white, matt - brand and code to choose",10.44,m2,,,,net of openings and panels,,
+walls,paint total (walls),"2 coats, 10 m2/L",9.4,L,,,,42.8 m2 net; + primer ~6 L,,
+ceiling,ceiling paint,#f6f2ea,3.8,L,,,,"17.08 m2, 2 coats",,
+ceiling,gypsum cove (perimeter drop),"40 cm wide, 25 cm drop",6.65,m2,,,,LED strip 13.4 m + drivers; perimeter 16.6 m,,
+floor,skirting,10 cm,7,lengths,,,,"15.7 m + 5%, 2.4 m lengths; corners/end caps separate",,
+textiles,ستارة شيفون + معتمة fabric,fullness x2.0,9.0,m,,,,4 widths x 2.25 m,,R1
+textiles,ستارة شيفون + معتمة track/rod,,2.4,m,,,,+10 cm each side,,
+furniture,جلسة شمالية,298x80x75 cm,1,pcs,,,,,,R2
+furniture,جلسة غربية,263x80x75 cm,1,pcs,,,,,,R2
+furniture,جلسة شرقية,188x80x75 cm,1,pcs,,,,,,R2
+decor,سجادة JÄRNVÄG,IKEA JÄRNVÄG 160x230 pink/beige 230x160x2 cm,1,pcs,45,OMR,45,,https://www.ikea.com/om/en/p/jaernvaeg-rug-low-pile-ornament-pattern-pink-beige-20595698/,P1
+furniture,طاولة الوسط,IKEA LACK coffee table 118x78 black-brown 118x78x45 cm,1,pcs,17.9,OMR,17.9,,https://www.ikea.com/om/en/p/lack-coffee-table-black-brown-00104291/,P2
+furniture,طاولة ركنية,IKEA LACK side table 55x55 white 55x55x45 cm,2,pcs,5.5,OMR,11.0,"side-nw, side-ne",https://www.ikea.com/om/en/p/lack-side-table-white-30449908/,P3
+decor,لوحة بألوان السدو,140x4x80 cm,1,pcs,,,,,,R2
+decor,فانوس,28x28x55 cm,1,pcs,,,,,,R2
+decor,دلة وصينية,40x30x30 cm,1,pcs,,,,,,R2
+decor,نبتة,45x45x140 cm,1,pcs,,,,,,
+lighting,ch1,chandelier 2000 lm 3000 K,1,pcs,,,,,,R4
+lighting,"dl1, dl2, dl3, dl4, dl5, dl6",downlight 600 lm 3000 K,6,pcs,,,,,,
+lighting,cove,cove 1500 lm 3000 K,1,pcs,,,,,,R1

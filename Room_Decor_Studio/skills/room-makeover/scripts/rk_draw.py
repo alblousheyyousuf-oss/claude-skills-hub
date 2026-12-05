@@ -158,7 +158,8 @@ def _dim(c, x1, y1, x2, y2, label, off=0, size=11):
     for p in (a, b):
         c.line(p[0] - 4, p[1] + 4, p[0] + 4, p[1] - 4, INK, 1.2)
     vert = abs(x2 - x1) < abs(y2 - y1)
-    mx, my = (a[0] + b[0]) / 2 + nx * 9, (a[1] + b[1]) / 2 + ny * 9
+    side = 9 if off >= 0 else -9   # figure on the far side of the line, away from what it measures
+    mx, my = (a[0] + b[0]) / 2 + nx * side, (a[1] + b[1]) / 2 + ny * side
     c.text(mx, my, label, size, INK, rotate=-90 if vert else 0)
 
 
@@ -242,6 +243,7 @@ def plan(scene, out_base, png=True, audit=None, mode="furniture", title=None):
         order = sorted(n["items"], key=lambda i: (0 if i["type"] == "rug" else (2 if i["mount"] == "wall" else 1), i["y0"]))
         k = 0
         placed = []
+        hosts = {i.get("nestIn") for i in n["items"] if i.get("nestIn")}
         for it in order:
             fill = it.get("color") if it["type"] in ("rug",) else TYPE_FILL.get(it["category"], "#cccccc")
             dash = "5 3" if it["mount"] == "wall" or it["y0"] > 1.0 else None
@@ -270,7 +272,11 @@ def plan(scene, out_base, png=True, audit=None, mode="furniture", title=None):
                 size = max(8, min(12, it["w"] * PX / 8, it["d"] * PX / 2.2))
                 lab = it.get("label") or it["id"]
                 if it["w"] * PX > 34 and it["d"] * PX > 14:
-                    c.text(X(it["cx"]), Y(it["cz"]), lab, size, INK, alt=it["id"])
+                    # something stands on it (nestIn): put its name near the front edge, clear of the child
+                    # (a rug always has furniture on it)
+                    covered = it["id"] in hosts or it["type"] == "rug"
+                    ly = Y(it["z0"]) - size if covered and it["d"] * PX > 3 * size else Y(it["cz"])
+                    c.text(X(it["cx"]), ly, lab, size, INK, alt=it["id"])
         if mode == "lighting":
             for l in n["lights"]:
                 if l.get("type") == "cove":
@@ -290,7 +296,7 @@ def plan(scene, out_base, png=True, audit=None, mode="furniture", title=None):
                 c.text(X(x) + 14, Y(z / 2), cm(z), 9, MUTED)
         # overall dimensions
         _dim(c, X(0), Y(-t), X(W), Y(-t), f"{cm(W)} cm", off=28)
-        _dim(c, X(-t), Y(0), X(-t), Y(D), f"{cm(D)} cm", off=28)
+        _dim(c, X(-t), Y(0), X(-t), Y(D), f"{cm(D)} cm", off=-28)   # negative: outside the west wall
         # audit marks
         if audit:
             bad = {x for f in audit.get("findings", []) if f["severity"] == "ERROR" for x in (f.get("items") or [f.get("item")]) if x}
@@ -352,8 +358,9 @@ def elevation(scene, wall, out_base, png=True):
             if kind == "window":
                 _dim(c, X(a), Y(0), X(a), Y(y0), cm(y0), off=14, size=9)
             marks += [a, b]
-        # far things first; on the wall itself, cladding (wall-panel) before what hangs on it
-        for it in sorted(n["items"], key=lambda i: (-(f(i["cx"], i["cz"])[1]), i["type"] != "wall-panel")):
+        # painter's order: things at the wall first (they are furthest from the viewer), then forward;
+        # on the wall itself, cladding (wall-panel) before what hangs on it
+        for it in sorted(n["items"], key=lambda i: (f(i["cx"], i["cz"])[1], i["type"] != "wall-panel")):
             u0, d0 = f(it["x0"], it["z0"])
             u1, d1 = f(it["x1"], it["z1"])
             ua, ub = min(u0, u1), max(u0, u1)
@@ -362,7 +369,7 @@ def elevation(scene, wall, out_base, png=True):
                 continue
             on_wall = it["mount"] == "wall" and it.get("wall") == wall
             fill = TYPE_FILL.get(it["category"], "#cccccc")
-            panel = it["type"] == "wall-panel"
+            panel = it["type"] in ("wall-panel", "curtain")   # see-through, so the opening and its sizes stay readable
             c.rect(X(ua), Y(it["y1"]), (ub - ua) * PX, it["h"] * PX, it.get("color", fill) if on_wall else fill, INK, 1 if on_wall else 0.6,
                    None if on_wall or depth < 0.05 else "4 3", (0.35 if panel else 0.9) if on_wall else 0.55)
             lab = it.get("label") or it["id"]
@@ -375,7 +382,7 @@ def elevation(scene, wall, out_base, png=True):
                 marks += [ua, ub]
         # chain of marks along the floor from the left corner
         pts = sorted({0.0, L} | {round(m, 3) for m in marks if 0 <= m <= L})
-        for i in range(len(pts) - 1):
+        for i in range(len(pts) - 1 if len(pts) > 2 else 0):   # one segment would repeat the overall length
             if pts[i + 1] - pts[i] > 0.04:
                 _dim(c, X(pts[i]), Y(0), X(pts[i + 1]), Y(0), cm(pts[i + 1] - pts[i]), off=24, size=9)
         _dim(c, X(0), Y(0), X(L), Y(0), f"{cm(L)}", off=56, size=11)

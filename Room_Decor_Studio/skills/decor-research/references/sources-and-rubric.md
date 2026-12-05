@@ -40,10 +40,18 @@ Use both languages; add the city or country; add the room use.
 - Products: `<item> dimensions price <country>`, the retailer's own site for the country.
 Log every query in `research/notes.md`, including the ones that found nothing.
 
+What worked in the Muscat example (2026-12): Arabic queries returned news and competitions, not interiors;
+English queries naming a publisher plus "majlis" found projects. Archello and Architizer answered 403 to
+automated fetches and Artemest 429: search results can still point to the designer, whose own page or a
+magazine page (Architect Magazine) usually opens. Retailer category pages (IKEA Oman) give names, sizes and
+prices in one fetch. Check what a page says about status: "Built" pages can still show renders.
+
 ## 4. Images and rights
 
-Link to pages; do not download others' photos into the deliverables or the viewer. The owner's own
-photos (`kind: "user-photo"`, `path`) can be used. Artwork inside the 3D model must be the owner's or
+Link to pages; do not download others' photos into the deliverables or the viewer. `roomkit refsheet`
+saves a page's photos only so you can look at them (numbered contact sheet in `research/refs/`, a private
+working folder); cite them by number in `observed`, and keep that folder out of deliverables and commits.
+The owner's own photos (`kind: "user-photo"`, `path`) can be used. Artwork inside the 3D model must be the owner's or
 generated in the palette.
 
 ## 5. Rubric (weights sum to 100; each score 1-5)

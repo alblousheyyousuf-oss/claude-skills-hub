@@ -1,0 +1,7 @@
+# rebuilt by `roomkit all` (vendored three.js copy, ~2.6 MB)
+out/viewer/
+# raw preview shots: the contact sheet and the VR frame are kept
+out/previews/*.png
+!out/previews/xr-quest3-emulated.png
+# photos of other people's projects: private working copies, never committed
+research/refs/

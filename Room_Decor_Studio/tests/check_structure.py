@@ -82,7 +82,7 @@ for s in skills:
 # roomkit commands
 rk = os.path.join(ROOT, "room-makeover", "scripts", "roomkit.py")
 cmds = ["new", "grid", "zoom", "measure", "validate", "score", "check", "plan", "elevation", "build", "viewer",
-        "preview", "boq", "pack", "all"]
+        "refsheet", "preview", "boq", "pack", "all"]
 r = subprocess.run([sys.executable, rk, "--help"], capture_output=True, text=True)
 if r.returncode != 0:
     errors.append("roomkit --help failed: " + r.stderr[-300:])

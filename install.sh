@@ -10,6 +10,7 @@ declare -A B=(
   [studio]="3D_Animation_Studio/skills"
   [art]="Contemporary_Art_Studio/skills"
   [art-extra]="Contemporary_Art_Studio/vendor"
+  [room]="Room_Decor_Studio/skills"
   [unity]="vendor/gomesgustavoo__vr-dev-skills vendor/CoplayDev__unity-mcp vendor/scenario-labs__skills/game-engines/unity"
   [blender]="vendor/EL4CTEO__blender-skills"
   [blender-extra]="vendor/arjun988__blender-skills vendor/scenario-labs__skills/dcc"

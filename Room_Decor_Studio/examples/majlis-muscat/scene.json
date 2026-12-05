@@ -1,0 +1,62 @@
+{
+  "project": "majlis-muscat",
+  "units": "m; x west->east, z south->north, origin = SW inner corner",
+  "location": {"country": "Oman", "city": "Muscat", "climate": "hot, humid coast"},
+  "room": {
+    "id": "majlis", "label": "مجلس الرجال", "use": "majlis", "capacity": 10,
+    "size": {"w": 4.58, "d": 3.73}, "ceiling": 2.8, "wall_thickness": 0.15, "tolerance_cm": 9,
+    "sources": {
+      "width": "photo input/photo-sw.png, rug 200x140 as reference, read by eye: 4.558 +/- 0.089 m at the skirting, +2 x 1.2 cm skirting",
+      "depth": "photo input/photo-nw.png, same reference, read by eye: 3.704 +/- 0.085 m at the skirting, +2 x 1.2 cm skirting",
+      "door": "photo input/photo-nw.png: hinge 1.37 +/- 0.13 m from the SE corner; leaf 0.86 +/- 0.10 m, width taken as 0.90 (assumed)",
+      "ceiling": "assumed 2.80 m - not measurable from these photos",
+      "window": "estimated from photo-sw.png by eye, +/-20 cm (assumed)"
+    },
+    "doors": [{"id": "d1", "wall": "S", "pos": 3.66, "width": 0.9, "height": 2.1, "hinge": "start", "opens": "in", "kind": "swing", "main": true}],
+    "windows": [{"id": "w1", "wall": "N", "pos": 2.3, "width": 1.4, "sill": 0.9, "head": 2.2}]
+  },
+  "finishes": {
+    "floor": {"finish": "porcelain", "color": "#e4ddd2", "tile": [0.6, 0.6], "name": "existing 60 x 60 porcelain (keep)"},
+    "walls": {"default": {"finish": "paint", "color": "#efe6d8", "name": "warm white, matt - brand and code to choose"}},
+    "ceiling": {"color": "#f6f2ea", "cove": true, "cove_width": 0.4, "cove_drop": 0.25, "cove_kelvin": 3000},
+    "skirting": {"h": 0.1, "color": "#d9cdb8"}
+  },
+  "palette": {"dominant": "#efe6d8", "secondary": "#cdb99a", "accent": "#9b2d20"},
+  "items": [
+    {"id": "seat-n", "type": "majlis-seat", "label": "جلسة شمالية", "x": 0.8, "z": 2.93, "w": 2.98, "d": 0.8, "h": 0.75, "seat_h": 0.38,
+     "color": "#cdb99a", "pattern": "sadu", "ref": "R2"},
+    {"id": "seat-w", "type": "majlis-seat", "label": "جلسة غربية", "x": 0.0, "z": 0.3, "w": 0.8, "d": 2.63, "h": 0.75, "seat_h": 0.38,
+     "color": "#cdb99a", "pattern": "sadu", "ref": "R2"},
+    {"id": "seat-e", "type": "majlis-seat", "label": "جلسة شرقية", "x": 3.78, "z": 1.05, "w": 0.8, "d": 1.88, "h": 0.75, "seat_h": 0.38,
+     "color": "#cdb99a", "pattern": "sadu", "ref": "R2"},
+    {"id": "rug", "type": "rug", "label": "سجادة JÄRNVÄG", "x": 1.14, "z": 1.0, "w": 2.3, "d": 1.6, "pattern": "persian", "color": "#d8b4a6",
+     "color2": "#8c5a52", "color3": "#efe2d3", "ref": "P1",
+     "product": {"name": "IKEA JÄRNVÄG 160x230 pink/beige", "url": "https://www.ikea.com/om/en/p/jaernvaeg-rug-low-pile-ornament-pattern-pink-beige-20595698/", "price": 45, "currency": "OMR"}},
+    {"id": "table1", "type": "coffee-table", "label": "طاولة الوسط", "x": 1.7, "z": 1.41, "w": 1.18, "d": 0.78, "h": 0.45, "color": "#3b2f2a", "ref": "P2",
+     "product": {"name": "IKEA LACK coffee table 118x78 black-brown", "url": "https://www.ikea.com/om/en/p/lack-coffee-table-black-brown-00104291/", "price": 17.9, "currency": "OMR"}},
+    {"id": "side-nw", "type": "side-table", "label": "طاولة ركنية", "x": 0.125, "z": 3.055, "w": 0.55, "d": 0.55, "h": 0.45, "style": "legs", "color": "#f2efe8", "ref": "P3",
+     "product": {"name": "IKEA LACK side table 55x55 white", "url": "https://www.ikea.com/om/en/p/lack-side-table-white-30449908/", "price": 5.5, "currency": "OMR"}},
+    {"id": "side-ne", "type": "side-table", "label": "طاولة ركنية", "x": 3.905, "z": 3.055, "w": 0.55, "d": 0.55, "h": 0.45, "style": "legs", "color": "#f2efe8", "ref": "P3",
+     "product": {"name": "IKEA LACK side table 55x55 white", "url": "https://www.ikea.com/om/en/p/lack-side-table-white-30449908/", "price": 5.5, "currency": "OMR"}},
+    {"id": "art1", "type": "wall-art", "label": "لوحة بألوان السدو", "wall": "W", "pos": 1.62, "y0": 1.05, "w": 1.4, "h": 0.8, "color": "#9b2d20", "ref": "R2"},
+    {"id": "curt-n", "type": "curtain", "label": "ستارة شيفون + معتمة", "wall": "N", "pos": 2.3, "w": 2.2, "h": 1.95, "y0": 0.8, "color": "#e8dccb", "ref": "R1"},
+    {"id": "lantern1", "type": "lantern", "label": "فانوس", "x": 0.03, "z": 0.0, "w": 0.28, "d": 0.28, "h": 0.55, "ref": "R2"},
+    {"id": "dallah", "type": "decor-object", "label": "دلة وصينية", "x": 1.85, "z": 1.6, "w": 0.4, "d": 0.3, "h": 0.3, "y0": 0.45, "color": "#b08d57", "nestIn": "table1", "ref": "R2"},
+    {"id": "plant1", "type": "plant", "label": "نبتة", "x": 4.13, "z": 0.55, "w": 0.45, "d": 0.45, "h": 1.4, "basis": "room:SE corner left free by the door swing"}
+  ],
+  "lights": [
+    {"id": "ch1", "type": "chandelier", "x": 2.29, "z": 1.8, "y": 2.3, "lumens": 2000, "kelvin": 3000, "ref": "R4"},
+    {"id": "dl1", "type": "downlight", "x": 1.0, "z": 0.9, "lumens": 600, "kelvin": 3000},
+    {"id": "dl2", "type": "downlight", "x": 2.29, "z": 0.9, "lumens": 600, "kelvin": 3000},
+    {"id": "dl3", "type": "downlight", "x": 3.58, "z": 0.9, "lumens": 600, "kelvin": 3000},
+    {"id": "dl4", "type": "downlight", "x": 1.0, "z": 2.7, "lumens": 600, "kelvin": 3000},
+    {"id": "dl5", "type": "downlight", "x": 2.29, "z": 2.7, "lumens": 600, "kelvin": 3000},
+    {"id": "dl6", "type": "downlight", "x": 3.58, "z": 2.7, "lumens": 600, "kelvin": 3000},
+    {"id": "cove", "type": "cove", "lumens": 1500, "kelvin": 3000, "ref": "R1"}
+  ],
+  "contractor_notes": [
+    "Majlis seating is made to measure: the upholstery workshop measures each wall on site. Runs: W 263 cm and E 188 cm against the walls, N 298 cm between them; the two 80 x 80 cm corners stay free for the corner tables. Seat height 38 cm, depth 80 cm, back cushions at most 75 cm high (window sill at 90 cm).",
+    "Sadu-band cushion covers: removable and washable (dust, coast humidity).",
+    "Curtains stop 5 cm above the seat backs (bottom hem at 80 cm, track at 2.75 m) so they hang free behind the majlis seating."
+  ]
+}

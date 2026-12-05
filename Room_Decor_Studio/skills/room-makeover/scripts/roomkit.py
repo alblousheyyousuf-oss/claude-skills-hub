@@ -12,6 +12,7 @@
   elevation <scene.json> --wall N|E|S|W [--out BASE]
   build     <scene.json> [--out out/room.glb]             3D model (glTF binary)
   viewer    <scene.json> [--glb F] [--design D] [--out out/viewer]   web/VR viewer folder (open, host, or Quest)
+  refsheet  <url> [--out research/refs/R1.jpg] [--max 12]   photos of a reference page on one numbered sheet - needs node + playwright
   preview   <viewerDir> [--out DIR] [--views a,b] [--xr]  headless screenshots (+ WebXR test) - needs node + playwright
   boq       <scene.json> [--out DIR]                      quantities and shopping list (csv + md)
   pack      <scene.json> [--design D] [--out DIR]         execution pack: drawings + schedules + BOQ (index.html)
@@ -199,6 +200,51 @@ def cmd_viewer(a):
     print(json.dumps(make_viewer(sc, glb, _out(a.out, os.path.join(base, "out", "viewer")), design)))
 
 
+def cmd_refsheet(a):
+    """Photos of a reference page -> one numbered contact sheet to look at (private working copy)."""
+    node = shutil.which("node")
+    if not node:
+        print("refsheet needs Node.js 18+ and playwright", file=sys.stderr)
+        sys.exit(4)
+    sheet = _out(a.out, os.path.join("research", "refs", "ref.jpg"))
+    folder = os.path.splitext(sheet)[0]
+    p = subprocess.run([node, os.path.join(HERE, "refsheet.mjs"), a.url, folder, "--max", str(a.max)],
+                       capture_output=True, text=True, timeout=300)
+    line = (p.stdout.strip().splitlines() or ["{}"])[-1]
+    try:
+        r = json.loads(line)
+    except json.JSONDecodeError:
+        print(p.stdout[-1500:], p.stderr[-1500:], file=sys.stderr)
+        sys.exit(2)
+    if r.get("images"):
+        from PIL import Image, ImageDraw
+        cols, tw, th = 4, 480, 320
+        ims = []
+        for im in r["images"]:
+            try:
+                x = Image.open(im["file"]).convert("RGB")
+                x.thumbnail((tw, th))
+                ims.append((im["n"], x))
+            except Exception:  # noqa: BLE001 - a broken image is skipped, not fatal
+                continue
+        rows = (len(ims) + cols - 1) // cols
+        canvas = Image.new("RGB", (cols * tw, rows * th), "white")
+        d = ImageDraw.Draw(canvas)
+        for k, (n, x) in enumerate(ims):
+            X, Y = (k % cols) * tw, (k // cols) * th
+            canvas.paste(x, (X, Y))
+            d.rectangle([X, Y, X + 34, Y + 22], fill="black")
+            d.text((X + 6, Y + 5), f"{n:02d}", fill="white")
+        os.makedirs(os.path.dirname(os.path.abspath(sheet)), exist_ok=True)
+        canvas.save(sheet, quality=85)
+        r["sheet"] = sheet
+    r["note"] = "private working copy for viewing: cite the page URL and photo number; never put these photos in deliverables"
+    for im in r.get("images", []):
+        im.pop("file", None)
+    print(json.dumps(r, ensure_ascii=False))
+    sys.exit(0 if r.get("ok") and r.get("images") else 2)
+
+
 def cmd_preview(a):
     out = _out(a.out, os.path.join(os.path.dirname(os.path.abspath(a.viewer)), "previews"))
     node = shutil.which("node")
@@ -281,6 +327,7 @@ def main():
     p = sp.add_parser("elevation"); p.add_argument("scene"); p.add_argument("--wall", required=True, choices=list("NESW")); p.add_argument("--out"); p.add_argument("--no-png", action="store_true"); p.set_defaults(fn=cmd_elevation)
     p = sp.add_parser("build"); p.add_argument("scene"); p.add_argument("--out"); p.set_defaults(fn=cmd_build)
     p = sp.add_parser("viewer"); p.add_argument("scene"); p.add_argument("--glb"); p.add_argument("--design"); p.add_argument("--out"); p.set_defaults(fn=cmd_viewer)
+    p = sp.add_parser("refsheet"); p.add_argument("url"); p.add_argument("--out"); p.add_argument("--max", type=int, default=12); p.set_defaults(fn=cmd_refsheet)
     p = sp.add_parser("preview"); p.add_argument("viewer"); p.add_argument("--out"); p.add_argument("--views", default="persp-sw,persp-ne,top,walk-door,walk-far"); p.add_argument("--xr", action="store_true"); p.set_defaults(fn=cmd_preview)
     p = sp.add_parser("boq"); p.add_argument("scene"); p.add_argument("--out"); p.set_defaults(fn=cmd_boq)
     p = sp.add_parser("pack"); p.add_argument("scene"); p.add_argument("--design"); p.add_argument("--out"); p.add_argument("--no-png", action="store_true"); p.set_defaults(fn=cmd_pack)

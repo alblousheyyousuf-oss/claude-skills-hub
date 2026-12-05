@@ -226,12 +226,18 @@ def audit(scene):
                             best[m] = nw
                             heapq.heappush(heap, (-nw, m))
 
-            def reach(name, x, z, kind):
-                i, j = cell(x, z)
-                k = idx(i, j)
-                if blocked[k]:
+            def reach(name, x, z, kind, strip=None):
+                """Width of the best route to a point - or, with `strip` (a list of points), to the best point of a
+                strip you can approach anywhere along (the front of a seat, the side of a bed). Measuring at one
+                point next to the furniture would cap the width at twice that gap, whatever the room is like."""
+                pts = strip or [(x, z)]
+                cells = [idx(*cell(px, pz)) for px, pz in pts if 0 < px < W and 0 < pz < D]
+                free = [k for k in cells if not blocked[k]]
+                if not free:
+                    k = cells[0] if cells else idx(*cell(x, z))
                     F.append(_f("WARN", "CIRC-03", f"target '{name}' point is occupied by {owner[k]}"))
                     return
+                k = max(free, key=lambda c: best[c])
                 wcm = round(best[k] * 100) if best[k] >= 0 else -1
                 routes.append({"target": name, "kind": kind, "cm": wcm})
                 if wcm < 0:
@@ -248,26 +254,45 @@ def audit(scene):
                     o = 0.45
                     px = w["pos"] if w["wall"] in ("S", "N") else (o if w["wall"] == "W" else W - o)
                     pz = w["pos"] if w["wall"] in ("W", "E") else (o if w["wall"] == "S" else D - o)
+                    k = idx(*cell(px, pz))
+                    low = next((it for it in items if it["id"] == owner[k]), None) if blocked[k] else None
+                    if low is not None and low.get("h", 1.0) + 0.05 <= w.get("sill", 0.9):
+                        # a low seat or bench under the window (majlis seating, window seat): you reach across it
+                        F.append(_f("INFO", "CIRC-03", f"window {w['id']} is reached across {low['id']} ({low.get('h')} m high, "
+                                                       f"under the {w.get('sill', 0.9)} m sill) - keep handles and curtain cords within reach"))
+                        continue
                     reach(f"window {w['id']}", px, pz, "window")
+            def front_strip(it, dirx, dirz, half_len, depth_max):
+                """Points in a strip beside one face of `it`: up to depth_max out, along its whole length."""
+                lx, lz = -dirz, dirx
+                out = []
+                n_len = max(1, int(half_len * 2 / 0.1))
+                for a in range(n_len + 1):
+                    t = -half_len + 0.05 + a * (2 * half_len - 0.1) / max(1, n_len)
+                    for dd in (0.1, 0.2, 0.3, 0.45):
+                        if dd > depth_max:
+                            break
+                        out.append((it["cx"] + dirx * dd + lx * t, it["cz"] + dirz * dd + lz * t))
+                return out
+
             for it in items:
                 if it["type"] in SEATS and it["mount"] == "floor":
                     fx, fz = FACING_VEC[it["facing"]]
-                    for off in (0.3, 0.2, 0.45):
-                        px, pz = it["cx"] + fx * (it["ld"] / 2 + off), it["cz"] + fz * (it["ld"] / 2 + off)
-                        if 0 < px < W and 0 < pz < D and not blocked[idx(*cell(px, pz))]:
-                            reach(f"front of {it['id']}", px, pz, "seat")
-                            break
-                    else:
-                        if it["type"] != "chair":
-                            F.append(_f("WARN", "CIRC-03", f"no free floor in front of {it['id']}"))
+                    half_d = it["ld"] / 2
+                    strip = [(px + fx * half_d, pz + fz * half_d) for px, pz in front_strip(it, fx, fz, it["lw"] / 2, 0.45)]
+                    if any(0 < px < W and 0 < pz < D and not blocked[idx(*cell(px, pz))] for px, pz in strip):
+                        reach(f"front of {it['id']}", 0, 0, "seat", strip=strip)
+                    elif it["type"] != "chair":
+                        F.append(_f("WARN", "CIRC-03", f"no free floor in front of {it['id']}"))
                 if it["type"] == "bed":
                     for side in _left_right(it["facing"]):
                         g = free_distance(n, it, side)
                         if g > 0.15:
                             sx2, sz2 = FACING_VEC[side]
-                            px = it["cx"] + sx2 * (it["lw"] / 2 + min(g / 2, 0.3))
-                            pz = it["cz"] + sz2 * (it["lw"] / 2 + min(g / 2, 0.3))
-                            reach(f"{side} side of {it['id']}", px, pz, "bed")
+                            half_w = it["lw"] / 2
+                            strip = [(px + sx2 * half_w, pz + sz2 * half_w)
+                                     for px, pz in front_strip(it, sx2, sz2, it["ld"] / 2, min(g - 0.05, 0.45))]
+                            reach(f"{side} side of {it['id']}", 0, 0, "bed", strip=strip)
             if not routes:
                 reach("far corner", W - 0.4 if main["wall"] != "E" else 0.4, D - 0.4 if main["wall"] != "N" else 0.4, "corner")
 

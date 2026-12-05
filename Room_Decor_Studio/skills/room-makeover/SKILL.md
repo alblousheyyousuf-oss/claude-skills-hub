@@ -27,7 +27,7 @@ RK="python3 ${CLAUDE_SKILL_DIR}/scripts/roomkit.py"      # from the other skills
 $RK --help
 ```
 Python 3.8+ only; Pillow for PNG output (grid, zoom, plan PNGs); Node 18+ with Playwright only for
-`preview` (screenshots and the emulated VR test). Exit codes: 0 ok, 2 findings, 3 invalid input, 4 missing
+`preview` (screenshots and the emulated VR test) and `refsheet` (photos of a reference page). Exit codes: 0 ok, 2 findings, 3 invalid input, 4 missing
 dependency. Every command prints what it wrote; read the output instead of assuming.
 
 ## Project

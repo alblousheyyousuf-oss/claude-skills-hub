@@ -13,6 +13,11 @@
       "name": "contemporary-art-studio",
       "source": "./Contemporary_Art_Studio",
       "description": "Fine-art ideation studio: object art, installation, conceptual, performance and contemporary art (16 skills + shared library, Arabic/English)."
+    },
+    {
+      "name": "room-decor-studio",
+      "source": "./Room_Decor_Studio",
+      "description": "Empty room to decorated 3D/VR room: measure from photos, research and select real decor references, lay out furniture, GLB + WebXR viewer, execution drawings and BOQ (6 skills + roomkit CLI, Arabic/English)."
     }
   ]
 }

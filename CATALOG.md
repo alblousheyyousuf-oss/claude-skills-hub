@@ -34,6 +34,13 @@ performance-and-time, gulf-arab-art-context, studio-crit, titles-and-wall-text, 
 26 vendored (MIT / CC0 / CC BY-NC-SA): lateral-thinking toolkit, generative-thinking, art-critique (Carroll), paks art methods, artist statement,
 exhibition planning, fine-artist/curator judgment, Valeria curatorial skills. Classified catalog: `Contemporary_Art_Studio/CATALOG.md`.
 
+## Room Decor Studio (`Room_Decor_Studio/`, bundle `room`)
+6 own skills, empty room to decorated 3D/VR room: room-makeover (entry, stage gates, shared `roomkit` CLI and scene schema),
+room-capture (measure from photos or a plan, with stated uncertainty), decor-research (real references, weighted selection, adaptation level),
+furniture-layout (placement + clearance/circulation/lighting audit), room-3d-vr (GLB + WebXR viewer, emulated Quest 3 test),
+decor-execution-pack (setting-out, lighting plan, elevations, BOQ). Knowledge adapted with attribution (MIT): gitkvash/home-design-toolkit,
+pepuscz/planhaus; three.js (MIT) reused. Worked example: `Room_Decor_Studio/examples/majlis-muscat/`. Sources: `Room_Decor_Studio/SOURCES.md`.
+
 ## Vendored (copied with licence, see each `SOURCE.md`)
 | Source | Licence | Skills | Why |
 |---|---|---|---|

@@ -34,7 +34,12 @@ RK="python3 ${CLAUDE_SKILL_DIR}/../room-makeover/scripts/roomkit.py"
    section 1-3 for which sources count and the query recipes.
 3. **Search and open.** Use the web search tool, then open each promising page (web fetch). Only a page
    you opened in this session can become a reference; a remembered project cannot. Social and pin boards
-   are for discovery: follow them to the designer's or publisher's page.
+   are for discovery: follow them to the designer's or publisher's page. A text fetch does not show the
+   photos, and a design is mostly in its photos: for each project you keep, run
+   `$RK refsheet <url> --out research/refs/R1.jpg`, look at the numbered sheet it prints, and cite what
+   you saw as "(photos 01-04) ...". The photos belong to their owners: `research/refs/` is a private
+   working folder, never put it in deliverables or commits. Some sites refuse automated fetches (403/429);
+   note them and move on.
 4. **Record references** in `design.json`: `id`, `title`, `url`, `source`, `kind`, `region`, `accessed`
    (today), and `observed` = what is visible or stated (layout, seating type and height, materials,
    colours, ceiling, lighting, textiles, objects, dimensions when stated). Aim for 5-8, at least 3, at least
@@ -52,7 +57,8 @@ RK="python3 ${CLAUDE_SKILL_DIR}/../room-makeover/scripts/roomkit.py"
    references). Record each change: what, from which reference, why.
 9. **Elements**: list the design's elements (seating, rug, wall treatment, ceiling, lighting, curtains,
    accents) each with `refs` or a `basis` (`rule:`, `user:`, `room:`), then `$RK validate design.json`.
-10. **Notes**: `research/notes.md` = the queries, pages opened, pages rejected and why, prices and dates.
+10. **Notes**: `research/notes.md` = the queries, pages opened, pages refused or rejected and why, prices
+   and dates (example: `examples/majlis-muscat/research/notes.md` in the studio folder).
 
 ## Acceptance
 

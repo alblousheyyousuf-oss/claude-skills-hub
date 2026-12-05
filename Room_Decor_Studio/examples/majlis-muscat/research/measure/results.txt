@@ -1,0 +1,11 @@
+# plane: floor  reference: rect rug 200x140 read by eye  (pixel error 2.0 px)
+north wall (floor line)      4.558 m  +/- 8.9 cm  (95%: 4.470..4.642)
+# plane: floor  reference: rect rug 200x140 read by eye  (pixel error 2.0 px)
+east wall (floor line)       3.704 m  +/- 8.5 cm  (95%: 3.635..3.789)
+# plane: floor  reference: rect rug 200x140 read by eye  (pixel error 4.0 px)
+SE corner to door leaf end   1.371 m  +/- 12.5 cm  (95%: 1.263..1.496)
+door leaf width              0.860 m  +/- 9.5 cm  (95%: 0.780..0.955)
+SE corner to leaf other end  1.573 m  +/- 18.7 cm  (95%: 1.407..1.760)
+WARN SE corner to door leaf end: uncertainty 12 cm (> 5%) - confirm with a tape
+WARN door leaf width: uncertainty 10 cm (> 5%) - confirm with a tape
+WARN SE corner to leaf other end: uncertainty 19 cm (> 5%) - confirm with a tape

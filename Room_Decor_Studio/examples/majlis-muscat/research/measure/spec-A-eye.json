@@ -1,0 +1,4 @@
+{"image": "../../input/photo-sw.png", "plane": "floor",
+ "reference": {"type": "rect", "px": [[1030.5, 1101], [1494, 816], [1120, 675], [704.5, 801]], "size": [2.0, 1.4], "note": "rug 200x140 read by eye"},
+ "points": {"NW": [147, 787], "NE": [1094.5, 583.5]},
+ "distances": [["NW", "NE", "north wall (floor line)"]], "pixel_error": 2}
