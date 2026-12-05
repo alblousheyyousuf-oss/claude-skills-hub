@@ -5,10 +5,10 @@
 | 1 capture (room-capture) | provisional | scene.json room: 4.0 x 3.5 m from the owner; ceiling, window, door assumed | size given by owner 2026-12-05 |
 | 2 research + select (decor-research) | provisional | research/notes.md, design.json (A 86, C 72, B 62), major adaptation | style delegated to designer |
 | 3 layout (furniture-layout) | provisional | scene.json items; check: 0 errors, 0 warnings, 1 info; routes 76 cm | |
-| 4 3D + VR (room-3d-vr) | provisional | out/room.glb (0.31 MB, 2.6k tris), out/viewer/, out/previews/ (emulated Quest 3 OK) | |
+| 4 3D + VR (room-3d-vr) | provisional | out/room.glb (1.0 MB, 4.4k tris, photo-scanned CC0 surfaces), out/viewer/, out/previews/ (emulated Quest 3 OK) | layout approved 2026-12-05 ("excellent"); asked for realistic textures |
 | 5 execution pack (decor-execution-pack) | provisional | out/exec/index.html, boq.csv: 11 priced lines = OMR 473.5 | |
 
-"Provisional" = built on the assumptions below; the owner has not yet seen the result.
+"Provisional" = built on the assumptions below (to measure on site). The owner saw the 3D and approved the layout.
 
 ## Orientation (from the owner's photos)
 N = AC wall (3.5 m), W = window wall, S = door wall (door at the E end), E = wall with the switch panel.
@@ -19,6 +19,10 @@ N = AC wall (3.5 m), W = window wall, S = door wall (door at the E end), E = wal
   terracotta N wall; oak slats 90 cm along each bed; LACK shelf and reading light over each bed;
   4 downlights + 2 reading lights + 2 desk lamps, all 3500 K (~98 lux average).
 - AC kept where it is (owner). Ceiling fan and single ceiling light removed (designer).
+- Owner 2026-12-05: "excellent, but I want realistic textures" (minor change, stage 4 only): oak grain on
+  wardrobes, nightstands and slats (real battens), linen curtains and chairs, cotton bedding with soft pillows
+  and a draped duvet, plaster walls, marble-look porcelain floor with 3 mm joints, contact shadows,
+  reflections. Pinboard over desk 2 became a fabric board (it read as a painting).
 - First layout failed CIRC-01 (desk 2 chair + plant at the door, < 50 cm): wardrobe 2 moved west,
   desk 2 and bed 2 moved north, plant dropped.
 

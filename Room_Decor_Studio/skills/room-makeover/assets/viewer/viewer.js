@@ -38,8 +38,12 @@ const dolly = new THREE.Group();
 dolly.add(camera);
 scene.add(dolly);
 
-const hemi = new THREE.HemisphereLight('#fff8ee', '#b9ab98', 1.7);
+const hemi = new THREE.HemisphereLight('#fff8ee', '#d4c8b6', 1.7);
 scene.add(hemi);
+// light reflected by the floor onto the ceiling and the undersides (no light from above): without it the
+// ceiling reads dark grey, which no real lit room does
+const bounce = new THREE.HemisphereLight('#000000', '#efe4d4', 1.3);
+scene.add(bounce);
 const sun = new THREE.DirectionalLight('#fff3e2', 1.6);
 const win = (meta.windows || [])[0];
 const sunDir = win ? { S: [0, 1], N: [0, -1], W: [-1, 0], E: [1, 0] }[win.wall] : [-0.6, 0.8];
@@ -52,6 +56,27 @@ sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -W, right: W, top: D, bottom: -D, near: 0.5, far: 30 });
 sun.shadow.bias = -0.0005;
 scene.add(sun, sun.target);
+
+// Reflections: a small procedural room (bright window on the real window's side, ceiling panels, warm walls)
+// prefiltered into an environment map, so oak, marble and lacquer catch light as in a real room. Nothing
+// to download; it also lights the photo-scanned surfaces' relief (normal maps) from every side.
+function roomEnvironment() {
+  const env = new THREE.Scene();
+  const box = new THREE.BoxGeometry(1, 1, 1);
+  const basic = (k, c = '#ffffff') => { const m = new THREE.MeshBasicMaterial({ color: c }); m.color.multiplyScalar(k); return m; };
+  const add = (mat, x, y, z, sx, sy, sz) => { const o = new THREE.Mesh(box, mat); o.position.set(x, y, z); o.scale.set(sx, sy, sz); env.add(o); };
+  const shell = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: '#8a847b', side: THREE.BackSide }));
+  shell.scale.set(10, 4, 10); shell.position.y = 2; env.add(shell);
+  add(basic(0.55, '#b9ab98'), 0, 0.02, 0, 9.8, 0.04, 9.8);                  // floor bounce
+  const side = { W: [-4.95, 0, 0.1, 3], E: [4.95, 0, 0.1, 3], S: [0, 4.95, 3, 0.1], N: [0, -4.95, 3, 0.1] }[win ? win.wall : 'W'];
+  add(basic(7, '#f4f7fb'), side[0], 1.9, side[1], side[2], 1.6, side[3]);    // daylight window
+  add(basic(3.2, '#fff4e6'), -1.5, 3.95, 0, 1.2, 0.05, 1.2);                // ceiling panels
+  add(basic(3.2, '#fff4e6'), 1.5, 3.95, 0, 1.2, 0.05, 1.2);
+  return env;
+}
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(roomEnvironment(), 0.04).texture;
+pmrem.dispose();
 
 const centre = new THREE.Vector3(W / 2, 1.0, -D / 2);
 const walls = {};
@@ -86,13 +111,15 @@ gltf.scene.traverse((o) => {
   if (o.name && o.name.startsWith('wall-')) walls[o.name.slice(5)] = o;
   if (o.name === 'ceiling') ceiling = o;
   if (o.name === 'floor') floor = o;
-  if (o.userData && o.userData.type && !['wall', 'floor', 'ceiling'].includes(o.userData.type)) pickables.push(o);
+  if (o.userData && o.userData.type && !['wall', 'floor', 'ceiling', 'shadow'].includes(o.userData.type)) pickables.push(o);
 });
 punctual.sort((a, b) => b.userData.base - a.userData.base);
 lightLux = lightLux * 0.36 / Math.max(1, W * D);   // utilisation 0.45 x maintenance 0.8, as rk_check
 
 function applyLight() {
-  hemi.intensity = night ? 8 * U : 1.7;
+  hemi.intensity = night ? 8 * U : 1.0;
+  bounce.intensity = night ? Math.min(1.2, lightLux * 0.5 * U * 3) : 1.3;
+  scene.environmentIntensity = night ? 0.12 : 0.55;
   sun.intensity = night ? 0 : 1.6;
   renderer.toneMappingExposure = night ? Math.min(5, Math.max(1, 300 / (lightLux + 15))) : 1.0;
   scene.background.set(night ? '#1b1a1f' : '#e9e6e1');

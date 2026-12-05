@@ -20,7 +20,7 @@
 | furniture | طاولة جانبية | 42x40x50 cm | 2 | pcs | - | ns-1, ns-2 |
 | furniture | خزانة الطالب 2 | IKEA ANKARUDDEN wardrobe, sliding doors, oak effect 98x60x190 98x60x190 cm | 1 | pcs | 99 OMR |  |
 | furniture | مكتب الطالب 2 | IKEA MICKE desk, white 73x50 73x50x75 cm | 1 | pcs | 19.5 OMR |  |
-| decor | لوحة تثبيت | 60x2x45 cm | 1 | pcs | - |  |
+| furniture | لوحة تثبيت قماشية | 60x2x45 cm | 1 | pcs | - |  |
 | furniture | سرير الطالب 2 | IKEA TARVA bed frame 90x200, white stained (mattress and slatted base separate) 98x209x92 cm | 1 | pcs | 49 OMR |  |
 | decor | سجادة الممر | IKEA ELSYSTEM rug, low pile, multicolour 133x195 133x195x2 cm | 1 | pcs | 27.9 OMR |  |
 | existing | مكيف (يبقى) | 90x22x30 cm | 1 | pcs | - | existing - keep in place and protect; not to buy |

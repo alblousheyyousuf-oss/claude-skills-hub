@@ -28,6 +28,13 @@ Dimension & Interior Space*; NKBA planning guidelines; Lifetime Homes; RTINGS/TH
 - IKEA in Oman: https://www.ikea.com/om/en/stores/ and
   https://www.ikea.com/global/en/newsroom/retail/welcome-to-the-family-ikea-muscat-220619
 
+## Bundled data (not code)
+
+- Photo-scanned PBR textures in `skills/room-makeover/assets/textures/`: Poly Haven (oak_veneer_01,
+  rough_linen, cotton_jersey, leather_white, plastered_wall_04, laminate_floor_02) and ambientCG (Marble021).
+  All CC0 1.0. Downloaded 2026-12-05 and prepared by `tools/fetch_textures.py`; details in that folder's
+  `SOURCE.md` and `library.json`.
+
 ## Candidates evaluated and not used as code
 
 Read but not run (third-party code is not executed without the owner's approval): gitkvash/home-design-toolkit,

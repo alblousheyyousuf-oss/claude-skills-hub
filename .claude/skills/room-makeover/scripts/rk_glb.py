@@ -21,6 +21,13 @@ PRESETS = {  # metallic, roughness
 }
 WOOD = "#6b4f3a"
 BRASS = "#b08d57"
+TEX_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "textures")
+# which photo-scanned set (assets/textures/library.json) a preset gets by default; None = smooth
+SURFACE_OF = {"wood": "wood", "fabric": "linen", "leather": "leather", "paint": "plaster", "plaster": "plaster",
+              "marble": "marble", "rattan": "linen"}
+# a set tints the item's colour by colour / set mean; above this ratio the colour is too light to carry
+# grain or weave (white laminate, white lacquer, white sheets): the surface stays smooth instead
+TINT_MAX = 1.12
 
 
 def lin(c):
@@ -103,15 +110,17 @@ class Prim:
                     # CCW seen from +y for top: centre, a0, a1 goes clockwise when viewed from above (x right, z down)
                     self.idx += [o, o + 2, o + 1] if ny > 0 else [o, o + 1, o + 2]
 
-    def sphere(self, cx, cy, cz, r, seg=12, rings=8, sy=1.0):
+    def sphere(self, cx, cy, cz, r, seg=12, rings=8, sy=1.0, sx=1.0, sz=1.0):
         o = len(self.pos)
         for j in range(rings + 1):
             th = math.pi * j / rings
             for i in range(seg + 1):
                 ph = 2 * math.pi * i / seg
                 n = (math.sin(th) * math.cos(ph), math.cos(th), math.sin(th) * math.sin(ph))
-                self.pos.append((cx + r * n[0], cy + r * sy * n[1], cz + r * n[2]))
-                self.nrm.append(n)
+                self.pos.append((cx + r * sx * n[0], cy + r * sy * n[1], cz + r * sz * n[2]))
+                e = (n[0] / sx, n[1] / sy, n[2] / sz)  # ellipsoid normal
+                el = math.sqrt(e[0] ** 2 + e[1] ** 2 + e[2] ** 2) or 1.0
+                self.nrm.append((e[0] / el, e[1] / el, e[2] / el))
                 self.uv.append((i / seg, j / rings))
         for j in range(rings):
             for i in range(seg):
@@ -149,7 +158,7 @@ class Place:
 
 # ---------------------------------------------------------------- builder
 class Builder:
-    def __init__(self):
+    def __init__(self, realistic=True):
         self.materials, self._mat_keys = [], {}
         self.images, self.textures, self._tex_keys = [], [], {}
         self.meshes, self.nodes = [], []
@@ -157,6 +166,11 @@ class Builder:
         self.bin = bytearray()
         self.views, self.accessors = [], []
         self.uses_strength = False
+        self.realistic = realistic
+        self.uses_transform = False
+        self.uv_m = {}       # material index -> metres covered by one texture repeat (scales box UVs, which are in m)
+        self._lib = None
+        self._surf = {}
 
     def tex(self, key, data, mime="image/png"):
         if key in self._tex_keys:
@@ -166,18 +180,68 @@ class Builder:
         self._tex_keys[key] = len(self.textures) - 1
         return self._tex_keys[key]
 
-    def mat(self, color="#cccccc", preset="paint", tex=None, alpha=None, emissive=None, strength=1.0, double=False, mask=False, name=None):
-        key = (color, preset, tex, alpha, emissive, strength, double, mask)
+    def surface(self, key):
+        """Texture indices + metadata of one photo-scanned set, or None (library missing, or plain build)."""
+        if not self.realistic or not key:
+            return None
+        if self._lib is None:
+            try:
+                with open(os.path.join(TEX_DIR, "library.json"), encoding="utf-8") as f:
+                    self._lib = json.load(f)
+            except (OSError, ValueError):
+                self._lib = {}
+        meta = self._lib.get(key)
+        if not meta:
+            return None
+        if key not in self._surf:
+            idx = {}
+            for role, fn in meta["files"].items():
+                try:
+                    with open(os.path.join(TEX_DIR, fn), "rb") as f:
+                        idx[role] = self.tex("lib:" + fn, f.read(), "image/jpeg")
+                except OSError:
+                    self._surf[key] = None
+                    return None
+            self._surf[key] = dict(meta, **idx)
+        return self._surf[key]
+
+    def mat(self, color="#cccccc", preset="paint", tex=None, alpha=None, emissive=None, strength=1.0, double=False, mask=False,
+            name=None, surface="auto", uv_m=None, fit=None):
+        key = (color, preset, tex, alpha, emissive, strength, double, mask, surface, uv_m, fit)
         if key in self._mat_keys:
             return self._mat_keys[key]
         r, g, b = T.hex_rgb(color)
         m, ro = PRESETS.get(preset, PRESETS["paint"])
         pbr = {"baseColorFactor": [lin(r), lin(g), lin(b), 1.0 if alpha is None else alpha],
                "metallicFactor": m, "roughnessFactor": ro}
+        md = {"name": name or f"{preset}-{color}", "pbrMetallicRoughness": pbr}
         if tex is not None:
             pbr["baseColorTexture"] = {"index": tex}
             pbr["baseColorFactor"][:3] = [1.0, 1.0, 1.0]
-        md = {"name": name or f"{preset}-{color}", "pbrMetallicRoughness": pbr}
+            S = self.surface(surface) if fit and surface not in ("auto", None) else None
+            if S:
+                # a pattern stretched over the piece (rug) + the set's relief at its real size on top
+                tt = {"KHR_texture_transform": {"scale": [round(fit[0] / S["size_m"][0], 3), round(fit[1] / S["size_m"][1], 3)]}}
+                md["normalTexture"] = {"index": S["normal"], "scale": S.get("normal_scale", 1.0), "extensions": tt}
+                pbr["metallicRoughnessTexture"] = {"index": S["orm"], "extensions": tt}
+                pbr["roughnessFactor"] = round(min(1.0, ro / S.get("rough_mean", 0.9)), 3)
+                self.uses_transform = True
+        elif not emissive and (alpha is None or alpha >= 1):
+            S = self.surface(SURFACE_OF.get(preset) if surface == "auto" else surface)
+            if S:
+                f = [lin(c) / S["mean"] for c in (r, g, b)]
+                if max(f) <= TINT_MAX:
+                    # real grain / weave / veining under the design's own colour
+                    pbr["baseColorFactor"][:3] = [min(1.0, x) for x in f]
+                    pbr["baseColorTexture"] = {"index": S["color"]}
+                    pbr["metallicRoughnessTexture"] = {"index": S["orm"]}
+                    pbr["roughnessFactor"] = round(min(1.0, ro / S.get("rough_mean", 0.9)), 3)
+                    md["normalTexture"] = {"index": S["normal"], "scale": S.get("normal_scale", 1.0)}
+                    md["occlusionTexture"] = {"index": S["orm"], "strength": 0.8}
+                    md["name"] = name or f"{preset}-{color}-{S['id']}"
+                    self.uv_m[len(self.materials)] = uv_m or S["size_m"][0]
+                elif preset == "wood":
+                    pbr["roughnessFactor"] = 0.42  # too light for grain: read as laminate / lacquer
         if emissive:
             er, eg, eb = T.hex_rgb(emissive)
             md["emissiveFactor"] = [lin(er), lin(eg), lin(eb)]
@@ -220,7 +284,8 @@ class Builder:
             n = len(p.pos)
             pos = struct.pack(f"<{n * 3}f", *[c for v in p.pos for c in v])
             nrm = struct.pack(f"<{n * 3}f", *[c for v in p.nrm for c in v])
-            uv = struct.pack(f"<{n * 2}f", *[c for v in p.uv for c in v])
+            k = 1.0 / self.uv_m.get(mk, 1.0)  # box UVs are metres: one repeat = the set's real size
+            uv = struct.pack(f"<{n * 2}f", *[c * k for v in p.uv for c in v])
             mn = [min(v[i] for v in p.pos) for i in range(3)]
             mx = [max(v[i] for v in p.pos) for i in range(3)]
             if n < 65536:
@@ -276,6 +341,8 @@ class Builder:
             ext.append("KHR_lights_punctual")
         if self.uses_strength:
             ext.append("KHR_materials_emissive_strength")
+        if self.uses_transform:
+            ext.append("KHR_texture_transform")
         if ext:
             g["extensionsUsed"] = ext
         js = json.dumps(g, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
@@ -301,9 +368,11 @@ class ItemMesh:
         X, Z = self.p.pt(lx, lz)
         self.P(mk).cyl(X, Z, y0, y1, r0, r1, seg, caps)
 
-    def sphere(self, mk, lx, y, lz, r, sy=1.0):
+    def sphere(self, mk, lx, y, lz, r, sy=1.0, sx=1.0, sz=1.0, seg=12, rings=8):
         X, Z = self.p.pt(lx, lz)
-        self.P(mk).sphere(X, y, Z, r, sy=sy)
+        if self.p.f in ("E", "W"):  # local x runs along world z
+            sx, sz = sz, sx
+        self.P(mk).sphere(X, y, Z, r, seg, rings, sy=sy, sx=sx, sz=sz)
 
     def front_quad(self, mk, lx0, lx1, y0, y1, lz):
         """Vertical quad facing the item's front; uv (0,0) = top-left as seen by someone facing it."""
@@ -317,6 +386,10 @@ class ItemMesh:
 # ---------------------------------------------------------------- furniture library
 def _c(it, k, default):
     return it.get(k) or default
+
+
+def _darker(color, k):
+    return "#%02x%02x%02x" % tuple(int(v * k) for v in T.hex_rgb(color))
 
 
 def _legs(m, mk, lw, ld, h, inset=0.05, r=0.02):
@@ -382,7 +455,7 @@ def f_majlis(m, it, b):
 
 def f_chair(m, it, b):
     lw, ld, h = it["lw"], it["ld"], it["h"]
-    w = b.mat(_c(it, "color2", it["color"]), "wood")
+    w = b.mat(_c(it, "color2", it["color"]), it.get("material2", "wood"))
     s = b.mat(it["color"], it.get("material", "fabric"))
     sh = it.get("seat_h", 0.46)
     _legs(m, w, lw, ld, sh - 0.05, 0.04, 0.017)
@@ -464,23 +537,39 @@ def f_storage(m, it, b):
 def f_bed(m, it, b):
     lw, ld, h = it["lw"], it["ld"], it["h"]
     frame = b.mat(_c(it, "color2", "#8a7560"), it.get("material", "fabric"))
-    sheet = b.mat(_c(it, "color", "#f1ede6"), "fabric")
+    duvet = b.mat(_c(it, "color", "#f1ede6"), "fabric", surface="cotton")
+    sheet = b.mat("#%02x%02x%02x" % T._mix(T.hex_rgb(_c(it, "color", "#f1ede6")), (250, 249, 246), 0.6), "fabric", surface="cotton")
     throw = b.mat(_c(it, "color3", "#b9a48a"), "fabric")
     base_h, mat_h = 0.3, 0.24
+    top = base_h + mat_h
     m.box(frame, -lw / 2, lw / 2, 0.06, base_h, -ld / 2 + 0.08, ld / 2)
     m.box(frame, -lw / 2, lw / 2, 0, max(h, 0.9), -ld / 2, -ld / 2 + 0.08)
-    m.box(sheet, -lw / 2 + 0.03, lw / 2 - 0.03, base_h, base_h + mat_h, -ld / 2 + 0.09, ld / 2 - 0.02)
-    for s in (-1, 1):
-        x = s * lw / 4
-        m.box(sheet, x - lw / 4 + 0.05, x + lw / 4 - 0.05, base_h + mat_h, base_h + mat_h + 0.12, -ld / 2 + 0.1, -ld / 2 + 0.45)
-    m.box(throw, -lw / 2 + 0.01, lw / 2 - 0.01, base_h + mat_h - 0.05, base_h + mat_h + 0.03, ld / 2 - 0.55, ld / 2)
+    m.box(sheet, -lw / 2 + 0.03, lw / 2 - 0.03, base_h, top, -ld / 2 + 0.09, ld / 2 - 0.02)
+    # duvet: folded back below the pillows, hanging 20 cm over both sides and the foot
+    xo, zf, dz0 = lw / 2 - 0.005, ld / 2 + 0.005, -ld / 2 + 0.62
+    m.box(duvet, -xo, xo, top - 0.005, top + 0.05, dz0, zf)
+    for sgn in (-1, 1):
+        m.box(duvet, sgn * xo - (0.02 if sgn > 0 else 0), sgn * xo + (0.02 if sgn < 0 else 0), top - 0.2, top + 0.05, dz0, zf)
+    m.box(duvet, -xo, xo, top - 0.2, top + 0.05, zf - 0.02, zf)
+    m.box(duvet, -xo + 0.01, xo - 0.01, top + 0.04, top + 0.085, dz0, dz0 + 0.14)  # turned-down fold
+    # throw across the foot, draped over the sides
+    m.box(throw, -xo - 0.006, xo + 0.006, top + 0.05, top + 0.068, ld / 2 - 0.5, zf + 0.006)
+    for sgn in (-1, 1):
+        m.box(throw, sgn * (xo + 0.006) - (0.012 if sgn > 0 else 0), sgn * (xo + 0.006) + (0.012 if sgn < 0 else 0),
+              top - 0.12, top + 0.068, ld / 2 - 0.5, zf + 0.006)
+    # soft pillows: one 70 x 45 across a single bed, two side by side on a wider one
+    n = 1 if lw < 1.3 else 2
+    pw = min(0.7, (lw - 0.1) / n - 0.04)
+    for k in range(n):
+        x = -lw / 2 + 0.05 + (k + 0.5) * (lw - 0.1) / n
+        m.sphere(sheet, x, top + 0.065, -ld / 2 + 0.33, pw / 2, sy=0.13 / pw * 2 / 2, sz=0.45 / pw, seg=18, rings=10)
 
 
 def f_rug(m, it, b):
     style = it.get("pattern", "plain")
     cols = it.get("pattern_colors") or [it["color"], _c(it, "color2", "#6b3e2e"), _c(it, "color3", "#d9c3a0"), "#3b3230"]
     tx = b.tex(f"rug-{style}-{'-'.join(cols)}", T.rug(style, cols))
-    mk = b.mat("#ffffff", "fabric", tex=tx)
+    mk = b.mat("#ffffff", "fabric", tex=tx, surface="linen", fit=(round(it["lw"], 2), round(it["ld"], 2)))
     m.box(mk, -it["lw"] / 2, it["lw"] / 2, 0.002, it["h"], -it["ld"] / 2, it["ld"] / 2, fit_top=True)
 
 
@@ -503,7 +592,7 @@ def f_curtain(m, it, b):
 
 def f_plant(m, it, b):
     pot = b.mat(_c(it, "color2", "#c9b8a2"), "ceramic")
-    leaf = b.mat(it["color"], "fabric")
+    leaf = b.mat(it["color"], "fabric", surface=None)
     trunk = b.mat("#5b4636", "wood")
     r = min(it["lw"], it["ld"]) / 2
     ph = min(0.4, it["h"] * 0.3)
@@ -598,7 +687,19 @@ def f_wall(m, it, b, palette):
             m.cyl(dec, x, 0, y0 + 0.03, y0 + 0.03 + (0.22, 0.14, 0.18)[k], 0.05 + 0.01 * k, None, 12)
     elif t == "wall-panel":
         style = it.get("style", "slats")
-        if style == "slats":
+        if style == "slats" and b.surface("wood"):
+            # real slats: 4 cm battens, 1.5 cm shadow gaps, on a dark backing board
+            back = b.mat(_c(it, "color2", _darker(it["color"], 0.45)), "wood")
+            slat = b.mat(it["color"], "wood")
+            bd = min(0.009, ld / 3)
+            m.box(back, -lw / 2, lw / 2, y0, y0 + h, -ld / 2, -ld / 2 + bd)
+            sw, gap = it.get("slat_w", 0.04), it.get("slat_gap", 0.015)
+            n = max(1, int((lw + gap) / (sw + gap)))
+            x = -(n * sw + (n - 1) * gap) / 2
+            for _ in range(n):
+                m.box(slat, x, x + sw, y0, y0 + h, -ld / 2 + bd, ld / 2)
+                x += sw + gap
+        elif style == "slats":
             tx = b.tex(f"slats-{it['color']}", T.slats(it["color"]))
             mk = b.mat("#ffffff", "wood", tex=tx)
             m.box(mk, -lw / 2, lw / 2, y0, y0 + h, -ld / 2, ld / 2, tex_m=0.5)
@@ -696,13 +797,21 @@ def wall_material(b, fin, wall):
     if finish == "tile":
         tx = b.tex(f"wt-{color}", T.tiles(color, marble=spec.get("marble", False)))
         return b.mat("#ffffff", "ceramic", tex=tx), spec.get("tile", 0.6)
-    return b.mat(color, "plaster" if finish == "plaster" else "paint"), 1.0
+    mk = b.mat(color, "plaster" if finish == "plaster" else "paint")
+    return mk, 1.0  # UVs in metres; a photo-scanned set scales itself (Builder.uv_m)
 
 
 def floor_material(b, fin):
     f = fin.get("floor", {}) or {}
     color = f.get("color", "#d8cbb6")
     kind = f.get("finish", "porcelain")
+    if kind in ("wood", "parquet", "laminate", "vinyl") and b.surface("laminate"):
+        return b.mat(color, "wood", surface="laminate", name=f"floor-{kind}"), 1.0
+    if kind in ("marble", "porcelain", "ceramic", "tile", "stone") and b.surface("marble"):
+        tile = f.get("tile", [0.6, 0.6])
+        # one texture repeat over 2 x 2 tiles, so neighbouring tiles differ; joints are drawn as geometry
+        return b.mat(color, "marble" if kind == "marble" else "ceramic", surface="marble",
+                     uv_m=round(2 * float(tile[0]), 3), name=f"floor-{kind}"), 1.0
     if kind in ("wood", "parquet", "laminate", "vinyl"):
         tx = b.tex(f"planks-{color}", T.planks(color))
         return b.mat("#ffffff", "wood", tex=tx), 1.2
@@ -728,7 +837,22 @@ def build_shell(b, n):
 
     fm, ftm = floor_material(b, fin)
     p = Prim(); mbox(p, 0, W, -0.03, 0, 0, D, ftm)
-    nodes.append(b.node("floor", b.mesh("floor", {fm: p}), extras={"type": "floor", "finish": fin.get("floor", {})}))
+    fprims = {fm: p}
+    f = fin.get("floor", {}) or {}
+    if fm in b.uv_m and f.get("finish", "porcelain") in ("marble", "porcelain", "ceramic", "tile", "stone"):
+        # tile joints, 3 mm, laid from the south-west corner (setting-out not known: see the pack)
+        tw, td = (f.get("tile") or [0.6, 0.6])[:2]
+        g = b.mat(f.get("grout", _darker(f.get("color", "#d8cbb6"), 0.86)), "stone", surface=None, name="grout")
+        gp = fprims.setdefault(g, Prim())
+        x = tw
+        while x < W - 0.01:
+            mbox(gp, x - 0.0015, x + 0.0015, 0, 0.0004, 0, D)
+            x += tw
+        z = td
+        while z < D - 0.01:
+            mbox(gp, 0, W, 0, 0.0004, z - 0.0015, z + 0.0015)
+            z += td
+    nodes.append(b.node("floor", b.mesh("floor", fprims), extras={"type": "floor", "finish": fin.get("floor", {})}))
     slab = b.mat("#8c8780", "stone")
     p = Prim(); mbox(p, -t, W + t, -0.15, -0.03, -t, D + t)
     nodes.append(b.node("slab", b.mesh("slab", {slab: p})))
@@ -1044,12 +1168,42 @@ def merge_asset(b, it, path):
     return holder
 
 
-def build(scene, out_path):
+def contact_shadow(b, it, rugs):
+    """Soft dark patch under a floor piece: grounds it in VR too, where real-time shadows are switched off."""
+    mg = 0.08
+    W2, D2 = it["x1"] - it["x0"] + 2 * mg, it["z1"] - it["z0"] + 2 * mg
+    key = (round(W2, 2), round(D2, 2))
+    size = 48
+    pix = bytearray(size * size * 4)
+    fu, fv = min(0.45, 2.2 * mg / W2), min(0.45, 2.2 * mg / D2)
+
+    def ss(t, w):
+        t = max(0.0, min(1.0, t / w))
+        return t * t * (3 - 2 * t)
+    for yv in range(size):
+        v = (yv + 0.5) / size
+        for xu in range(size):
+            u = (xu + 0.5) / size
+            a = 0.42 * ss(min(u, 1 - u), fu) * ss(min(v, 1 - v), fv)
+            pix[(yv * size + xu) * 4 + 3] = int(a * 255)
+    tx = b.tex(f"shadow-{key}", T.png(size, size, pix, 4))
+    mk = b.mat("#000000", "plaster", tex=tx, alpha=0.999, surface=None, name="contact-shadow")
+    y = 0.0015
+    for r in rugs:
+        if r["x0"] < it["x1"] and it["x0"] < r["x1"] and r["z0"] < it["z1"] and it["z0"] < r["z1"]:
+            y = max(y, r["y1"] + 0.0015)
+    p = Prim()
+    p.box(it["x0"] - mg, it["x1"] + mg, y, y, -(it["z1"] + mg), -(it["z0"] - mg), fit_top=True, faces=("+y",))
+    return {mk: p}
+
+
+def build(scene, out_path, realistic=True):
     n = normalize_scene(scene)
-    b = Builder()
+    b = Builder(realistic)
     root = build_shell(b, n)
     palette = [x for x in ((scene.get("palette") or {}).get(k) for k in ("dominant", "secondary", "accent")) if isinstance(x, str)]
     warnings = []
+    rugs = [i for i in n["items"] if i["type"] == "rug"]
     for it in n["items"]:
         extras = {"type": it["type"], "label": it.get("label", it["id"]), "ref": it.get("ref"),
                   "wall": it.get("wall") if it["mount"] == "wall" else None,
@@ -1065,6 +1219,9 @@ def build(scene, out_path):
                 warnings.append(f"{it['id']}: asset not used ({e}); procedural model instead")
         mesh = b.mesh(it["id"], build_item(b, it, palette))
         root.append(b.node(it["id"], mesh, extras=extras))
+        if realistic and it["mount"] == "floor" and it["y0"] < 0.05 and it["h"] > 0.05 and it["type"] not in ("rug", "curtain"):
+            root.append(b.node(it["id"] + "-shadow", b.mesh(it["id"] + "-shadow", contact_shadow(b, it, rugs)),
+                               extras={"type": "shadow"}))
     root += build_lights(b, n)
     data = b.glb(root)
     d = os.path.dirname(os.path.abspath(out_path))
@@ -1073,4 +1230,5 @@ def build(scene, out_path):
         f.write(data)
     tris = sum(b.accessors[p["indices"]]["count"] // 3 for m in b.meshes for p in m["primitives"] if "indices" in p)
     return {"out": out_path, "bytes": len(data), "triangles": tris, "materials": len(b.materials),
-            "textures": len(b.textures), "lights": len(b.lights), "nodes": len(b.nodes), "warnings": warnings}
+            "textures": len(b.textures), "lights": len(b.lights), "nodes": len(b.nodes),
+            "surfaces": sorted(k for k, v in b._surf.items() if v), "warnings": warnings}

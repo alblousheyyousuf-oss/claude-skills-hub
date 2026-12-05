@@ -1,0 +1,180 @@
+{
+ "wood": {
+  "source": "polyhaven",
+  "id": "oak_veneer_01",
+  "page": "https://polyhaven.com/a/oak_veneer_01",
+  "license": "CC0 1.0 (public domain)",
+  "authors": [
+   "Jenelle van Heerden"
+  ],
+  "size_m": [
+   1.83,
+   1.83
+  ],
+  "mean": 0.55,
+  "contrast_kept": 0.8,
+  "rough_mean": 0.9,
+  "rough_source_mean": 0.53,
+  "normal_scale": 0.6,
+  "use": "furniture wood (preset wood): wardrobes, tables, frames, slats; tinted per item",
+  "files": {
+   "color": "wood_color.jpg",
+   "normal": "wood_normal.jpg",
+   "orm": "wood_orm.jpg"
+  },
+  "fetched": "2026-12-05"
+ },
+ "linen": {
+  "source": "polyhaven",
+  "id": "rough_linen",
+  "page": "https://polyhaven.com/a/rough_linen",
+  "license": "CC0 1.0 (public domain)",
+  "authors": [
+   "Rico Cilliers",
+   "colormass"
+  ],
+  "size_m": [
+   0.271,
+   0.271
+  ],
+  "mean": 0.8,
+  "contrast_kept": 1.0,
+  "rough_mean": 0.9,
+  "rough_source_mean": 0.659,
+  "normal_scale": 1.0,
+  "use": "upholstery, curtains, cushions (preset fabric)",
+  "files": {
+   "color": "linen_color.jpg",
+   "normal": "linen_normal.jpg",
+   "orm": "linen_orm.jpg"
+  },
+  "fetched": "2026-12-05"
+ },
+ "cotton": {
+  "source": "polyhaven",
+  "id": "cotton_jersey",
+  "page": "https://polyhaven.com/a/cotton_jersey",
+  "license": "CC0 1.0 (public domain)",
+  "authors": [
+   "Rico Cilliers",
+   "colormass"
+  ],
+  "size_m": [
+   0.264,
+   0.264
+  ],
+  "mean": 0.85,
+  "contrast_kept": 1.0,
+  "rough_mean": 0.9,
+  "rough_source_mean": 0.802,
+  "normal_scale": 0.8,
+  "use": "bed linen and pillows",
+  "files": {
+   "color": "cotton_color.jpg",
+   "normal": "cotton_normal.jpg",
+   "orm": "cotton_orm.jpg"
+  },
+  "fetched": "2026-12-05"
+ },
+ "leather": {
+  "source": "polyhaven",
+  "id": "leather_white",
+  "page": "https://polyhaven.com/a/leather_white",
+  "license": "CC0 1.0 (public domain)",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   0.3,
+   0.3
+  ],
+  "mean": 0.8,
+  "contrast_kept": 1.0,
+  "rough_mean": 0.9,
+  "rough_source_mean": 0.618,
+  "normal_scale": 0.8,
+  "use": "leather upholstery (preset leather)",
+  "files": {
+   "color": "leather_color.jpg",
+   "normal": "leather_normal.jpg",
+   "orm": "leather_orm.jpg"
+  },
+  "fetched": "2026-12-05"
+ },
+ "plaster": {
+  "source": "polyhaven",
+  "id": "plastered_wall_04",
+  "page": "https://polyhaven.com/a/plastered_wall_04",
+  "license": "CC0 1.0 (public domain)",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "size_m": [
+   3.2,
+   3.2
+  ],
+  "mean": 0.88,
+  "contrast_kept": 0.3,
+  "rough_mean": 0.9,
+  "rough_source_mean": 0.934,
+  "normal_scale": 0.35,
+  "use": "painted walls and ceilings (presets paint, plaster)",
+  "files": {
+   "color": "plaster_color.jpg",
+   "normal": "plaster_normal.jpg",
+   "orm": "plaster_orm.jpg"
+  },
+  "fetched": "2026-12-05"
+ },
+ "laminate": {
+  "source": "polyhaven",
+  "id": "laminate_floor_02",
+  "page": "https://polyhaven.com/a/laminate_floor_02",
+  "license": "CC0 1.0 (public domain)",
+  "authors": [
+   "Charlotte Baglioni",
+   "Dario Barresi"
+  ],
+  "size_m": [
+   1.7,
+   1.7
+  ],
+  "mean": 0.55,
+  "contrast_kept": 1.0,
+  "rough_mean": 0.9,
+  "rough_source_mean": 0.377,
+  "normal_scale": 0.5,
+  "use": "wood, parquet, laminate and vinyl floors",
+  "files": {
+   "color": "laminate_color.jpg",
+   "normal": "laminate_normal.jpg",
+   "orm": "laminate_orm.jpg"
+  },
+  "fetched": "2026-12-05"
+ },
+ "marble": {
+  "source": "ambientcg",
+  "id": "Marble021",
+  "page": "https://ambientcg.com/view?id=Marble021",
+  "license": "CC0 1.0 (public domain)",
+  "authors": [
+   "ambientCG (Lennart Demes)"
+  ],
+  "size_m": [
+   1.0,
+   1.0
+  ],
+  "mean": 0.85,
+  "contrast_kept": 1.0,
+  "rough_mean": 0.9,
+  "rough_source_mean": 0.116,
+  "normal_scale": 0.25,
+  "use": "porcelain, ceramic, marble and stone floors; marble surfaces",
+  "files": {
+   "color": "marble_color.jpg",
+   "normal": "marble_normal.jpg",
+   "orm": "marble_orm.jpg"
+  },
+  "fetched": "2026-12-05"
+ }
+}

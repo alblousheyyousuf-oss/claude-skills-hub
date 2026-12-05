@@ -32,7 +32,7 @@
   "items": [
     {"id": "ac", "type": "box", "label": "مكيف (يبقى)", "wall": "N", "pos": 0.9, "y0": 2.2, "w": 0.9, "d": 0.22, "h": 0.3, "color": "#f4f4f2", "existing": true,
      "material": "plastic", "basis": "user:keep the AC where it is"},
-    {"id": "beam", "type": "box", "label": "جسر السقف", "wall": "N", "pos": 1.875, "y0": 2.6, "w": 3.25, "d": 0.25, "h": 0.3, "color": "#f7f4ef", "existing": true,
+    {"id": "beam", "type": "box", "label": "جسر السقف", "wall": "N", "pos": 1.875, "y0": 2.6, "w": 3.25, "d": 0.25, "h": 0.3, "color": "#f7f4ef", "material": "plaster", "existing": true,
      "basis": "room:bulkhead along the N wall seen in the photos (size assumed)"},
 
     {"id": "ward-1", "type": "wardrobe", "label": "خزانة الطالب 1", "x": 0.0, "z": 0.0, "w": 0.6, "d": 0.98, "h": 1.9, "facing": "E",
@@ -69,7 +69,7 @@
     {"id": "lamp-2", "type": "table-lamp", "label": "مصباح مكتب", "x": 3.27, "z": 1.66, "w": 0.18, "d": 0.18, "h": 0.4, "y0": 0.75, "nestIn": "desk-2",
      "color": "#222222", "material": "metal", "ref": "P6",
      "product": {"name": "IKEA SKURUP work lamp, black", "url": "https://www.ikea.com/om/en/p/skurup-work-lamp-black-00516782/", "price": 5.9, "currency": "OMR"}},
-    {"id": "board-2", "type": "wall-art", "label": "لوحة تثبيت", "wall": "E", "pos": 1.545, "y0": 1.05, "w": 0.6, "h": 0.45, "d": 0.02, "color": "#c9a27c", "ref": "R4"},
+    {"id": "board-2", "type": "box", "label": "لوحة تثبيت قماشية", "wall": "E", "pos": 1.545, "y0": 1.05, "w": 0.6, "h": 0.45, "d": 0.02, "color": "#a8694d", "material": "fabric", "ref": "R4"},
     {"id": "bed-2", "type": "bed", "label": "سرير الطالب 2", "x": 2.52, "z": 1.91, "w": 0.98, "d": 2.09, "h": 0.92, "facing": "S",
      "color": "#e9e2d5", "color2": "#c9a27c", "material": "wood", "ref": "P1",
      "product": {"name": "IKEA TARVA bed frame 90x200, white stained (mattress and slatted base separate)", "url": "https://www.ikea.com/om/en/p/tarva-bed-frame-white-stained-00586204/", "price": 49, "currency": "OMR"}},

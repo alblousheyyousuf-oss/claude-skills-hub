@@ -10,13 +10,13 @@
   check     <scene.json> [--json] [--out F]               layout audit (walls, overlaps, doors, routes, rules)
   plan      <scene.json> [--out BASE] [--mode furniture|setting-out|lighting] [--no-png]
   elevation <scene.json> --wall N|E|S|W [--out BASE]
-  build     <scene.json> [--out out/room.glb]             3D model (glTF binary)
+  build     <scene.json> [--out out/room.glb] [--plain]   3D model (glTF binary), realistic textures by default
   viewer    <scene.json> [--glb F] [--design D] [--out out/viewer]   web/VR viewer folder (open, host, or Quest)
   refsheet  <url> [--out research/refs/R1.jpg] [--max 12]   photos of a reference page on one numbered sheet - needs node + playwright
   preview   <viewerDir> [--out DIR] [--views a,b] [--xr]  headless screenshots (+ WebXR test) - needs node + playwright
   boq       <scene.json> [--out DIR]                      quantities and shopping list (csv + md)
   pack      <scene.json> [--design D] [--out DIR]         execution pack: drawings + schedules + BOQ (index.html)
-  all       <scene.json> [--design D] [--out DIR]         check + build + viewer + pack in one go
+  all       <scene.json> [--design D] [--out DIR] [--plain]  check + build + viewer + pack in one go
 
 Exit codes: 0 ok, 2 findings/errors, 3 invalid input. Pure Python 3.8+; Pillow only for PNGs (grid, zoom, plan PNG).
 """
@@ -166,7 +166,7 @@ def cmd_build(a):
     import rk_glb
     sc, _ = _load_scene(a.scene)
     out = _out(a.out, os.path.join(os.path.dirname(os.path.abspath(a.scene)), "out", "room.glb"))
-    r = rk_glb.build(sc, out)
+    r = rk_glb.build(sc, out, realistic=not a.plain)
     print(json.dumps(r, ensure_ascii=False))
     return r
 
@@ -306,7 +306,7 @@ def cmd_all(a):
     with open(os.path.join(out, "check.json"), "w", encoding="utf-8") as f:
         json.dump(audit, f, ensure_ascii=False, indent=1)
     print(K.format_audit(audit))
-    g = rk_glb.build(sc, os.path.join(out, "room.glb"))
+    g = rk_glb.build(sc, os.path.join(out, "room.glb"), realistic=not getattr(a, "plain", False))
     v = make_viewer(sc, g["out"], os.path.join(out, "viewer"), design)
     p = rk_exec.pack(sc, os.path.join(out, "exec"), design, audit)
     print(json.dumps({"glb": g, "viewer": v["open"], "pack": p["index"], "contact_sheet": p["contact_sheet"]}, ensure_ascii=False))
@@ -325,13 +325,16 @@ def main():
     p = sp.add_parser("check"); p.add_argument("scene"); p.add_argument("--json", action="store_true"); p.add_argument("--out"); p.set_defaults(fn=cmd_check)
     p = sp.add_parser("plan"); p.add_argument("scene"); p.add_argument("--out"); p.add_argument("--mode", default="furniture", choices=["furniture", "setting-out", "lighting"]); p.add_argument("--no-png", action="store_true"); p.set_defaults(fn=cmd_plan)
     p = sp.add_parser("elevation"); p.add_argument("scene"); p.add_argument("--wall", required=True, choices=list("NESW")); p.add_argument("--out"); p.add_argument("--no-png", action="store_true"); p.set_defaults(fn=cmd_elevation)
-    p = sp.add_parser("build"); p.add_argument("scene"); p.add_argument("--out"); p.set_defaults(fn=cmd_build)
+    p = sp.add_parser("build"); p.add_argument("scene"); p.add_argument("--out")
+    p.add_argument("--plain", action="store_true", help="flat colours only (no photo-scanned textures, no contact shadows)")
+    p.set_defaults(fn=cmd_build)
     p = sp.add_parser("viewer"); p.add_argument("scene"); p.add_argument("--glb"); p.add_argument("--design"); p.add_argument("--out"); p.set_defaults(fn=cmd_viewer)
     p = sp.add_parser("refsheet"); p.add_argument("url"); p.add_argument("--out"); p.add_argument("--max", type=int, default=12); p.set_defaults(fn=cmd_refsheet)
     p = sp.add_parser("preview"); p.add_argument("viewer"); p.add_argument("--out"); p.add_argument("--views", default="persp-sw,persp-ne,top,walk-door,walk-far"); p.add_argument("--xr", action="store_true"); p.set_defaults(fn=cmd_preview)
     p = sp.add_parser("boq"); p.add_argument("scene"); p.add_argument("--out"); p.set_defaults(fn=cmd_boq)
     p = sp.add_parser("pack"); p.add_argument("scene"); p.add_argument("--design"); p.add_argument("--out"); p.add_argument("--no-png", action="store_true"); p.set_defaults(fn=cmd_pack)
-    p = sp.add_parser("all"); p.add_argument("scene"); p.add_argument("--design"); p.add_argument("--out"); p.set_defaults(fn=cmd_all)
+    p = sp.add_parser("all"); p.add_argument("scene"); p.add_argument("--design"); p.add_argument("--out")
+    p.add_argument("--plain", action="store_true", help="flat colours in the 3D model"); p.set_defaults(fn=cmd_all)
     a = ap.parse_args()
     try:
         a.fn(a)

@@ -30,6 +30,11 @@ Pure Python 3.8+ (glTF writer, drawings, quantities, measurement). Pillow for PN
 Playwright only for automatic screenshots and the emulated VR test (`preview`) and for looking at a
 reference page's photos (`refsheet`).
 
+Realistic surfaces: the 3D model uses a small library of photo-scanned materials (oak, linen, cotton,
+leather, plaster, marble, laminate; 1.1 MB) in `skills/room-makeover/assets/textures/`, all CC0 from Poly
+Haven and ambientCG (`SOURCE.md` there). `tools/fetch_textures.py` rebuilds it (maintainers only; needs
+network, Pillow, numpy).
+
 ## Install
 
 - From this repository: `./install.sh room` installs the six skills into `~/.claude/skills` (or set `DEST`).

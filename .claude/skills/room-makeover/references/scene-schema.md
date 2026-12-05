@@ -75,6 +75,10 @@ Common fields:
   against a wall.
 - `color` hex; `color2`/`color3` secondary colours; `material`: fabric | wood | lacquer | metal | brass |
   glass | stone | marble | leather | rattan | plastic | ceramic | mirror; `material2` for legs and frames.
+  In the 3D model wood, fabric, leather, marble, paint and plaster get a photo-scanned surface
+  (`assets/textures/`) tinted with `color`; a colour too light for grain stays smooth. Bed linen uses cotton.
+  Wall-panel slats: `slat_w` (0.04) and `slat_gap` (0.015) in m. Floors: porcelain, ceramic, tile, marble and
+  stone get marble-look tiles with 3 mm joints (`grout` colour); wood, parquet, laminate and vinyl get planks.
 - `pattern`: on majlis-seat `sadu`; on rug `sadu | stripes | moroccan | kilim | persian | plain`;
   `pattern_colors` overrides the palette.
 - `style`: tables `legs | plinth | round`; wall-panel `slats | mashrabiya | stone | frames`.
