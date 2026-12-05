@@ -29,7 +29,9 @@ RK="python3 ${CLAUDE_SKILL_DIR}/../room-makeover/scripts/roomkit.py"
 1. **Preconditions**: `$RK check scene.json` with 0 errors; the owner approved the layout (and the 3D, if
    it was built). Fill what the trades need into `scene.json`: paint brand, name and code on each wall
    finish; tile size; wallpaper roll size and pattern repeat; `product` (name, url, price, currency) on
-   furniture and lights; `room.sources` and `tolerance_cm`; extra `contractor_notes`.
+   furniture and lights; `room.sources` and `tolerance_cm`; extra `contractor_notes`. Mark what stays
+   (an AC, a beam, the floor) `"existing": true`, so the BOQ lists it to protect instead of to buy; a
+   ready-made curtain gets a `product` with `unit` ("pair") and is priced per pack, not per metre.
 2. **Generate**: `$RK pack scene.json --design design.json` (all drawings, schedules and BOQ), or the
    single pieces: `$RK plan scene.json --mode setting-out`, `$RK elevation scene.json --wall N`,
    `$RK boq scene.json`.

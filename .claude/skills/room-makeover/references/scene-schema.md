@@ -85,7 +85,10 @@ Common fields:
   generated abstract in the palette is drawn); `frame` = frame width in m.
 - Rug: `wall_to_wall: true` silences RUG-01.
 - Traceability: `ref` (reference id in design.json) or `basis` (`rule:...`, `user:...`, `room:...`).
-- `product`: the real piece to buy; feeds the BOQ (name, url, price, currency, sku).
+- `product`: the real piece to buy; feeds the BOQ (name, url, price, currency, sku; `unit` for packs, e.g.
+  "pair"). A curtain with a `product` is priced per pack, not per metre of fabric.
+- `existing: true`: already in the room and stays (an AC, a beam, a kept bed): drawn and modelled, listed in
+  the BOQ as "existing - keep and protect", never bought. The same flag on `finishes.floor` keeps the floor.
 - `asset`: path to an uncompressed `.glb` of the real product (relative to scene.json); scaled to fit the
   item box (`fit: contain` keeps proportions, `fit: height` matches the height). Assets must face +Z in
   their own file (glTF convention). Draco/meshopt-compressed files are refused: re-export uncompressed.

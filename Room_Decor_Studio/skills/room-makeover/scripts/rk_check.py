@@ -251,17 +251,24 @@ def audit(scene):
                 reach(t["name"], t["x"], t["z"], "target")
             for w in room.get("windows", []) or []:
                 if w.get("operable", True):
-                    o = 0.45
-                    px = w["pos"] if w["wall"] in ("S", "N") else (o if w["wall"] == "W" else W - o)
-                    pz = w["pos"] if w["wall"] in ("W", "E") else (o if w["wall"] == "S" else D - o)
-                    k = idx(*cell(px, pz))
-                    low = next((it for it in items if it["id"] == owner[k]), None) if blocked[k] else None
-                    if low is not None and low.get("h", 1.0) + 0.05 <= w.get("sill", 0.9):
-                        # a low seat or bench under the window (majlis seating, window seat): you reach across it
-                        F.append(_f("INFO", "CIRC-03", f"window {w['id']} is reached across {low['id']} ({low.get('h')} m high, "
-                                                       f"under the {w.get('sill', 0.9)} m sill) - keep handles and curtain cords within reach"))
-                        continue
-                    reach(f"window {w['id']}", px, pz, "window")
+                    # the window is reached anywhere along its width, 45 cm out from the wall
+                    o, hw = 0.45, w.get("width", 1.0) / 2
+                    n_pts = max(1, int(round(hw * 2 / 0.1)))
+                    along = [w["pos"] - hw + 0.05 + a * (2 * hw - 0.1) / max(1, n_pts - 1) for a in range(n_pts)]
+                    if w["wall"] in ("S", "N"):
+                        pts = [(t, o if w["wall"] == "S" else D - o) for t in along]
+                    else:
+                        pts = [(o if w["wall"] == "W" else W - o, t) for t in along]
+                    keys = [idx(*cell(px, pz)) for px, pz in pts if 0 < px < W and 0 < pz < D]
+                    if keys and all(blocked[k] for k in keys):
+                        under = [it for it in items if it["id"] in {owner[k] for k in keys}]
+                        low = min(under, key=lambda it: it.get("h", 1.0)) if under else None
+                        if low is not None and low.get("h", 1.0) + 0.05 <= w.get("sill", 0.9):
+                            # a desk, low seat or bench under the window (majlis seating, window seat): you reach across it
+                            F.append(_f("INFO", "CIRC-03", f"window {w['id']} is reached across {low['id']} ({low.get('h')} m high, "
+                                                           f"under the {w.get('sill', 0.9)} m sill) - keep handles and curtain cords within reach"))
+                            continue
+                    reach(f"window {w['id']}", 0, 0, "window", strip=pts)
             def front_strip(it, dirx, dirz, half_len, depth_max):
                 """Points in a strip beside one face of `it`: up to depth_max out, along its whole length."""
                 lx, lz = -dirz, dirx
@@ -285,8 +292,10 @@ def audit(scene):
                     elif it["type"] != "chair":
                         F.append(_f("WARN", "CIRC-03", f"no free floor in front of {it['id']}"))
                 if it["type"] == "bed":
+                    # a nightstand at the head does not close the side of the bed: you get in further down
+                    stands = tuple(o["id"] for o in items if o["type"] in ("nightstand", "side-table"))
                     for side in _left_right(it["facing"]):
-                        g = free_distance(n, it, side)
+                        g = free_distance(n, it, side, exclude=stands)
                         if g > 0.15:
                             sx2, sz2 = FACING_VEC[side]
                             half_w = it["lw"] / 2

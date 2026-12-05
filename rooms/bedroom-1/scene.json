@@ -1,83 +1,105 @@
 {
   "project": "bedroom-1",
   "units": "m; x west->east, z south->north, origin = SW inner corner",
-  "location": {
-    "country": "",
-    "city": "",
-    "climate": ""
-  },
+  "location": {"country": "Oman", "city": "Muscat", "climate": "hot, humid coast"},
   "room": {
-    "id": "room",
-    "label": "غرفة النوم",
-    "use": "bedroom",
-    "capacity": 0,
-    "size": {
-      "w": 4.0,
-      "d": 4.0
-    },
-    "ceiling": 2.8,
-    "wall_thickness": 0.15,
-    "tolerance_cm": 10,
+    "id": "room", "label": "غرفة سكن طلابي", "use": "bedroom", "capacity": 0,
+    "size": {"w": 3.5, "d": 4.0}, "ceiling": 2.9, "wall_thickness": 0.15, "tolerance_cm": 5,
     "sources": {
-      "size": "TODO: tape / photo + reference / plan scale"
+      "size": "owner, 2026-12-05: length 4.0 m (door wall to AC wall), width 3.5 m - method not stated, taken as +/-5 cm",
+      "orientation": "from the owner's photos: N = AC wall, W = window wall, S = door wall, E = wall with the switch panel",
+      "ceiling": "assumed 2.90 m - photo proportions against the 3.5 m width suggest 2.8-3.0 m",
+      "door": "photos: on the S wall at the E end; width 0.90 and hinge on the E side assumed",
+      "window": "photos: W wall, about level with the foot of the west bed; centre 1.7 m from the S wall +/-40 cm, size assumed 1.0 x 1.2 m",
+      "column": "photos: pilaster in the NW corner, size assumed 25 x 18 cm",
+      "ac": "photos: N wall, high, centre about 0.9 m from the W wall +/-30 cm"
     },
-    "doors": [
-      {
-        "id": "d1",
-        "wall": "S",
-        "pos": 0.6,
-        "width": 0.9,
-        "height": 2.1,
-        "hinge": "start",
-        "opens": "in",
-        "kind": "swing",
-        "main": true
-      }
-    ],
-    "windows": [
-      {
-        "id": "w1",
-        "wall": "N",
-        "pos": 2.0,
-        "width": 1.5,
-        "sill": 0.9,
-        "head": 2.2
-      }
-    ],
-    "fixtures": [],
+    "doors": [{"id": "d1", "wall": "S", "pos": 2.95, "width": 0.9, "height": 2.1, "hinge": "end", "opens": "in", "kind": "swing", "main": true}],
+    "windows": [{"id": "w1", "wall": "W", "pos": 1.7, "width": 1.0, "sill": 0.95, "head": 2.15}],
+    "fixtures": [{"id": "col1", "type": "box", "label": "عمود", "x": 0.0, "z": 3.82, "w": 0.25, "d": 0.18, "h": 2.9}],
     "targets": []
   },
   "finishes": {
-    "floor": {
-      "finish": "porcelain",
-      "color": "#d8cbb6",
-      "tile": [
-        0.6,
-        0.6
-      ],
-      "pattern": "straight"
-    },
+    "floor": {"finish": "porcelain", "color": "#e6e2dc", "tile": [0.8, 0.8], "pattern": "straight", "existing": true, "name": "light porcelain (existing) - tile size not measured"},
     "walls": {
-      "default": {
-        "finish": "paint",
-        "color": "#efe9df"
-      }
+      "default": {"finish": "paint", "color": "#f1ebe1", "name": "warm white, matt - brand and code to choose"},
+      "N": {"finish": "paint", "color": "#b8613f", "name": "terracotta, matt - brand and code to choose"}
     },
-    "ceiling": {
-      "color": "#f6f3ee",
-      "cove": false
-    },
-    "skirting": {
-      "h": 0.1,
-      "color": "#e9e2d6"
-    }
+    "ceiling": {"color": "#f7f4ef", "cove": false},
+    "skirting": {"h": 0.08, "color": "#e3dccf"}
   },
-  "palette": {
-    "dominant": "#efe9df",
-    "secondary": "#c8b89a",
-    "accent": "#9b2d20"
-  },
-  "items": [],
-  "lights": [],
-  "contractor_notes": []
+  "palette": {"dominant": "#f1ebe1", "secondary": "#c9a27c", "accent": "#b8613f"},
+  "items": [
+    {"id": "ac", "type": "box", "label": "مكيف (يبقى)", "wall": "N", "pos": 0.9, "y0": 2.2, "w": 0.9, "d": 0.22, "h": 0.3, "color": "#f4f4f2", "existing": true,
+     "material": "plastic", "basis": "user:keep the AC where it is"},
+    {"id": "beam", "type": "box", "label": "جسر السقف", "wall": "N", "pos": 1.875, "y0": 2.6, "w": 3.25, "d": 0.25, "h": 0.3, "color": "#f7f4ef", "existing": true,
+     "basis": "room:bulkhead along the N wall seen in the photos (size assumed)"},
+
+    {"id": "ward-1", "type": "wardrobe", "label": "خزانة الطالب 1", "x": 0.0, "z": 0.0, "w": 0.6, "d": 0.98, "h": 1.9, "facing": "E",
+     "color": "#c9a27c", "material": "wood", "ref": "P3",
+     "product": {"name": "IKEA ANKARUDDEN wardrobe, sliding doors, oak effect 98x60x190", "url": "https://www.ikea.com/om/en/p/ankarudden-wardrobe-with-sliding-doors-oak-effect-50626250/", "price": 99, "currency": "OMR"}},
+    {"id": "desk-1", "type": "desk", "label": "مكتب الطالب 1", "x": 0.0, "z": 0.98, "w": 0.5, "d": 0.73, "h": 0.75, "facing": "E",
+     "color": "#f4f2ee", "color2": "#f4f2ee", "ref": "P2",
+     "product": {"name": "IKEA MICKE desk, white 73x50", "url": "https://www.ikea.com/om/en/p/micke-desk-white-30213076/", "price": 19.5, "currency": "OMR"}},
+    {"id": "chair-1", "type": "chair", "label": "كرسي مكتب", "x": 0.55, "z": 1.1, "w": 0.5, "d": 0.5, "h": 0.95, "facing": "W",
+     "color": "#2b2b2b", "material": "fabric", "material2": "metal", "ref": "P4",
+     "product": {"name": "IKEA FLINTAN office chair, black", "url": "https://www.ikea.com/om/en/p/flintan-office-chair-black-10489028/", "price": 29, "currency": "OMR"}},
+    {"id": "lamp-1", "type": "table-lamp", "label": "مصباح مكتب", "x": 0.05, "z": 1.45, "w": 0.18, "d": 0.18, "h": 0.4, "y0": 0.75, "nestIn": "desk-1",
+     "color": "#222222", "material": "metal", "ref": "P6",
+     "product": {"name": "IKEA SKURUP work lamp, black", "url": "https://www.ikea.com/om/en/p/skurup-work-lamp-black-00516782/", "price": 5.9, "currency": "OMR"}},
+    {"id": "bed-1", "type": "bed", "label": "سرير الطالب 1", "x": 0.0, "z": 1.71, "w": 0.98, "d": 2.09, "h": 0.92, "facing": "S",
+     "color": "#e9e2d5", "color2": "#c9a27c", "material": "wood", "ref": "P1",
+     "product": {"name": "IKEA TARVA bed frame 90x200, white stained (mattress and slatted base separate)", "url": "https://www.ikea.com/om/en/p/tarva-bed-frame-white-stained-00586204/", "price": 49, "currency": "OMR"}},
+    {"id": "panel-w", "type": "wall-panel", "label": "ألواح خشبية خلف السرير", "wall": "W", "pos": 2.755, "y0": 0.0, "w": 2.09, "h": 0.9, "d": 0.03,
+     "style": "slats", "color": "#c9a27c", "ref": "R1"},
+    {"id": "shelf-w", "type": "wall-shelf", "label": "رف فوق السرير", "wall": "W", "pos": 3.2, "y0": 1.4, "w": 1.1, "d": 0.26, "h": 0.05,
+     "color": "#f4f2ee", "ref": "P5",
+     "product": {"name": "IKEA LACK wall shelf, white 110x26", "url": "https://www.ikea.com/om/en/p/lack-wall-shelf-white-90282180/", "price": 5.9, "currency": "OMR"}},
+    {"id": "ns-1", "type": "nightstand", "label": "طاولة جانبية", "x": 1.02, "z": 3.38, "w": 0.42, "d": 0.4, "h": 0.5, "color": "#c9a27c", "ref": "R3"},
+
+    {"id": "ward-2", "type": "wardrobe", "label": "خزانة الطالب 2", "x": 1.2, "z": 0.0, "w": 0.98, "d": 0.6, "h": 1.9, "facing": "N",
+     "color": "#c9a27c", "material": "wood", "ref": "P3",
+     "product": {"name": "IKEA ANKARUDDEN wardrobe, sliding doors, oak effect 98x60x190", "url": "https://www.ikea.com/om/en/p/ankarudden-wardrobe-with-sliding-doors-oak-effect-50626250/", "price": 99, "currency": "OMR"}},
+    {"id": "desk-2", "type": "desk", "label": "مكتب الطالب 2", "x": 3.0, "z": 1.18, "w": 0.5, "d": 0.73, "h": 0.75, "facing": "W",
+     "color": "#f4f2ee", "color2": "#f4f2ee", "ref": "P2",
+     "product": {"name": "IKEA MICKE desk, white 73x50", "url": "https://www.ikea.com/om/en/p/micke-desk-white-30213076/", "price": 19.5, "currency": "OMR"}},
+    {"id": "chair-2", "type": "chair", "label": "كرسي مكتب", "x": 2.45, "z": 1.3, "w": 0.5, "d": 0.5, "h": 0.95, "facing": "E",
+     "color": "#2b2b2b", "material": "fabric", "material2": "metal", "ref": "P4",
+     "product": {"name": "IKEA FLINTAN office chair, black", "url": "https://www.ikea.com/om/en/p/flintan-office-chair-black-10489028/", "price": 29, "currency": "OMR"}},
+    {"id": "lamp-2", "type": "table-lamp", "label": "مصباح مكتب", "x": 3.27, "z": 1.66, "w": 0.18, "d": 0.18, "h": 0.4, "y0": 0.75, "nestIn": "desk-2",
+     "color": "#222222", "material": "metal", "ref": "P6",
+     "product": {"name": "IKEA SKURUP work lamp, black", "url": "https://www.ikea.com/om/en/p/skurup-work-lamp-black-00516782/", "price": 5.9, "currency": "OMR"}},
+    {"id": "board-2", "type": "wall-art", "label": "لوحة تثبيت", "wall": "E", "pos": 1.545, "y0": 1.05, "w": 0.6, "h": 0.45, "d": 0.02, "color": "#c9a27c", "ref": "R4"},
+    {"id": "bed-2", "type": "bed", "label": "سرير الطالب 2", "x": 2.52, "z": 1.91, "w": 0.98, "d": 2.09, "h": 0.92, "facing": "S",
+     "color": "#e9e2d5", "color2": "#c9a27c", "material": "wood", "ref": "P1",
+     "product": {"name": "IKEA TARVA bed frame 90x200, white stained (mattress and slatted base separate)", "url": "https://www.ikea.com/om/en/p/tarva-bed-frame-white-stained-00586204/", "price": 49, "currency": "OMR"}},
+    {"id": "panel-e", "type": "wall-panel", "label": "ألواح خشبية خلف السرير", "wall": "E", "pos": 2.955, "y0": 0.0, "w": 2.09, "h": 0.9, "d": 0.03,
+     "style": "slats", "color": "#c9a27c", "ref": "R1"},
+    {"id": "shelf-e", "type": "wall-shelf", "label": "رف فوق السرير", "wall": "E", "pos": 3.4, "y0": 1.4, "w": 1.1, "d": 0.26, "h": 0.05,
+     "color": "#f4f2ee", "ref": "P5",
+     "product": {"name": "IKEA LACK wall shelf, white 110x26", "url": "https://www.ikea.com/om/en/p/lack-wall-shelf-white-90282180/", "price": 5.9, "currency": "OMR"}},
+    {"id": "ns-2", "type": "nightstand", "label": "طاولة جانبية", "x": 2.06, "z": 3.6, "w": 0.42, "d": 0.4, "h": 0.5, "color": "#c9a27c", "ref": "R3"},
+
+    {"id": "rug", "type": "rug", "label": "سجادة الممر", "x": 1.085, "z": 1.4, "w": 1.33, "d": 1.95, "pattern": "kilim",
+     "color": "#d9c3a5", "color2": "#b8613f", "color3": "#4f6d6a", "ref": "P8",
+     "product": {"name": "IKEA ELSYSTEM rug, low pile, multicolour 133x195", "url": "https://www.ikea.com/om/en/p/elsystem-rug-low-pile-multicolour-30580922/", "price": 27.9, "currency": "OMR"}},
+    {"id": "curt-w", "type": "curtain", "label": "ستارة معتمة", "wall": "W", "pos": 1.7, "w": 1.6, "y0": 0.8, "h": 1.75, "color": "#e4d7c3", "ref": "P7",
+     "product": {"name": "IKEA KORGMOTT block-out curtains, 1 pair, beige 145x300 (shorten to 175 cm)", "url": "https://www.ikea.com/om/en/p/korgmott-block-out-curtains-1-pair-beige-with-heading-tape-50597158/", "price": 29, "currency": "OMR", "unit": "pair"}}
+  ],
+  "lights": [
+    {"id": "dl1", "type": "downlight", "x": 1.2, "z": 1.2, "lumens": 650, "kelvin": 3500},
+    {"id": "dl2", "type": "downlight", "x": 2.3, "z": 1.2, "lumens": 650, "kelvin": 3500},
+    {"id": "dl3", "type": "downlight", "x": 1.2, "z": 2.9, "lumens": 650, "kelvin": 3500},
+    {"id": "dl4", "type": "downlight", "x": 2.3, "z": 2.9, "lumens": 650, "kelvin": 3500},
+    {"id": "rd1", "type": "wall", "x": 0.06, "z": 3.45, "y": 1.25, "lumens": 300, "kelvin": 3500, "ref": "R4"},
+    {"id": "rd2", "type": "wall", "x": 3.44, "z": 3.65, "y": 1.25, "lumens": 300, "kelvin": 3500, "ref": "R4"},
+    {"id": "tl1", "type": "table-lamp", "x": 0.14, "z": 1.54, "y": 1.1, "lumens": 300, "kelvin": 3500, "ref": "P6"},
+    {"id": "tl2", "type": "table-lamp", "x": 3.36, "z": 1.75, "y": 1.1, "lumens": 300, "kelvin": 3500, "ref": "P6"}
+  ],
+  "contractor_notes": [
+    "Keep the split AC exactly where it is; protect it while painting the north wall and leave 30 cm clear around it for service.",
+    "Remove the ceiling fan and the single ceiling light; make good the ceiling and add four recessed downlights (3500 K) on the existing lighting circuit - electrician to confirm.",
+    "Slat panels 90 cm high along each bed, fixed to the wall; keep them below the window sill. Reading lights over the bed heads need a socket or a wired point.",
+    "Check the switch panel on the east wall stays clear of desk 2 and the door leaf."
+  ]
 }

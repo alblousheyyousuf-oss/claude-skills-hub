@@ -248,6 +248,10 @@ def plan(scene, out_base, png=True, audit=None, mode="furniture", title=None):
             fill = it.get("color") if it["type"] in ("rug",) else TYPE_FILL.get(it["category"], "#cccccc")
             dash = "5 3" if it["mount"] == "wall" or it["y0"] > 1.0 else None
             op = 0.45 if it["type"] == "rug" else (0.85 if mode == "furniture" else 0.5)
+            if dash:
+                # above the floor furniture (shelves, AC, beams): see-through, so what stands below stays readable;
+                # overhead (>= 2 m) is outline only, as drawing convention for things above the cut plane
+                op = 0.0 if it["y0"] >= 2.0 else min(op, 0.35)
             c.rect(X(it["x0"]), Y(it["z1"]), it["w"] * PX, it["d"] * PX, fill, INK if mode != "lighting" else MUTED, 1, dash, op)
             if it["mount"] == "floor" and it["type"] not in SOFT and it["category"] in ("seat", "bed", "storage", "table") and it["type"] not in ("side-table", "coffee-table", "dining-table"):
                 fx, fz = FACING_VEC[it["facing"]]

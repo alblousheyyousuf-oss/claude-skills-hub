@@ -2,32 +2,41 @@
 
 | stage | status | output | approved by owner |
 |---|---|---|---|
-| 1 capture (room-capture) | in progress - blocked on one size | input/photo-1.jpg, photo-2.jpg; research/measure/grid-*.jpg | |
-| 2 research + select (decor-research) | todo - needs the brief | research/notes.md, design.json | |
-| 3 layout (furniture-layout) | todo | scene.json items, out/plan-furniture.png, check | |
-| 4 3D + VR (room-3d-vr) | todo | out/room.glb, out/viewer/, previews | |
-| 5 execution pack (decor-execution-pack) | todo | out/exec/index.html, boq.csv | |
+| 1 capture (room-capture) | provisional | scene.json room: 4.0 x 3.5 m from the owner; ceiling, window, door assumed | size given by owner 2026-12-05 |
+| 2 research + select (decor-research) | provisional | research/notes.md, design.json (A 86, C 72, B 62), major adaptation | style delegated to designer |
+| 3 layout (furniture-layout) | provisional | scene.json items; check: 0 errors, 0 warnings, 1 info; routes 76 cm | |
+| 4 3D + VR (room-3d-vr) | provisional | out/room.glb (0.31 MB, 2.6k tris), out/viewer/, out/previews/ (emulated Quest 3 OK) | |
+| 5 execution pack (decor-execution-pack) | provisional | out/exec/index.html, boq.csv: 11 priced lines = OMR 473.5 | |
 
-## What the two photos show (read by eye, no sizes yet)
-Walls named for the project: N = far wall with the split AC, W = left wall with the window, S = door wall
-(both photos taken from the doorway), E = right wall with the switch/AC controller panel.
-- Door: S wall, at the E end (dark wood frame). Window: W wall, one opening sash, white uPVC, curtain on a
-  rod plus a dark curtain rail; a free-standing clothes rail in front of it.
-- Split AC high on N, ceiling bulkhead/beam along N, a pilaster in the NW corner (floor to beam).
-- Ceiling fan near the middle and one round ceiling light. Large light porcelain tiles, light skirting.
-- Two single beds with upholstered headboards: one along W (head at N), one along E (head at N).
-- photo-1 is portrait, photo-2 landscape and wide-angle (lines bend near the edges).
+"Provisional" = built on the assumptions below; the owner has not yet seen the result.
 
-## Why no measurement yet
-- The beds and curtains hide the floor-wall line of W, N and E in both photos.
-- Only one row of tile joints is readable (3 crossings on one line, photo-1 at (113,1792), (356,1900),
-  (692,2050)); a floor scale needs a second row, and the tile size is unknown.
-- No object of known size (tile, mattress) has been measured.
+## Orientation (from the owner's photos)
+N = AC wall (3.5 m), W = window wall, S = door wall (door at the E end), E = wall with the switch panel.
 
-## Open questions (asked 2026-12-05)
-- Tape: room length and width (wall to wall), ceiling height; or the size of one floor tile.
-- Brief: who the room is for, what stays (beds, AC, fan, curtains), budget (OMR), style likes/dislikes, city.
+## Decisions
+- Option A "two facing study corners in clay and wood": twin TARVA beds along W and E, heads at N;
+  MICKE desk at the foot of each bed (W desk under the window); two ANKARUDDEN sliding wardrobes;
+  terracotta N wall; oak slats 90 cm along each bed; LACK shelf and reading light over each bed;
+  4 downlights + 2 reading lights + 2 desk lamps, all 3500 K (~98 lux average).
+- AC kept where it is (owner). Ceiling fan and single ceiling light removed (designer).
+- First layout failed CIRC-01 (desk 2 chair + plant at the door, < 50 cm): wardrobe 2 moved west,
+  desk 2 and bed 2 moved north, plant dropped.
+
+## To measure on site (before ordering anything made to measure)
+- Ceiling height (assumed 2.90 m) - curtains, slat panels, AC clearance.
+- Window: centre 1.7 m from the S wall +/-40 cm, size 1.0 x 1.2 m, sill 0.95 m - all assumed; desk 1 and the
+  curtain depend on it.
+- Door: width 0.90 m and hinge on the E side assumed; desk 2 must stay clear of the leaf.
+- Pilaster in the NW corner (assumed 25 x 18 cm) - bed 1 stops 2 cm short of it.
+- AC: centre ~0.9 m from the W wall, height ~2.2 m; ceiling beam size assumed 25 x 30 cm.
+- Room 4.0 x 3.5 m: rounded figures; bed 2 + desk 2 + door swing use 3.97 of the 4.0 m E wall length.
+- Floor tile size (assumed 80 x 80) - only matters if tiles must be replaced.
+
+## Open questions for the owner
+- Is the result the change they want? Colours (terracotta wall), wood slats, desk at the bed foot.
+- Two students confirmed? Mattresses and slatted bases to add (not priced yet).
 
 ## Next step
-With one tape length or the tile size: measure from these photos (or new corner photos), write the room
-into scene.json, validate, plan, show the empty-room plan.
+Owner reviews the 3D previews and the plan; then classify any change (minor / moderate / major) and rerun
+from the stage it affects. Rebuild everything with:
+`python3 ../../.claude/skills/room-makeover/scripts/roomkit.py all scene.json --design design.json`

@@ -1,0 +1,31 @@
+{
+ "room": "room",
+ "size": [
+  3.5,
+  4.0,
+  2.9
+ ],
+ "clear_floor_m2": 6.91,
+ "seats": 2,
+ "routes": [
+  {
+   "target": "E side of bed-1",
+   "kind": "bed",
+   "cm": 76
+  },
+  {
+   "target": "W side of bed-2",
+   "kind": "bed",
+   "cm": 76
+  }
+ ],
+ "findings": [
+  {
+   "severity": "INFO",
+   "rule": "CIRC-03",
+   "msg": "window w1 is reached across desk-1 (0.75 m high, under the 0.95 m sill) - keep handles and curtain cords within reach"
+  }
+ ],
+ "errors": 0,
+ "warnings": 0
+}

@@ -44,7 +44,10 @@ def boq(scene):
     area = W * D
     kind = f.get("finish", "porcelain")
     pattern = f.get("pattern", "straight")
-    if kind in ("porcelain", "ceramic", "tile", "marble", "stone"):
+    if f.get("existing"):
+        # the floor stays: nothing to buy, but the contractor must protect it
+        add("floor", f.get("name", kind), f"existing {kind}", round(area, 2), "m2", "existing - keep and protect during the works; nothing to buy")
+    elif kind in ("porcelain", "ceramic", "tile", "marble", "stone"):
         tw, th = (f.get("tile") or [0.6, 0.6])[:2]
         res = RESERVE["tile_diagonal"] if pattern == "diagonal" else (RESERVE["tile_large"] if max(tw, th) >= 1.2 else RESERVE["tile"])
         pcs = math.ceil(area * (1 + res) / ((tw + 0.002) * (th + 0.002)) - 1e-9)
@@ -122,18 +125,30 @@ def boq(scene):
                 metres = widths * (it["h"] + 0.3)
                 note = f"{widths} widths x {(it['h'] + 0.3):.2f} m"
             p = it.get("product") or {}
-            add("textiles", f"{it.get('label', it['id'])} fabric", f"fullness x{fullness}", round(metres, 2), "m", note,
-                p.get("price"), p.get("currency", ""), p.get("url", ""), it.get("ref", ""))
+            if p:
+                # a ready-made product is sold per pack (a pair, a panel): price per pack, never per metre of fabric
+                add("textiles", it.get("label", it["id"]), p.get("name", ""), it.get("qty", 1), p.get("unit", "pcs"),
+                    f"ready-made; hem to a {it['h']:.2f} m drop; needs ~{fab_w:.2f} m of fabric width for fullness x{fullness}",
+                    p.get("price"), p.get("currency", ""), p.get("url", ""), it.get("ref", ""))
+            else:
+                add("textiles", f"{it.get('label', it['id'])} fabric", f"fullness x{fullness}", round(metres, 2), "m", note,
+                    None, "", "", it.get("ref", ""))
             add("textiles", f"{it.get('label', it['id'])} track/rod", "", round(it["lw"] + 0.2, 2), "m", "+10 cm each side")
 
     # furniture, decor, lighting
-    same = {}
+    same, panels_same, kept = {}, {}, []
     for it in n["items"]:
+        if it.get("existing"):
+            kept.append(it)
+            continue
         if it["type"] in ("curtain", "wall-panel"):
             if it["type"] == "wall-panel":
-                add("walls", it.get("label", it["id"]), f"{it.get('style', 'slats')} {it['lw']:.2f} x {it['h']:.2f} m",
-                    round(it["lw"] * it["h"] * 1.1, 2), "m2", "+10% reserve", (it.get("product") or {}).get("price"),
-                    (it.get("product") or {}).get("currency", ""), (it.get("product") or {}).get("url", ""), it.get("ref", ""))
+                pp = it.get("product") or {}
+                key = (it.get("label", it["id"]), f"{it.get('style', 'slats')} {it['lw']:.2f} x {it['h']:.2f} m",
+                       pp.get("price"), pp.get("currency", ""), pp.get("url", ""), it.get("ref", ""))
+                panels_same.setdefault(key, [0.0, []])
+                panels_same[key][0] += it["lw"] * it["h"]
+                panels_same[key][1].append(it["id"])
             continue
         p = it.get("product") or {}
         size = f"{it['lw'] * 100:.0f}x{it['ld'] * 100:.0f}x{it['h'] * 100:.0f} cm"
@@ -143,10 +158,17 @@ def boq(scene):
         same.setdefault(key, [0, []])
         same[key][0] += it.get("qty", 1)
         same[key][1].append(it["id"])
+    for (label, spec, price, currency, url, ref), (m2, ids) in panels_same.items():
+        add("walls", label, spec + (f" x {len(ids)}" if len(ids) > 1 else ""), round(m2 * 1.1, 2), "m2",
+            "+10% reserve" + (f"; {', '.join(ids)}" if len(ids) > 1 else ""), price, currency, url, ref)
     for (sec, label, spec, note, price, currency, url, ref), (qty, ids) in same.items():
         # identical pieces on one line; the ids say where each one goes on the setting-out plan
         add(sec, label, spec, qty, "pcs", "; ".join(x for x in (note, ", ".join(ids) if len(ids) > 1 else "") if x),
             price, currency, url, ref)
+    for it in kept:
+        # already in the room: listed so the contractor protects it, never bought
+        add("existing", it.get("label", it["id"]), f"{it['lw'] * 100:.0f}x{it['ld'] * 100:.0f}x{it['h'] * 100:.0f} cm",
+            it.get("qty", 1), "pcs", "existing - keep in place and protect; not to buy")
     # identical fittings on one line (the supplier quotes per fitting type), ids kept so the plan can be read
     groups = {}
     for l in n["lights"]:
