@@ -5,7 +5,7 @@
 | 1 capture (room-capture) | provisional | scene.json room: 4.0 x 3.5 m from the owner; ceiling, window, door assumed | size given by owner 2026-12-05 |
 | 2 research + select (decor-research) | provisional | research/notes.md, design.json (A 86, C 72, B 62), major adaptation | style delegated to designer |
 | 3 layout (furniture-layout) | provisional | scene.json items; check: 0 errors, 0 warnings, 1 info; routes 76 cm | |
-| 4 3D + VR (room-3d-vr) | provisional | out/room.glb (2.5 MB, 38.6k tris, product forms of the IKEA items, photo-scanned CC0 surfaces incl. painted walls, corner shading), out/viewer/, out/previews/ (emulated Quest 3 OK) | layout approved 2026-12-05 ("excellent"); then asked for realistic textures, real product models, real walls and beds |
+| 4 3D + VR (room-3d-vr) | provisional | out/room.glb (2.5 MB, 38.6k tris, product forms of the IKEA items, photo-scanned CC0 surfaces incl. painted walls, corner shading), out/viewer/, out/previews/ (emulated Quest 3 OK) | layout approved 2026-12-05 ("excellent"); after textures, product forms, walls and beds: 3D approved 2026-12-05 ("yes, I approve") |
 | 5 execution pack (decor-execution-pack) | provisional | out/exec/index.html, boq.csv: 11 priced lines = OMR 473.5 | |
 
 "Provisional" = built on the assumptions below (to measure on site). The owner saw the 3D and approved the layout.
@@ -48,6 +48,7 @@ N = AC wall (3.5 m), W = window wall, S = door wall (door at the E end), E = wal
 - Two students confirmed? Mattresses and slatted bases to add (not priced yet).
 
 ## Next step
-Owner reviews the 3D previews and the plan; then classify any change (minor / moderate / major) and rerun
-from the stage it affects. Rebuild everything with:
+3D approved. Owner opens it on the Quest (viewer zip + room.glb delivered; private route: adb reverse to
+localhost, see room-3d-vr references/vr-delivery.md section 1). Then: measure the "to measure on site" items,
+update scene.json and rerun; the pack (stage 5) is the last gate. Rebuild everything with:
 `python3 ../../.claude/skills/room-makeover/scripts/roomkit.py all scene.json --design design.json`
