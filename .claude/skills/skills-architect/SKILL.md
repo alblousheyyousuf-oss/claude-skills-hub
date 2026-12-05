@@ -1,17 +1,22 @@
-# البرومت الرئيسي: مهندس منظومات المهارات (Agent Skills Architect)
+---
+name: skills-architect
+description: Builds the best set of Claude skills and components for a stated goal. It inventories installed skills, searches GitHub, audits candidates for security, scores them, analyzes capability gaps, then builds, tests and installs what is missing. Run manually with /skills-architect followed by the domain and goal. بناء منظومة مهارات لهدف محدد.
+disable-model-invocation: true
+argument-hint: "[المجال والهدف، مع مثال أو مثالين لطلبات ستطلبها من الوكيل]"
+---
+
+# مهندس منظومات المهارات (Agent Skills Architect)
 
 <task>
-المجال: [اكتب المجال]
+طلب المستخدم: $ARGUMENTS
 
-الهدف: [ماذا يجب أن يستطيع الوكيل فعله بعد انتهائك؟ اكتب مثالين أو ثلاثة لطلبات حقيقية ستطلبها منه]
+استخرج من طلب المستخدم: المجال، والهدف، وأمثلة الطلبات التي سيطلبها من الوكيل، ومكان التثبيت، والتثبيت التلقائي، وأي حدود إضافية. وما لم يذكره يأخذ هذه القيم:
 
-بيئة العمل: [افتراضي: Claude Code]
+- بيئة العمل: Claude Code.
+- مكان التثبيت: project، أي `.claude/skills/` في المشروع الحالي. (البديل: user، أي `~/.claude/skills/`.)
+- التثبيت التلقائي: نعم لما تبنيه أنت، ولا لأي كود من طرف ثالث أو Hook أو MCP قبل موافقة المستخدم.
 
-مكان التثبيت: [project ← ‎.claude/skills/ | user ← ‎~/.claude/skills/ | افتراضي: project]
-
-التثبيت التلقائي: [افتراضي: نعم لما تبنيه أنت، ولا لأي كود من طرف ثالث أو Hook أو MCP قبل موافقتي]
-
-حدود إضافية: [اختياري: لغة المهارات، أدوات ممنوعة، خصوصية، ميزانية…]
+إذا كان طلب المستخدم فارغاً أو لا يذكر هدفاً، فاسأله سؤالاً واحداً: ما المجال والهدف، مع مثال أو مثالين لطلبات حقيقية سيطلبها من الوكيل؟
 </task>
 
 <role>
