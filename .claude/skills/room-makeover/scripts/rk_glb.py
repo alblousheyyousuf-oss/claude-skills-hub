@@ -11,6 +11,7 @@ import os
 import random
 import struct
 
+import rk_models as M
 import rk_tex as T
 from rk_scene import FACING_VEC, normalize_scene
 
@@ -23,7 +24,7 @@ WOOD = "#6b4f3a"
 BRASS = "#b08d57"
 TEX_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "textures")
 # which photo-scanned set (assets/textures/library.json) a preset gets by default; None = smooth
-SURFACE_OF = {"wood": "wood", "fabric": "linen", "leather": "leather", "paint": "plaster", "plaster": "plaster",
+SURFACE_OF = {"wood": "wood", "fabric": "linen", "leather": "leather", "paint": "paint", "plaster": "plaster",
               "marble": "marble", "rattan": "linen"}
 # a set tints the item's colour by colour / set mean; above this ratio the colour is too light to carry
 # grain or weave (white laminate, white lacquer, white sheets): the surface stays smooth instead
@@ -61,7 +62,8 @@ class Prim:
         self.uv += list(uvs)
         self.idx += [o, o + 1, o + 2, o, o + 2, o + 3]
 
-    def box(self, X0, X1, Y0, Y1, Z0, Z1, tex_m=1.0, fit_top=False, faces="all"):
+    def box(self, X0, X1, Y0, Y1, Z0, Z1, tex_m=1.0, fit_top=False, faces="all", rot=False):
+        """rot: turn the texture a quarter on the side faces (grain running up a post instead of across it)."""
         X0, X1 = min(X0, X1), max(X0, X1)
         Z0, Z1 = min(Z0, Z1), max(Z0, Z1)
         s = 1.0 / tex_m
@@ -85,6 +87,8 @@ class Prim:
                 uvs = tuple((p[2] * s, -p[1] * s) for p in (a, b, c, d))
             else:
                 uvs = tuple((p[0] * s, -p[1] * s) for p in (a, b, c, d))
+            if rot and k not in ("+y", "-y"):
+                uvs = tuple((v, u) for u, v in uvs)
             self.quad(a, b, c, d, n, uvs)
 
     def cyl(self, cx, cz, y0, y1, r0, r1=None, seg=16, caps=True):
@@ -154,6 +158,11 @@ class Place:
     def normal(self):
         fx, fz = FACING_VEC[self.f]
         return (fx, 0, -fz)
+
+    def vec(self, lx, lz):
+        """A local direction (x, z) in output space."""
+        a, b = self.pt(lx, lz), self.pt(0, 0)
+        return a[0] - b[0], a[1] - b[1]
 
 
 # ---------------------------------------------------------------- builder
@@ -360,9 +369,32 @@ class ItemMesh:
     def P(self, mk):
         return self.prims.setdefault(mk, Prim())
 
-    def box(self, mk, lx0, lx1, y0, y1, lz0, lz1, tex_m=1.0, fit_top=False):
+    def box(self, mk, lx0, lx1, y0, y1, lz0, lz1, tex_m=1.0, fit_top=False, rot=False):
         X0, X1, Z0, Z1 = self.p.box(lx0, lx1, lz0, lz1)
-        self.P(mk).box(X0, X1, y0, y1, Z0, Z1, tex_m, fit_top)
+        self.P(mk).box(X0, X1, y0, y1, Z0, Z1, tex_m, fit_top, rot=rot)
+
+    def emit(self, mk, verts, norms, uvs, tris):
+        """Local triangles -> output space. The local->glTF map is a mirror (Z = -z), so each triangle's winding
+        is set from its normals rather than trusted: front faces always face the way the normals point."""
+        P = self.P(mk)
+        o = len(P.pos)
+        for (x, y, z), (nx, ny, nz) in zip(verts, norms):
+            X, Z = self.p.pt(x, z)
+            P.pos.append((X, y, Z))
+            a, c = self.p.vec(nx, nz)
+            ln = math.sqrt(a * a + ny * ny + c * c) or 1.0
+            P.nrm.append((a / ln, ny / ln, c / ln))
+        P.uv += list(uvs)
+        pos, nrm = P.pos, P.nrm
+        for i, j, k in tris:
+            A, B, C = pos[o + i], pos[o + j], pos[o + k]
+            ab = (B[0] - A[0], B[1] - A[1], B[2] - A[2])
+            ac = (C[0] - A[0], C[1] - A[1], C[2] - A[2])
+            cr = (ab[1] * ac[2] - ab[2] * ac[1], ab[2] * ac[0] - ab[0] * ac[2], ab[0] * ac[1] - ab[1] * ac[0])
+            ns = [nrm[o + i][q] + nrm[o + j][q] + nrm[o + k][q] for q in range(3)]
+            if cr[0] * ns[0] + cr[1] * ns[1] + cr[2] * ns[2] < 0:
+                j, k = k, j
+            P.idx += [o + i, o + j, o + k]
 
     def cyl(self, mk, lx, lz, y0, y1, r0, r1=None, seg=16, caps=True):
         X, Z = self.p.pt(lx, lz)
@@ -454,6 +486,8 @@ def f_majlis(m, it, b):
 
 
 def f_chair(m, it, b):
+    if it.get("style") == "office":
+        return M.chair_office(m, b, it)
     lw, ld, h = it["lw"], it["ld"], it["h"]
     w = b.mat(_c(it, "color2", it["color"]), it.get("material2", "wood"))
     s = b.mat(it["color"], it.get("material", "fabric"))
@@ -475,6 +509,8 @@ def f_pouf(m, it, b):
 
 
 def f_table(m, it, b):
+    if it.get("style") == "panel-loop":
+        return M.desk_panel_loop(m, b, it)
     lw, ld, h, t = it["lw"], it["ld"], it["h"], it["type"]
     top = b.mat(it["color"], it.get("material", "wood"))
     leg = b.mat(_c(it, "color2", it["color"]), it.get("material2", "wood"))
@@ -498,6 +534,8 @@ def f_table(m, it, b):
 
 
 def f_storage(m, it, b):
+    if it.get("style") == "sliding":
+        return M.wardrobe_sliding(m, b, it)
     lw, ld, h, t = it["lw"], it["ld"], it["h"], it["type"]
     body = b.mat(it["color"], it.get("material", "wood"))
     dark = b.mat(_c(it, "color2", "#2e2620"), "wood")
@@ -535,34 +573,12 @@ def f_storage(m, it, b):
 
 
 def f_bed(m, it, b):
-    lw, ld, h = it["lw"], it["ld"], it["h"]
-    frame = b.mat(_c(it, "color2", "#8a7560"), it.get("material", "fabric"))
-    duvet = b.mat(_c(it, "color", "#f1ede6"), "fabric", surface="cotton")
-    sheet = b.mat("#%02x%02x%02x" % T._mix(T.hex_rgb(_c(it, "color", "#f1ede6")), (250, 249, 246), 0.6), "fabric", surface="cotton")
-    throw = b.mat(_c(it, "color3", "#b9a48a"), "fabric")
-    base_h, mat_h = 0.3, 0.24
-    top = base_h + mat_h
-    m.box(frame, -lw / 2, lw / 2, 0.06, base_h, -ld / 2 + 0.08, ld / 2)
-    m.box(frame, -lw / 2, lw / 2, 0, max(h, 0.9), -ld / 2, -ld / 2 + 0.08)
-    m.box(sheet, -lw / 2 + 0.03, lw / 2 - 0.03, base_h, top, -ld / 2 + 0.09, ld / 2 - 0.02)
-    # duvet: folded back below the pillows, hanging 20 cm over both sides and the foot
-    xo, zf, dz0 = lw / 2 - 0.005, ld / 2 + 0.005, -ld / 2 + 0.62
-    m.box(duvet, -xo, xo, top - 0.005, top + 0.05, dz0, zf)
-    for sgn in (-1, 1):
-        m.box(duvet, sgn * xo - (0.02 if sgn > 0 else 0), sgn * xo + (0.02 if sgn < 0 else 0), top - 0.2, top + 0.05, dz0, zf)
-    m.box(duvet, -xo, xo, top - 0.2, top + 0.05, zf - 0.02, zf)
-    m.box(duvet, -xo + 0.01, xo - 0.01, top + 0.04, top + 0.085, dz0, dz0 + 0.14)  # turned-down fold
-    # throw across the foot, draped over the sides
-    m.box(throw, -xo - 0.006, xo + 0.006, top + 0.05, top + 0.068, ld / 2 - 0.5, zf + 0.006)
-    for sgn in (-1, 1):
-        m.box(throw, sgn * (xo + 0.006) - (0.012 if sgn > 0 else 0), sgn * (xo + 0.006) + (0.012 if sgn < 0 else 0),
-              top - 0.12, top + 0.068, ld / 2 - 0.5, zf + 0.006)
-    # soft pillows: one 70 x 45 across a single bed, two side by side on a wider one
-    n = 1 if lw < 1.3 else 2
-    pw = min(0.7, (lw - 0.1) / n - 0.04)
-    for k in range(n):
-        x = -lw / 2 + 0.05 + (k + 0.5) * (lw - 0.1) / n
-        m.sphere(sheet, x, top + 0.065, -ld / 2 + 0.33, pw / 2, sy=0.13 / pw * 2 / 2, sz=0.45 / pw, seg=18, rings=10)
+    """Frame by style ("box": upholstered, the default; "post-slat": solid-wood posts and slatted headboard),
+    then the same soft bedding on both: fitted sheet, turned-back duvet, throw, pillows (rk_models)."""
+    if it.get("style") == "post-slat":
+        M.bed_post_slat(m, b, it)
+    else:
+        M.bed_box(m, b, it)
 
 
 def f_rug(m, it, b):
@@ -574,20 +590,25 @@ def f_rug(m, it, b):
 
 
 def f_curtain(m, it, b):
+    """Pleated panels hung from a rod (default) or, with heading "tape", from a slim ceiling-style track."""
     lw, h = it["lw"], it["h"]
     sheer = it.get("sheer", False)
-    mk = b.mat(it["color"], "fabric", alpha=0.55 if sheer else None, double=sheer)
-    rod = b.mat(_c(it, "color2", BRASS), "brass")
+    mk = b.mat(it["color"], "fabric", alpha=0.55 if sheer else None, double=True)
     y0, y1 = it["y0"], it["y0"] + h
-    m.box(rod, -lw / 2 - 0.05, lw / 2 + 0.05, y1 - 0.03, y1, 0.02, 0.05)
-    spans = [(-lw / 2, lw / 2)] if it.get("closed") else \
-        [(-lw / 2, -lw / 2 + max(0.3, lw * 0.22)), (lw / 2 - max(0.3, lw * 0.22), lw / 2)]
-    for a, c in spans:
-        n = max(2, int((c - a) / 0.1))
-        fw = (c - a) / n
-        for i in range(n):
-            z0 = -0.05 if i % 2 else -0.02
-            m.box(mk, a + i * fw, a + (i + 1) * fw, y0 + 0.01, y1 - 0.03, z0, z0 + 0.04)
+    if it.get("heading") == "tape":
+        track = b.mat(_c(it, "color2", "#f2f1ee"), "plastic", surface=None)
+        m.box(track, -lw / 2 - 0.04, lw / 2 + 0.04, y1 - 0.022, y1, -0.03, 0.0)
+        top, zc = y1 - 0.024, -0.015
+    else:
+        rod = b.mat(_c(it, "color2", BRASS), "brass")
+        m.box(rod, -lw / 2 - 0.05, lw / 2 + 0.05, y1 - 0.03, y1, 0.02, 0.05)
+        top, zc = y1 - 0.035, 0.0
+    if it.get("closed"):
+        spans, depth = [(-lw / 2, lw / 2)], 0.035
+    else:
+        st = max(0.3, lw * 0.22)
+        spans, depth = [(-lw / 2, -lw / 2 + st), (lw / 2 - st, lw / 2)], 0.06
+    M.curtain_pleats(m, mk, spans, top, y0 + 0.01, zc, depth=depth, seed=sum(map(ord, it["id"])))
 
 
 def f_plant(m, it, b):
@@ -638,6 +659,8 @@ def f_screen(m, it, b):
 
 
 def f_lamp(m, it, b):
+    if it.get("style") == "task":
+        return M.lamp_task(m, b, it)
     metal = b.mat(_c(it, "color2", "#2f2a26"), "metal")
     shade = b.mat(_c(it, "color3", "#efe3cf"), "fabric", emissive="#ffcf8a", strength=1.5)
     h = it["h"]
@@ -680,11 +703,11 @@ def f_wall(m, it, b, palette):
         m.box(frame, -lw / 2, lw / 2, y0, y0 + h, -ld / 2, ld / 2)
         m.front_quad(glass, -lw / 2 + 0.04, lw / 2 - 0.04, y0 + 0.04, y0 + h - 0.04, ld / 2 + 0.001)
     elif t == "wall-shelf":
-        mk = b.mat(it["color"], "wood")
-        m.box(mk, -lw / 2, lw / 2, y0, y0 + max(0.03, h), -ld / 2, ld / 2)
-        dec = b.mat(_c(it, "color3", "#c9b8a2"), "ceramic")
-        for k, x in enumerate((-lw / 3, 0.05, lw / 3)):
-            m.cyl(dec, x, 0, y0 + 0.03, y0 + 0.03 + (0.22, 0.14, 0.18)[k], 0.05 + 0.01 * k, None, 12)
+        mk = b.mat(it["color"], it.get("material", "wood"))
+        th = max(0.03, h)
+        m.box(mk, -lw / 2, lw / 2, y0, y0 + th, -ld / 2, ld / 2)
+        if it.get("decor", True):  # books, a plant, a vase; "decor": false for a bare shelf
+            M.shelf_decor(m, b, it, y0 + th)
     elif t == "wall-panel":
         style = it.get("style", "slats")
         if style == "slats" and b.surface("wood"):
@@ -751,6 +774,8 @@ def build_item(b, it, palette):
                 p.pos = [(x, y + it["y0"], z) for x, y, z in p.pos]
         else:
             LIB[t](m, it, b)
+    elif it.get("style") == "split-ac":
+        M.split_ac(m, b, it)
     else:
         mk = b.mat(it["color"], it.get("material", "wood"))
         m.box(mk, -it["lw"] / 2, it["lw"] / 2, it["y0"], it["y1"], -it["ld"] / 2, it["ld"] / 2)
@@ -857,7 +882,7 @@ def build_shell(b, n):
     p = Prim(); mbox(p, -t, W + t, -0.15, -0.03, -t, D + t)
     nodes.append(b.node("slab", b.mesh("slab", {slab: p})))
     cfin = fin.get("ceiling", {}) or {}
-    cm = b.mat(cfin.get("color", "#f6f3ee"), "plaster")
+    cm = b.mat(cfin.get("color", "#f6f3ee"), "plaster" if cfin.get("finish") == "plaster" else "paint")
     p = Prim(); mbox(p, -t, W + t, C, C + 0.05, -t, D + t)
     cprims = {cm: p}
     if cfin.get("cove"):
@@ -968,6 +993,58 @@ def build_shell(b, n):
         if sky:  # separate node: the viewer shows the daylight backdrop only from inside the room
             nodes.append(b.node(f"sky-{wall}", b.mesh(f"sky-{wall}", sky), extras={"type": "sky", "wall": wall}))
     return nodes
+
+
+def corner_shading(b, n):
+    """Soft darkening where the walls meet the floor, the ceiling and each other: the ambient occlusion a
+    real room shows in its corners, which real-time lights do not compute. Gaps are left at doors and
+    windows. Transparent strips 1-2 mm off the surfaces, one node of type "shadow" (not pickable)."""
+    room = n["room"]
+    W, D, C = room["size"]["w"], room["size"]["d"], n["ceiling"]
+    skh = (n["finishes"].get("skirting") or {}).get("h", 0.1)
+    tx = b.tex("ao-ramp", T.ramp())
+    mats = {k: b.mat("#16120e", "plaster", tex=tx, alpha=a, surface=None, name=f"corner-shade-{k}")
+            for k, a in (("floor", 0.34), ("ceil", 0.2), ("vert", 0.2))}
+    prims = {mk: Prim() for mk in mats.values()}
+    inward = {"S": (0, 0, -1), "N": (0, 0, 1), "W": (1, 0, 0), "E": (-1, 0, 0)}
+
+    def wp(wall, a, y, d):
+        return {"S": (a, y, -d), "N": (a, y, -(D - d)), "W": (d, y, -a), "E": (W - d, y, -a)}[wall]
+
+    def strip(mk, p0, p1, p2, p3, nrm):  # p0-p1 along the junction (u = 0), p3-p2 the faded edge (u = 1)
+        # u stops short of 1: the ramp wraps, and the last texel must not blend with the dark first one
+        prims[mats[mk]].quad(p0, p1, p2, p3, nrm, ((0.01, 0), (0.01, 1), (0.98, 1), (0.98, 0)))
+
+    for wall in ("S", "N", "W", "E"):
+        L = W if wall in ("S", "N") else D
+        ops = [(o["pos"] - o["width"] / 2 - 0.07, o["pos"] + o["width"] / 2 + 0.07, o)
+               for o in (room.get("doors") or []) + (room.get("windows") or []) if o["wall"] == wall]
+        doors = [(a0, a1) for a0, a1, o in ops if o in (room.get("doors") or [])]
+        nv = inward[wall]
+        # floor along the wall, broken at doors
+        cuts = sorted(doors)
+        a = 0.0
+        for a0, a1 in cuts + [(L, L)]:
+            if a0 - a > 0.05:
+                y = 0.0012
+                strip("floor", wp(wall, a, y, 0), wp(wall, a0, y, 0), wp(wall, a0, y, 0.16), wp(wall, a, y, 0.16), (0, 1, 0))
+            a = max(a, a1)
+        # wall and ceiling along the top
+        strip("ceil", wp(wall, 0, C, 0.0015), wp(wall, L, C, 0.0015), wp(wall, L, C - 0.2, 0.0015), wp(wall, 0, C - 0.2, 0.0015), nv)
+        strip("ceil", wp(wall, 0, C - 0.0012, 0), wp(wall, L, C - 0.0012, 0), wp(wall, L, C - 0.0012, 0.2), wp(wall, 0, C - 0.0012, 0.2), (0, -1, 0))
+        # both vertical corners, stopped short of an opening
+        for end in (0.0, L):
+            w = 0.16
+            for a0, a1, o in ops:
+                if end == 0.0 and a0 < w:
+                    w = a0
+                if end == L and a1 > L - w:
+                    w = L - a1
+            if w < 0.05:
+                continue
+            e1 = w if end == 0.0 else L - w
+            strip("vert", wp(wall, end, skh, 0.0015), wp(wall, end, C, 0.0015), wp(wall, e1, C, 0.0015), wp(wall, e1, skh, 0.0015), nv)
+    return b.node("corner-shading", b.mesh("corner-shading", prims), extras={"type": "shadow"})
 
 
 def build_lights(b, n):
@@ -1201,6 +1278,8 @@ def build(scene, out_path, realistic=True):
     n = normalize_scene(scene)
     b = Builder(realistic)
     root = build_shell(b, n)
+    if realistic:
+        root.append(corner_shading(b, n))
     palette = [x for x in ((scene.get("palette") or {}).get(k) for k in ("dominant", "secondary", "accent")) if isinstance(x, str)]
     warnings = []
     rugs = [i for i in n["items"] if i["type"] == "rug"]

@@ -5,7 +5,7 @@
 | 1 capture (room-capture) | provisional | scene.json room: 4.0 x 3.5 m from the owner; ceiling, window, door assumed | size given by owner 2026-12-05 |
 | 2 research + select (decor-research) | provisional | research/notes.md, design.json (A 86, C 72, B 62), major adaptation | style delegated to designer |
 | 3 layout (furniture-layout) | provisional | scene.json items; check: 0 errors, 0 warnings, 1 info; routes 76 cm | |
-| 4 3D + VR (room-3d-vr) | provisional | out/room.glb (1.0 MB, 4.4k tris, photo-scanned CC0 surfaces), out/viewer/, out/previews/ (emulated Quest 3 OK) | layout approved 2026-12-05 ("excellent"); asked for realistic textures |
+| 4 3D + VR (room-3d-vr) | provisional | out/room.glb (2.5 MB, 38.6k tris, product forms of the IKEA items, photo-scanned CC0 surfaces incl. painted walls, corner shading), out/viewer/, out/previews/ (emulated Quest 3 OK) | layout approved 2026-12-05 ("excellent"); then asked for realistic textures, real product models, real walls and beds |
 | 5 execution pack (decor-execution-pack) | provisional | out/exec/index.html, boq.csv: 11 priced lines = OMR 473.5 | |
 
 "Provisional" = built on the assumptions below (to measure on site). The owner saw the 3D and approved the layout.
@@ -23,6 +23,13 @@ N = AC wall (3.5 m), W = window wall, S = door wall (door at the E end), E = wal
   wardrobes, nightstands and slats (real battens), linen curtains and chairs, cotton bedding with soft pillows
   and a draped duvet, plaster walls, marble-look porcelain floor with 3 mm joints, contact shadows,
   reflections. Pinboard over desk 2 became a fabric board (it read as a painting).
+- Owner 2026-12-05: "install the real product models, make the walls and the beds realistic" (minor, stage 4;
+  curtain length also touches stage 5): no licensed IKEA 3D files exist (research/notes.md), so each product
+  is drawn from its published size and photos (TARVA, MICKE, ANKARUDDEN, FLINTAN, SKURUP, LACK, split AC).
+  TARVA shown white-stained as sold in Oman; beds 3 cm off the walls; walls in a scanned matt paint with
+  shading in the corners; soft bedding (fitted sheet, turned-back duvet, throw, pillow); rug in the
+  ELSYSTEM block pattern; curtain on a ceiling track, shortened to 163 cm (sill length) so it clears the
+  desk and the slat panel. Mattresses and slatted bases are modelled but still not priced.
 - First layout failed CIRC-01 (desk 2 chair + plant at the door, < 50 cm): wardrobe 2 moved west,
   desk 2 and bed 2 moved north, plant dropped.
 

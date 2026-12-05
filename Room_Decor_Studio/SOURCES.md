@@ -31,9 +31,13 @@ Dimension & Interior Space*; NKBA planning guidelines; Lifetime Homes; RTINGS/TH
 ## Bundled data (not code)
 
 - Photo-scanned PBR textures in `skills/room-makeover/assets/textures/`: Poly Haven (oak_veneer_01,
-  rough_linen, cotton_jersey, leather_white, plastered_wall_04, laminate_floor_02) and ambientCG (Marble021).
-  All CC0 1.0. Downloaded 2026-12-05 and prepared by `tools/fetch_textures.py`; details in that folder's
-  `SOURCE.md` and `library.json`.
+  coated_pine_02, rough_linen, cotton_jersey, leather_white, beige_wall_001, plastered_wall_04,
+  laminate_floor_02) and ambientCG (Marble021). All CC0 1.0. Downloaded 2026-12-05 and prepared by
+  `tools/fetch_textures.py`; details in that folder's `SOURCE.md` and `library.json`.
+- No manufacturer 3D files are bundled. The product forms in `rk_models.py` are drawn by roomkit from the
+  sizes published on the product pages (IKEA Oman, read 2026-12-05) and proportions seen in their photos.
+  IKEA's own open dataset (github.com/IKEA/IKEA3DAssemblyDataset, CC BY-NC-SA 4.0, 5 products) was checked
+  and not used: non-commercial licence, and none of the products needed.
 
 ## Candidates evaluated and not used as code
 

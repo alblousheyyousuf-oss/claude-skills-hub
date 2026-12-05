@@ -176,5 +176,59 @@
    "orm": "marble_orm.jpg"
   },
   "fetched": "2026-12-05"
+ },
+ "paint": {
+  "source": "polyhaven",
+  "id": "beige_wall_001",
+  "page": "https://polyhaven.com/a/beige_wall_001",
+  "license": "CC0 1.0 (public domain)",
+  "prepared": "34% crop of the 4k maps, made tileable",
+  "authors": [
+   "Dimitrios Savva",
+   "Rico Cilliers"
+  ],
+  "size_m": [
+   1.02,
+   1.02
+  ],
+  "mean": 0.88,
+  "contrast_kept": 1.0,
+  "rough_mean": 0.9,
+  "rough_source_mean": 0.612,
+  "normal_scale": 1.0,
+  "use": "painted walls and ceilings (preset paint)",
+  "files": {
+   "color": "paint_color.jpg",
+   "normal": "paint_normal.jpg",
+   "orm": "paint_orm.jpg"
+  },
+  "fetched": "2026-12-05"
+ },
+ "pine_pale": {
+  "source": "polyhaven",
+  "id": "coated_pine_02",
+  "page": "https://polyhaven.com/a/coated_pine_02",
+  "license": "CC0 1.0 (public domain)",
+  "prepared": "1k maps resized",
+  "authors": [
+   "Charlotte Baglioni",
+   "Jenelle van Heerden"
+  ],
+  "size_m": [
+   1.05,
+   1.05
+  ],
+  "mean": 0.85,
+  "contrast_kept": 0.4,
+  "rough_mean": 0.9,
+  "rough_source_mean": 0.601,
+  "normal_scale": 0.5,
+  "use": "white-stained or pale solid pine (beds, frames): set as an item's surface",
+  "files": {
+   "color": "pine_pale_color.jpg",
+   "normal": "pine_pale_normal.jpg",
+   "orm": "pine_pale_orm.jpg"
+  },
+  "fetched": "2026-12-05"
  }
 }

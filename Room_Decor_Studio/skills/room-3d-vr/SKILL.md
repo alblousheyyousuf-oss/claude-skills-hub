@@ -30,9 +30,10 @@ Build and viewer need only Python. Screenshots and the VR test need Node 18+ and
 2. **Build**: `$RK build scene.json` - prints bytes, triangles, materials, lights, the photo-scanned
    `surfaces` used and warnings (for example an asset that could not be merged). Furniture is drawn from the
    item types; real product models can replace them (step 6). Surfaces are realistic by default: each
-   `material` gets a CC0 photo-scanned set (wood grain, linen weave, plaster, marble; colour + relief +
-   roughness) at its real size, tinted with the item's own colour, plus soft contact shadows that also show
-   in VR. Very light colours stay smooth (white laminate is not grained). `--plain` gives flat colours.
+   `material` gets a CC0 photo-scanned set (wood grain, linen weave, painted wall, marble; colour + relief +
+   roughness) at its real size, tinted with the item's own colour, plus soft contact shadows and shading in
+   the room's corners that also show in VR. Very light colours stay smooth (white laminate is not grained).
+   `--plain` gives flat colours.
    Sources and licence: `room-makeover/assets/textures/SOURCE.md`.
 3. **Viewer**: `$RK viewer scene.json --design design.json` - copies the viewer with the model; clicking a
    piece shows its label, size, reference and product link.
@@ -42,11 +43,15 @@ Build and viewer need only Python. Screenshots and the VR test need Node 18+ and
 5. **Look at the contact sheet** (open the image) and check: nothing floating or sunk into the floor,
    seats facing the right way, nothing through a wall, colours and patterns as the design, light level
    believable (day; add `night-sw` to `--views` for the evening look), the walk view from the door is what
-   the owner was promised. For a close look at surfaces, add a view as a query string without commas, e.g.
-   `--views "view=walk&from=far&yaw=60&pitch=-25&fov=50"`. Fix in `scene.json`, rebuild, preview again.
-6. **Real products (optional)**: set `asset` on an item to an uncompressed `.glb` (from the manufacturer,
-   or a model whose licence allows it). It is scaled into the item's box and turned to its `facing`. Record
-   the licence and credit in the design notes. See `references/vr-delivery.md` section 3.
+   the owner was promised. For a close look at surfaces or one piece, add a view as a query string and
+   separate the views with `;`, e.g. `--views "persp-sw;view=walk&pos=1.6,1.3&yaw=-35&pitch=-24&eye=1.45"`
+   (pos = x,z in metres from the SW corner, yaw 0 = north, 90 = east). Fix in `scene.json`, rebuild, preview again.
+6. **Real products**: for a bought piece, give the item the maker's published size and the product form
+   that matches it (`style`, e.g. a TARVA-type bed `post-slat`, an office chair `office`: table in
+   `room-makeover/references/scene-schema.md` section 4), then compare a close-up with the product photo.
+   A real 3D file replaces the form when its licence allows: `asset` = an uncompressed `.glb`, scaled into
+   the item's box and turned to its `facing`; record source and licence. Retailers' web 3D previews are not
+   licensed for reuse: `references/vr-delivery.md` section 3.
 7. **Deliver**: give the owner the way to open it that fits their device (`references/vr-delivery.md`
    sections 1-2). Ask before publishing anything online.
 

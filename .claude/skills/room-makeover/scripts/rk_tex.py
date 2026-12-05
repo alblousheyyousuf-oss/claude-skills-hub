@@ -162,6 +162,22 @@ def rug(style, colors, size=256, seed=4):
             d = abs(u) + abs(v)
             return c[1] if d < 10 else (c[2] if d < 16 else (c[3] if d < 19 else c[0]))
         return _canvas(size, size, fn)
+    if style == "blocks":  # colour-block patchwork, low pile: a plain field, a fringed block, a striped panel
+        base, c1, c2, c3 = c[0], c[1], c[2], c[3]
+
+        def fn(x, y):
+            u, v = x / (size - 1), y / (size - 1)
+            g = 0.965 + 0.05 * r.random()
+            if 0.6 <= u <= 0.94 and 0.04 <= v <= 0.5:
+                return _shade(c2 if int((v - 0.04) / 0.0418) % 2 == 0 else c3, g)
+            if 0.34 <= u <= 0.96 and 0.62 <= v <= 0.97:
+                return _shade(c3, g)
+            if 0.06 <= u <= 0.66 and 0.17 <= v <= 0.75:
+                if (v < 0.2 or v > 0.72) and int(u * 230) % 3 == 0:  # comb-like woven ends
+                    return _shade(base, g)
+                return _shade(c1, g * (0.93 if int(u * 190) % 4 == 0 else 1.0))
+            return _shade(base, g)
+        return _canvas(size, size, fn)
     if style == "persian":
         def fn(x, y):
             e = min(x, y, size - 1 - x, size - 1 - y)
@@ -181,6 +197,15 @@ def rug(style, colors, size=256, seed=4):
         e = min(x, y, size - 1 - x, size - 1 - y)
         return c[1] if 8 < e < 16 else _shade(c[0], 0.95 + 0.08 * r.random())
     return _canvas(size, size, fn)
+
+
+def ramp(n=64, power=2.0):
+    """Black with alpha falling from 1 at u=0 to 0 at u=1: soft shading where two surfaces meet."""
+    pix = bytearray(n * 2 * 4)
+    for y in range(2):
+        for x in range(n):
+            pix[(y * n + x) * 4 + 3] = int(255 * (1 - x / (n - 1)) ** power)
+    return png(n, 2, pix, 4)
 
 
 # ---------------------------------------------------------------- walls

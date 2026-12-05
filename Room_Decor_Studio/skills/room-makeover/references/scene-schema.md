@@ -77,13 +77,32 @@ Common fields:
   glass | stone | marble | leather | rattan | plastic | ceramic | mirror; `material2` for legs and frames.
   In the 3D model wood, fabric, leather, marble, paint and plaster get a photo-scanned surface
   (`assets/textures/`) tinted with `color`; a colour too light for grain stays smooth. Bed linen uses cotton.
+  `surface` picks another set for an item, e.g. `pine_pale` (white-stained or pale solid pine, used by the
+  `post-slat` bed); `paint` is a real painted wall (roller texture), `plaster` a trowelled one.
   Wall-panel slats: `slat_w` (0.04) and `slat_gap` (0.015) in m. Floors: porcelain, ceramic, tile, marble and
   stone get marble-look tiles with 3 mm joints (`grout` colour); wood, parquet, laminate and vinyl get planks.
-- `pattern`: on majlis-seat `sadu`; on rug `sadu | stripes | moroccan | kilim | persian | plain`;
-  `pattern_colors` overrides the palette.
-- `style`: tables `legs | plinth | round`; wall-panel `slats | mashrabiya | stone | frames`.
+- `pattern`: on majlis-seat `sadu`; on rug `sadu | stripes | moroccan | kilim | persian | blocks | plain`
+  (`blocks` = colour-block patchwork, 4 `pattern_colors`: field, block, stripe, light); `pattern_colors`
+  overrides the palette.
+- `style`: tables `legs | plinth | round`; wall-panel `slats | mashrabiya | stone | frames`. Product forms
+  (rk_models.py), drawn from the item box, which for a bought piece is the maker's published size:
+
+  | type | style | form (example product) | extra fields (default) |
+  |---|---|---|---|
+  | bed | `box` (default) | upholstered base and panel headboard | `mattress_h` (0.22) |
+  | bed | `post-slat` | solid-wood posts, slatted headboard, low footboard, slatted base (IKEA TARVA) | `foot_h` 0.32, `under` 0.20 (free height), `post` 0.055, `slats` 3, `mattress_h` 0.18, `surface` pine_pale |
+  | desk | `panel-loop` | one panel leg, one steel loop leg, drawer, cable outlet (IKEA MICKE) | `loop` right/left as seated, `free_under` 0.63 |
+  | wardrobe | `sliding` | two sliding doors over two drawers, bar handles (IKEA ANKARUDDEN) | `drawers_h` 0.36, `handle_y` [1.0, 1.15] |
+  | chair | `office` | mesh back, padded seat, gas column, 5-star base on castors (IKEA FLINTAN) | `seat_h` 0.48, `base_r` 0.305, `back_h` 0.56 |
+  | table-lamp | `task` | round base, stem bending forward, dome shade (IKEA SKURUP); faces `facing` | - |
+  | box | `split-ac` | indoor unit of a split air-conditioner | - |
+
+  Every bed gets the same soft bedding: fitted sheet on a rounded mattress, a duvet (`color`) draped over
+  the sides and foot with its top turned back, a throw (`color3`) and pillows (`sheet_color`, or a lighter
+  `color`). A wall-shelf is styled with books, a plant and a vase unless `"decor": false`.
 - Seating: `seats` (overrides the per-metre count), `seat_h`, `arms` (true/false), `cushions` (true/false).
-- Curtain: `sheer` (true = see-through), `closed` (true), `fullness`.
+- Curtain: `sheer` (true = see-through), `closed` (true), `heading`: `tape` (on a slim track) or rod
+  (default). Drawn as continuous pleats.
 - TV: `diagonal_in` (TV-01 viewing distance).
 - wall-art / mirror: `image` = PNG or JPG shown on the canvas (only images the owner may use; otherwise a
   generated abstract in the palette is drawn); `frame` = frame width in m.

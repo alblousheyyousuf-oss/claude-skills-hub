@@ -35,3 +35,16 @@ Muscat (R3), R4.jpg = IKEA gallery (R4), R1.jpg = Delft (not used).
   beds (CIRC-01). Wardrobe 2 moved west, desk 2 and bed 2 moved north, plant removed: routes now 76 cm.
 - Not researched: mattresses and slatted bases (TARVA is a frame only), nightstands, slat panels, pinboard,
   light fittings - all on the BOQ without price.
+
+## Product models for the 3D (2026-12-05, after "install the real product models")
+- Product pages P1-P8 re-read for measurements and photos (sizes per page; photo sheets in `research/refs/P1..P8`,
+  private, git-ignored).
+- Manufacturer 3D files: none used. IKEA's product-page 3D/AR files carry no licence that allows reuse, and
+  IKEA's open dataset (github.com/IKEA/IKEA3DAssemblyDataset, CC BY-NC-SA 4.0, non-commercial) holds 5
+  products, none of ours. Community "downloader" pages only scrape those same unlicensed files - not used.
+- Instead each product is drawn by roomkit as a parametric form from the published sizes and the photos
+  (`style` in scene.json): TARVA `post-slat`, MICKE `panel-loop`, ANKARUDDEN `sliding`, FLINTAN `office`,
+  SKURUP `task`; LACK shelves keep the box form with decor. A licensed GLB can replace any of them with `asset`.
+- Observed on the pages: TARVA in Oman is sold white-stained (not natural pine) -> bed colour changed;
+  the KORGMOTT pair is 145x300 cm -> to be shortened to 163 cm (sill length); the earlier hem at 0.8 m
+  cut through the 0.9 m slat panel and the desk.

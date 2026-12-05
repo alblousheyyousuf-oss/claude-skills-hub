@@ -8,12 +8,12 @@
 | walls | paint total (walls) | 2 coats, 10 m2/L | 8.1 | L | - | 36.6 m2 net; + primer ~5 L |
 | ceiling | ceiling paint | #f7f4ef | 3.1 | L | - | 14.00 m2, 2 coats |
 | floor | skirting | 8 cm | 7 | lengths | - | 14.1 m + 5%, 2.4 m lengths; corners/end caps separate |
-| textiles | ستارة معتمة | IKEA KORGMOTT block-out curtains, 1 pair, beige 145x300 (shorten to 175 cm) | 1 | pair | 29 OMR | ready-made; hem to a 1.75 m drop; needs ~3.20 m of fabric width for fullness x2.0 |
+| textiles | ستارة معتمة | IKEA KORGMOTT block-out curtains, 1 pair, beige 145x300 (shorten to 163 cm, sill length) | 1 | pair | 29 OMR | ready-made; hem to a 1.63 m drop; needs ~3.20 m of fabric width for fullness x2.0 |
 | textiles | ستارة معتمة track/rod |  | 1.8 | m | - | +10 cm each side |
 | walls | ألواح خشبية خلف السرير | slats 2.09 x 0.90 m x 2 | 4.14 | m2 | - | +10% reserve; panel-w, panel-e |
 | furniture | خزانة الطالب 1 | IKEA ANKARUDDEN wardrobe, sliding doors, oak effect 98x60x190 98x60x190 cm | 1 | pcs | 99 OMR |  |
 | furniture | مكتب الطالب 1 | IKEA MICKE desk, white 73x50 73x50x75 cm | 1 | pcs | 19.5 OMR |  |
-| furniture | كرسي مكتب | IKEA FLINTAN office chair, black 50x50x95 cm | 2 | pcs | 58 OMR | chair-1, chair-2 |
+| furniture | كرسي مكتب | IKEA FLINTAN office chair, black 50x50x104 cm | 2 | pcs | 58 OMR | chair-1, chair-2 |
 | decor | مصباح مكتب | IKEA SKURUP work lamp, black 18x18x40 cm | 2 | pcs | 11.8 OMR | lamp-1, lamp-2 |
 | furniture | سرير الطالب 1 | IKEA TARVA bed frame 90x200, white stained (mattress and slatted base separate) 98x209x92 cm | 1 | pcs | 49 OMR |  |
 | decor | رف فوق السرير | IKEA LACK wall shelf, white 110x26 110x26x5 cm | 2 | pcs | 11.8 OMR | shelf-w, shelf-e |

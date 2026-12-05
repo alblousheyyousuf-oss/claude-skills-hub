@@ -30,9 +30,11 @@ Pure Python 3.8+ (glTF writer, drawings, quantities, measurement). Pillow for PN
 Playwright only for automatic screenshots and the emulated VR test (`preview`) and for looking at a
 reference page's photos (`refsheet`).
 
-Realistic surfaces: the 3D model uses a small library of photo-scanned materials (oak, linen, cotton,
-leather, plaster, marble, laminate; 1.1 MB) in `skills/room-makeover/assets/textures/`, all CC0 from Poly
-Haven and ambientCG (`SOURCE.md` there). `tools/fetch_textures.py` rebuilds it (maintainers only; needs
+Realistic surfaces: the 3D model uses a small library of photo-scanned materials (oak, white-stained pine,
+linen, cotton, leather, painted wall, plaster, marble, laminate; 1.6 MB) in
+`skills/room-makeover/assets/textures/`, all CC0 from Poly Haven and ambientCG (`SOURCE.md` there).
+Bought pieces can be drawn as product forms (`style`: post-and-slat bed, panel-and-loop desk, sliding-door
+wardrobe, office chair, task lamp...) built to the maker's published sizes. `tools/fetch_textures.py` rebuilds it (maintainers only; needs
 network, Pillow, numpy).
 
 ## Install

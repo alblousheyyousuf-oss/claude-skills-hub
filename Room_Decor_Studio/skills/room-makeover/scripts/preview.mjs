@@ -26,7 +26,9 @@ const VIEWS = {
   'persp-nw': 'view=orbit&az=315&el=38', top: 'view=top', 'walk-door': 'view=walk&from=door',
   'walk-far': 'view=walk&from=far', 'night-sw': 'view=orbit&az=225&el=30&night=1&ceiling=1',
 };
-const views = opt('--views', 'persp-sw,persp-ne,top,walk-door,walk-far').split(',').filter(Boolean);
+// views are separated by ';' when any is given (a query string may then use pos=x,z), else by ','
+const rawViews = opt('--views', 'persp-sw,persp-ne,top,walk-door,walk-far');
+const views = rawViews.split(rawViews.includes(';') ? ';' : ',').filter(Boolean);
 const iwer = opt('--iwer', '');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg' };
 

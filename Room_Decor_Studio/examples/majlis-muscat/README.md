@@ -10,7 +10,7 @@ the measuring could be scored against the truth. Budget, guests and tastes in `d
 | 2 research real examples | decor-research | 4 references + 3 IKEA Oman products, each with url, date and what was seen | run |
 | 2 select + adapt | decor-research | option A 84/100, C 79, B 60; moderate adaptation, 5 changes, each with its reason | run |
 | 3 layout | furniture-layout | 10 seats for 10 guests; routes 85-90 cm; 0 errors, 0 warnings | run |
-| 4 3D + VR | room-3d-vr | room.glb 0.92 MB, 3.9k triangles, photo-scanned CC0 surfaces; emulated Quest 3 session started, teleport OK | run (emulated, no headset) |
+| 4 3D + VR | room-3d-vr | room.glb 1.26 MB, 5.3k triangles, photo-scanned CC0 surfaces and corner shading; emulated Quest 3 session started, teleport OK | run (emulated, no headset) |
 | 5 execution pack | decor-execution-pack | 7 sheets (plans, 4 elevations), BOQ: 3 priced lines = OMR 73.9, 21 lines to price | run |
 
 ## Files

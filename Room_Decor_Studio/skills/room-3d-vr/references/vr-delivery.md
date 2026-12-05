@@ -38,6 +38,11 @@ and product links in `meta.json` are.
 - Where models come from: the manufacturer (some publish 3D files for designers), model libraries with a
   clear licence (CC0, or CC-BY with credit), or a model made for the project. Record source, licence and
   credit for each; do not use models whose licence forbids redistribution if the viewer will be hosted.
+  Retailers' web 3D/AR previews are not a source: checked 2026-12, IKEA publishes no licence for the GLB
+  files its product pages load (third-party "download" scripts exist; using them is not licensed), and its
+  own open dataset (github.com/IKEA/IKEA3DAssemblyDataset) is CC BY-NC-SA 4.0 - non-commercial, share-alike
+  - and holds only 5 products. For a bought piece without a licensed model, use the product forms
+  (`style`, scene-schema section 4): built to the page's published sizes, with details read from its photos.
 - Generated 3D (image-to-3D services) can stand in for a piece when no model exists; check the scale,
   the polygon count and the service's terms, and label it "approximate" for the owner.
 
