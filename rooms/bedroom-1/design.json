@@ -1,0 +1,16 @@
+{
+  "brief": { "room_use": "", "users": "", "location": "", "budget": { "total": 0, "currency": "" }, "likes": [], "avoid": [], "must_keep": [] },
+  "references": [
+    { "id": "R1", "title": "", "url": "https://", "source": "", "kind": "project", "region": "", "accessed": "YYYY-MM-DD",
+      "observed": ["what is actually visible or stated: seating type, materials, colours, lighting, layout"] }
+  ],
+  "options": [
+    { "id": "A", "name": "", "summary": "", "refs": ["R1"],
+      "scores": { "fit": 0, "function": 0, "culture": 0, "taste": 0, "budget": 0, "feasibility": 0 },
+      "evidence": { "fit": "", "function": "", "culture": "", "taste": "", "budget": "", "feasibility": "" } }
+  ],
+  "selected": "A",
+  "adaptation": { "level": "minor", "base_refs": ["R1"], "changes": [ { "what": "", "from_ref": "R1", "why": "" } ] },
+  "palette": { "dominant": "", "secondary": "", "accent": "" },
+  "elements": [ { "key": "seating", "description": "", "refs": ["R1"], "basis": "" } ]
+}

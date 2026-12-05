@@ -1,0 +1,83 @@
+{
+  "project": "bedroom-1",
+  "units": "m; x west->east, z south->north, origin = SW inner corner",
+  "location": {
+    "country": "",
+    "city": "",
+    "climate": ""
+  },
+  "room": {
+    "id": "room",
+    "label": "غرفة النوم",
+    "use": "bedroom",
+    "capacity": 0,
+    "size": {
+      "w": 4.0,
+      "d": 4.0
+    },
+    "ceiling": 2.8,
+    "wall_thickness": 0.15,
+    "tolerance_cm": 10,
+    "sources": {
+      "size": "TODO: tape / photo + reference / plan scale"
+    },
+    "doors": [
+      {
+        "id": "d1",
+        "wall": "S",
+        "pos": 0.6,
+        "width": 0.9,
+        "height": 2.1,
+        "hinge": "start",
+        "opens": "in",
+        "kind": "swing",
+        "main": true
+      }
+    ],
+    "windows": [
+      {
+        "id": "w1",
+        "wall": "N",
+        "pos": 2.0,
+        "width": 1.5,
+        "sill": 0.9,
+        "head": 2.2
+      }
+    ],
+    "fixtures": [],
+    "targets": []
+  },
+  "finishes": {
+    "floor": {
+      "finish": "porcelain",
+      "color": "#d8cbb6",
+      "tile": [
+        0.6,
+        0.6
+      ],
+      "pattern": "straight"
+    },
+    "walls": {
+      "default": {
+        "finish": "paint",
+        "color": "#efe9df"
+      }
+    },
+    "ceiling": {
+      "color": "#f6f3ee",
+      "cove": false
+    },
+    "skirting": {
+      "h": 0.1,
+      "color": "#e9e2d6"
+    }
+  },
+  "palette": {
+    "dominant": "#efe9df",
+    "secondary": "#c8b89a",
+    "accent": "#9b2d20"
+  },
+  "items": [],
+  "lights": [],
+  "contractor_notes": []
+}

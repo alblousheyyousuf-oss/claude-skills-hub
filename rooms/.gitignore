@@ -1,0 +1,6 @@
+# The owner's photos, and images made from them, stay out of git until the owner says otherwise
+*/input/
+*/research/measure/*.jpg
+*/research/measure/*.png
+*/research/refs/
+*/out/viewer/
