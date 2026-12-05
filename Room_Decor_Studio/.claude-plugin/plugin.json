@@ -1,0 +1,8 @@
+{
+  "name": "room-decor-studio",
+  "version": "1.0.0",
+  "description": "Empty room to decorated room: measure from photos or a plan, research real decor examples and choose/adapt them, lay out furniture with an automatic clearance audit, build a 3D/VR model (glTF + WebXR viewer for Meta Quest), and produce execution drawings and a bill of quantities. 6 skills + the roomkit CLI (pure Python). Arabic/English.",
+  "author": { "name": "claude-skills-hub" },
+  "license": "MIT",
+  "keywords": ["interior-design", "decor", "room", "majlis", "floor-plan", "measurement", "3d", "gltf", "webxr", "vr", "quest", "boq", "arabic", "gulf"]
+}
