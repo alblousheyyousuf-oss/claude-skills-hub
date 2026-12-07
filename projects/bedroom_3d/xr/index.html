@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>غرفة النوم الرئيسية — جولة VR</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14110e; overflow: hidden; font: 16px system-ui, "Segoe UI", Tahoma, sans-serif; color: #efe6da; }
+  #panel { position: fixed; top: 16px; right: 16px; max-width: 430px; background: #1d1813e6; border: 1px solid #5a4a3a; border-radius: 12px; padding: 14px 18px; line-height: 1.7; }
+  #panel h1 { font-size: 19px; margin: 0 0 6px; }
+  #panel ul { margin: 6px 0; padding-inline-start: 20px; }
+  #status { color: #d9b98c; }
+  #bar { height: 6px; background: #3a2f25; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  #bar i { display: block; height: 100%; width: 0; background: #d9b98c; transition: width .2s; }
+  #hide { position: fixed; top: 16px; left: 16px; background: #1d1813e6; color: #efe6da; border: 1px solid #5a4a3a; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  #VRButton { font-size: 15px !important; }
+  body.record #panel, body.record #hide, body.record #VRButton { display: none !important; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="panel">
+  <h1>غرفة النوم الرئيسية — 5.20 × 4.60 م</h1>
+  <div id="status">جارٍ تحميل الغرفة…</div>
+  <div id="bar"><i></i></div>
+  <b>في نظارة Meta Quest 3:</b>
+  <ul>
+    <li>اضغط زر <b>ENTER VR</b> أسفل الصفحة.</li>
+    <li><b>عصا التحكم اليسرى:</b> المشي في اتجاه نظرك (سرعة متوسطة 1 م/ث).</li>
+    <li><b>عصا التحكم اليمنى:</b> يمين ويسار للالتفاف 30°، وللأمام ثم الإفلات للانتقال الفوري إلى النقطة التي تشير إليها على الأرض.</li>
+    <li><b>زر A أو X:</b> العودة إلى نقطة البداية عند الباب.</li>
+    <li>تمشي داخل الغرفة ولا تخترق الجدران أو الأثاث.</li>
+  </ul>
+  <b>على الكمبيوتر:</b> اضغط على الصورة ثم استخدم W A S D للمشي والفأرة للنظر، وEsc للخروج من وضع النظر.
+</div>
+<button id="hide">إخفاء</button>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
