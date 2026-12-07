@@ -156,37 +156,129 @@ print('textures...', flush=True)
 T = dict(wood=tex_wood(), linen=tex_linen(), plaster=tex_plaster(), stone=tex_travertine(), floor=tex_floor(),
          rug=tex_rug(), art=tex_art(), tv=tex_mountains(), city=tex_city(), pal=tex_palette())
 T = {k: (v if k == 'pal' else jpg(v)) for k, v in T.items()}
+# ---- real scanned PBR sets (CC0, Poly Haven / ambientCG; run fetch_textures.py once)
+import os
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'textures_src')
+def _ld(name, kind, size, mode='RGB'):
+    p = os.path.join(SRC, name, kind + '.jpg')
+    return Image.open(p).convert(mode).resize((size, size), Image.LANCZOS) if os.path.exists(p) else None
+def gray_albedo(im, level=0.80, contrast=1.0):
+    a = np.asarray(im.convert('L'), np.float32) / 255; a = level + (a - a.mean()) * contrast
+    return to_img(np.repeat(a[..., None], 3, 2))
+def orm_img(name, size, rough_mul=1.0, rough_add=0.0, ao_strength=1.0):
+    r = _ld(name, 'rough', size, 'L'); ao = _ld(name, 'ao', size, 'L')
+    r = np.asarray(r, np.float32) / 255 if r is not None else np.full((size, size), 0.8, np.float32)
+    ao = np.asarray(ao, np.float32) / 255 if ao is not None else np.ones((size, size), np.float32)
+    ao = 1 - (1 - ao) * ao_strength; r = np.clip(r * rough_mul + rough_add, 0.04, 1)
+    return to_img(np.stack([ao, r, np.zeros_like(r)], 2))
+def S(mat_name, src, color=(1, 1, 1), gray=None, csize=1024, nsize=1024, rough_mul=1.0, rough_add=0.0,
+      alpha=1.0, double=False, albedo=None, normal=None, orm=None, ao_strength=1.0):
+    alb = albedo or _ld(src, 'color', csize)
+    if gray is not None and albedo is None: alb = gray_albedo(alb, *gray)
+    kw = dict(name=mat_name, baseColorFactor=[*color, alpha], baseColorTexture=jpg(alb, 90), roughnessFactor=1.0,
+              metallicFactor=0.0, doubleSided=double, normalTexture=jpg(normal or _ld(src, 'normal', nsize), 92))
+    o = jpg(orm or orm_img(src, nsize, rough_mul, rough_add, ao_strength), 92)
+    kw['metallicRoughnessTexture'] = o; kw['occlusionTexture'] = o
+    if alpha < 1: kw['alphaMode'] = 'BLEND'
+    return PBR(**kw)
+
+def height_to_normal(hgt, strength):
+    gy, gx = np.gradient(hgt.astype(np.float32)); nx, ny = -gx * strength, gy * strength
+    n = np.stack([nx, ny, np.ones_like(nx)], 2); n /= np.linalg.norm(n, axis=2, keepdims=True)
+    return to_img(n * 0.5 + 0.5)
+
+def stone_set(size=2048):
+    # polished scan has a flat normal map; the design shows a textured, honed/cleft stone: build relief from
+    # the stone's own tone (veins sit lower), open pores and a soft large-scale undulation
+    c = _ld('travertine_wall', 'color', size); lum = np.asarray(c.convert('L'), np.float32) / 255
+    blur = np.asarray(c.convert('L').filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
+    pores = fbm(size, size, 3, 160, 21, stretch=(1, 3)); pores = np.clip((pores - 0.80) * 5, 0, 1)
+    hgt = 0.6 * blur + 0.25 * fbm(size, size, 6, 3, 22, stretch=(1, 4)) - 0.5 * pores
+    orm = np.asarray(orm_img('travertine_wall', size, 1.0, 0.25), np.float32) / 255
+    orm[..., 0] = np.clip(1 - 0.35 * pores, 0, 1); orm[..., 1] = np.clip(orm[..., 1] + 0.2 * pores, 0, 1)
+    alb = np.asarray(c, np.float32) / 255; g = alb.mean(2, keepdims=True); alb = (g + (alb - g) * 0.35) * (1 - 0.12 * pores)[..., None]
+    return to_img(alb), height_to_normal(hgt, 60.0), to_img(orm)
+
+def floor_set(size=2048):
+    # 1.2 m repeat = two 1.20 x 0.60 honed travertine-look tiles, 3 mm grout grooves
+    c = np.asarray(_ld('travertine_floor', 'color', size), np.float32) / 255
+    g = c.mean(2, keepdims=True); c = g + (c - g) * 0.45                         # calm the beige towards warm grey
+    c = c * np.array((0.93, 0.90, 0.86)) * 0.95
+    lum = np.asarray(_ld('travertine_floor', 'color', size).convert('L').filter(ImageFilter.GaussianBlur(2)), np.float32) / 255
+    nm = np.asarray(height_to_normal(lum + 0.15 * fbm(size, size, 5, 4, 31), 6.0), np.float32) / 255   # honed: faint relief
+    orm = np.asarray(orm_img('travertine_floor', size, 0.55, 0.0), np.float32) / 255
+    gw = max(2, size // 400); half = size // 2
+    for sl in (np.s_[:gw, :], np.s_[half - gw // 2:half + gw - gw // 2, :], np.s_[:, :gw]):
+        c[sl] = (0.42, 0.39, 0.36); orm[sl][..., 1] = 0.95; orm[sl][..., 0] = 0.6
+    # bevel normals at grout edges
+    for rows, sgn in ((np.s_[gw:gw + 2, :], 1), (np.s_[half - gw // 2 - 2:half - gw // 2, :], -1),
+                      (np.s_[half + gw - gw // 2:half + gw - gw // 2 + 2, :], 1), (np.s_[size - 2:, :], -1)):
+        nm[rows][..., 1] = 0.5 + 0.35 * sgn
+    return to_img(c), to_img(nm), to_img(orm)
+
+def rug_set(size=2048):
+    pat = np.asarray(T['rug'].resize((size, size), Image.LANCZOS), np.float32) / 255
+    def tiled(kind, mode):
+        im = _ld('carpet', kind, size // 2, mode); a = np.asarray(im, np.float32) / 255
+        return np.tile(a, (2, 2) + ((1,) if a.ndim == 3 else ()))
+    lum = tiled('color', 'L'); lum = 0.75 + (lum - lum.mean()) * 1.3
+    alb = pat * lum[..., None]
+    rough = np.clip(tiled('rough', 'L') * 1.0 + 0.1, 0, 1); ao = tiled('ao', 'L')
+    return to_img(alb), to_img(tiled('normal', 'RGB')), to_img(np.stack([ao, rough, np.zeros_like(ao)], 2))
+
+def leaf_tex(c_dark, c_light, size=512, seed=40):
+    y, x = np.mgrid[0:size, 0:size] / (size - 1); t = 1 - y                       # t: 0 base -> 1 tip (uv v up)
+    half = 0.48 * np.sin(np.pi * np.clip(t, 0, 1)) ** 0.8 * (1 - 0.25 * t)       # leaf outline (half width)
+    d = np.abs(x - 0.5); inside = d < half
+    vein = np.exp(-((x - 0.5) / 0.012) ** 2)                                     # midrib
+    lat = np.abs(np.sin((t * 9 - d * 6) * np.pi)) ; side = np.exp(-(lat / 0.08) ** 2) * (d < half * 0.9)
+    shade = 0.75 + 0.25 * (1 - d / (half + 1e-3)) + 0.1 * fbm(size, size, 4, 8, seed)
+    col = lerp_col(np.clip(shade - 0.5, 0, 1) * 1.6, c_dark, c_light) * shade[..., None] * 0.9
+    col = col * (1 - 0.15 * side)[..., None] + np.array(c_light) * (0.35 * vein)[..., None]
+    rgba = np.concatenate([np.clip(col, 0, 1), inside[..., None].astype(np.float32)], 2)
+    return Image.fromarray((rgba * 255).astype(np.uint8), 'RGBA')
+def art_normal(size=1024):
+    a = np.asarray(T['art'].convert('L').resize((size, size // 2)), np.float32) / 255
+    weave = np.asarray(_ld('linen', 'normal', 512), np.float32)[:size // 2, :] if _ld('linen', 'normal', 512) is not None else None
+    hgt = 0.5 * a + 0.4 * fbm(size // 2, size, 5, 16, 41)                         # impasto brush relief
+    n = np.asarray(height_to_normal(hgt, 25.0), np.float32) / 255
+    if weave is not None: n = np.clip(n + (np.tile(weave, (1, 2, 1)) / 255 - 0.5) * 0.5, 0, 1)
+    return to_img(n)
+print('PBR sets...', flush=True)
+_f = floor_set(); _r = rug_set(); _s = stone_set()
 MAT = {
-    'wall': M('wall_paint_greige', (0.84, 0.79, 0.73), T['plaster'], 0.92),
-    'ceiling': M('ceiling_paint', (0.93, 0.91, 0.88), T['plaster'], 0.95),
-    'floor': M('floor_porcelain', (1, 1, 1), T['floor'], 0.35),
-    'stone': M('stone_travertine', (1, 1, 1), T['stone'], 0.75),
-    'walnut': M('wood_walnut', (1, 1, 1), T['wood'], 0.55),
+    'wall': S('wall_paint_greige', 'wallpaint', (0.86, 0.81, 0.75), gray=(0.95, 1.0), csize=2048, nsize=1024, rough_mul=1.0),
+    'ceiling': S('ceiling_paint', 'plaster', (0.94, 0.92, 0.89), gray=(0.95, 0.4), csize=1024, rough_mul=1.0),
+    'floor': S('floor_travertine_honed', None, albedo=_f[0], normal=_f[1], orm=_f[2]),
+    'stone': S('stone_travertine_wall', None, (0.84, 0.78, 0.71), albedo=_s[0], normal=_s[1], orm=_s[2]),
+    'walnut': S('wood_walnut_veneer', 'walnut', (0.82, 0.74, 0.68), csize=2048, nsize=1024, rough_mul=0.9),
     'lacquer': M('lacquer_greige', (0.86, 0.82, 0.76), None, 0.45),
-    'fab_bed': M('fabric_linen_beige', (0.80, 0.74, 0.66), T['linen'], 0.95),
-    'fab_white': M('fabric_linen_white', (0.93, 0.90, 0.85), T['linen'], 0.95),
-    'fab_taupe': M('fabric_taupe', (0.55, 0.47, 0.40), T['linen'], 0.95),
-    'fab_brown': M('fabric_throw_brown', (0.36, 0.28, 0.22), T['linen'], 1.0),
-    'drape': M('curtain_drape', (0.50, 0.42, 0.35), T['linen'], 0.95, double=True),
-    'sheer': M('curtain_sheer', (0.96, 0.94, 0.90), T['linen'], 0.9, alpha=0.62, double=True),
-    'rug': M('rug_abstract', (1, 1, 1), T['rug'], 1.0),
+    'fab_bed': S('fabric_linen_beige', 'linen', (0.84, 0.77, 0.68), gray=(0.95, 1.2)),
+    'fab_white': S('fabric_linen_white', 'linen', (0.96, 0.94, 0.90), gray=(0.97, 1.0)),
+    'fab_taupe': S('fabric_velvet_taupe', 'velvet', (0.62, 0.54, 0.46), gray=(0.90, 1.4)),
+    'fab_brown': S('fabric_wool_herringbone_brown', 'herringbone', (0.46, 0.35, 0.27), gray=(0.85, 1.3)),
+    'drape': S('curtain_cotton_drape', 'jersey', (0.55, 0.47, 0.40), gray=(0.9, 1.3), double=True),
+    'sheer': S('curtain_georgette_sheer', 'georgette', (0.98, 0.96, 0.92), gray=(0.97, 0.8), alpha=0.6, double=True),
+    'rug': S('rug_wool_abstract', None, albedo=_r[0], normal=_r[1], orm=_r[2]),
     'metal': M('metal_black', (0.05, 0.05, 0.05), None, 0.4, 0.6),
     'bronze': M('metal_bronze', (0.22, 0.17, 0.12), None, 0.35, 0.8),
     'glass': M('glass_clear', (0.85, 0.92, 0.95), None, 0.05, alpha=0.12),
     'smoke': M('glass_smoked', (0.18, 0.15, 0.12), None, 0.05, alpha=0.38),
     'led': M('led_warm', (1.0, 0.82, 0.6), None, 1.0, emissive=(1.0, 0.68, 0.36)),
     'glow': M('lamp_glow', (1.0, 0.9, 0.75), None, 1.0, emissive=(1.0, 0.78, 0.50), double=True),
-    'art': M('artwork_canvas', (1, 1, 1), T['art'], 0.9),
+    'art': PBR(name='artwork_canvas', baseColorTexture=T['art'], normalTexture=jpg(art_normal(), 92), roughnessFactor=0.85, metallicFactor=0.0),
     'tv': M('tv_screen', (0.6, 0.6, 0.6), T['tv'], 0.15, emissive=(0.75, 0.75, 0.75), etex=T['tv']),
     'city': M('window_view', (0.4, 0.4, 0.4), T['city'], 1.0, emissive=(0.85, 0.85, 0.85), etex=T['city']),
     'screen': M('monitor_screen', (0.03, 0.04, 0.06), None, 0.1, emissive=(0.06, 0.08, 0.12)),
     'pal': M('palette_objects', (1, 1, 1), T['pal'], 0.7),
-    'leaf': M('plant_leaf', (0.20, 0.33, 0.14), None, 0.6, double=True),
-    'leaf_amber': M('dried_leaf_amber', (0.62, 0.38, 0.14), None, 0.7, double=True),
+    'leaf': PBR(name='plant_leaf', baseColorTexture=leaf_tex((0.07, 0.17, 0.05), (0.30, 0.48, 0.18)), roughnessFactor=0.45,
+                metallicFactor=0.0, doubleSided=True, alphaMode='MASK', alphaCutoff=0.5),
+    'leaf_amber': PBR(name='dried_leaf_amber', baseColorTexture=leaf_tex((0.40, 0.20, 0.06), (0.78, 0.52, 0.22), seed=44),
+                      roughnessFactor=0.7, metallicFactor=0.0, doubleSided=True, alphaMode='MASK', alphaCutoff=0.5),
     'twig': M('twig', (0.22, 0.15, 0.10), None, 0.9),
-    'ceramic': M('ceramic_dark', (0.25, 0.19, 0.15), None, 0.35),
-    'mesh': M('chair_mesh', (0.16, 0.16, 0.17), None, 0.8),
-    'door': M('door_walnut', (0.85, 0.85, 0.85), T['wood'], 0.5),
+    'ceramic': S('ceramic_handmade_dark', 'clay', (0.34, 0.27, 0.22), gray=(0.8, 0.8), rough_mul=0.55),
+    'mesh': S('chair_fabric_mesh', 'chairfabric', (0.22, 0.22, 0.23), gray=(0.8, 1.5)),
+    'door': S('door_walnut_veneer', 'walnut', (0.66, 0.58, 0.52), csize=2048, nsize=1024, rough_mul=0.8),
 }
 
 # ---------------------------------------------------------------- geometry primitives
@@ -203,10 +295,11 @@ def trans(t): Mx = np.eye(4); Mx[:3, 3] = t; return Mx
 def rot(axis, deg): return trimesh.transformations.rotation_matrix(math.radians(deg), axis)
 def scale(sx, sy, sz): return np.diag([sx, sy, sz, 1.0])
 
-def quad(o, U, V, tile=1.0):
-    o, U, V = map(lambda a: np.asarray(a, float), (o, U, V))
+def quad(o, U, V, tile=1.0, norm=False):
+    o, U, V = map(lambda a: np.asarray(a, float), (o, U, V)); tile = 1.0
     v = [o, o + U, o + U + V, o + V]; n = np.cross(U, V); n /= np.linalg.norm(n)
     lu, lv = np.linalg.norm(U) / tile, np.linalg.norm(V) / tile
+    if norm: return Part(v, [(0, 1, 2), (0, 2, 3)], [n] * 4, [(0, 0), (1, 0), (1, 1), (0, 1)])
     uv = [(0, 0), (lu, 0), (lu, lv), (0, lv)] if lu >= lv else [(0, 0), (0, lu), (lv, lu), (lv, 0)]
     return Part(v, [(0, 1, 2), (0, 2, 3)], [n] * 4, uv)
 
@@ -235,7 +328,7 @@ def _arc_samples(hh, r, k, mid=4):
 
 def rbox(lo, hi, r=0.03, k=4, tile=1.0, puff=0.0):
     """rounded box (exact rounded edges) with optional top/bottom puff (cushions)."""
-    lo, hi = np.asarray(lo, float), np.asarray(hi, float); c = (lo + hi) / 2; h = (hi - lo) / 2
+    lo, hi = np.asarray(lo, float), np.asarray(hi, float); c = (lo + hi) / 2; h = (hi - lo) / 2; tile = 1.0
     r = min(r, *(h * 0.999)); inner = h - r; E = np.eye(3); parts = []
     samp = [_arc_samples(h[i], r, k) for i in range(3)]
     for a in range(3):
@@ -262,7 +355,7 @@ def rbox(lo, hi, r=0.03, k=4, tile=1.0, puff=0.0):
     return p
 
 def revolve(profile, seg=40, tile=1.0):
-    pr = np.asarray(profile, float); n = len(pr); nr = np.zeros((n, 2))
+    pr = np.asarray(profile, float); n = len(pr); nr = np.zeros((n, 2)); tile = 1.0; circ = 2 * np.pi * max(pr[:, 0].max(), 1e-3)
     for i in range(n):
         same_next = i + 1 < n and np.allclose(pr[i + 1], pr[i]); same_prev = i > 0 and np.allclose(pr[i - 1], pr[i])
         if same_next: d = pr[i] - pr[i - 1]
@@ -273,7 +366,7 @@ def revolve(profile, seg=40, tile=1.0):
     for i in range(n):
         for t in th:
             v.append((pr[i, 0] * math.cos(t), pr[i, 1], pr[i, 0] * math.sin(t)))
-            nn.append((nr[i, 0] * math.cos(t), nr[i, 1], nr[i, 0] * math.sin(t))); uv.append((t / (2 * np.pi), pr[i, 1] / tile))
+            nn.append((nr[i, 0] * math.cos(t), nr[i, 1], nr[i, 0] * math.sin(t))); uv.append((t / (2 * np.pi) * circ, pr[i, 1] / tile))
     f = []; m = seg + 1
     for i in range(n - 1):
         for j in range(seg):
@@ -301,7 +394,7 @@ def pleat(x0, x1, y0, y1, z0, amp, period, nu=None, nv=6, sway=0.0):
             a = amp * (0.75 + 0.25 * (y - y0) / (y1 - y0))
             v.append((x, y, z0 + a * math.sin(k * (x - x0)) + sway * ((y1 - y) / (y1 - y0)) ** 2))
             nn = np.array((-a * k * math.cos(k * (x - x0)), 0, 1.0)); n.append(nn / np.linalg.norm(nn))
-            uv.append(((x - x0) * 3, y * 3))
+            uv.append((x - x0, y))
     f = []; m = nu + 1
     for j in range(nv):
         for i in range(nu):
@@ -317,7 +410,7 @@ def leaf(base, direction, up, length, width):
     v[0] = v[0] + 0; mid = base + d * length * 0.5 + fold
     v = [v[0], v[1], v[2], v[3], mid]
     f = [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)]
-    return Part(v, f, [nrm] * 5, [(0, 0), (1, 0), (1, 1), (0, 1), (0.5, 0.5)])
+    return Part(v, f, [nrm] * 5, [(0.5, 0.0), (0.0, 0.45), (0.5, 1.0), (1.0, 0.45), (0.5, 0.5)])
 
 # ---------------------------------------------------------------- scene assembly
 GROUPS = {}
@@ -356,7 +449,7 @@ for xm in np.linspace(x0, x1, 4):
     add('Window', 'bronze', box((xm - 0.025, y0, -0.12), (xm + 0.025, y1, -0.06)))
 add('Window', 'bronze', box((x0, 2.18, -0.12), (x1, 2.22, -0.06)))
 add('Window', 'glass', quad((x0, y0, -0.09), (x1 - x0, 0, 0), (0, y1 - y0, 0)))
-add('Window_View_City', 'city', quad((-1.0, -1.2, -2.0), (7.2, 0, 0), (0, 4.4, 0)))
+add('Window_View_City', 'city', quad((-1.0, -1.2, -2.0), (7.2, 0, 0), (0, 4.4, 0), norm=True))
 add('Window', 'stone', box((x0 - 0.02, y0 - 0.02, -0.2), (x1 + 0.02, y0, 0.0)))   # sill
 
 # ---- curtains: ceiling track + sheers + side drapes
@@ -376,7 +469,7 @@ for z in (SZ0 - 0.01, SZ1 + 0.002):
     add('Bed_Wall_Feature', 'led', box((0.0, 0, z), (0.02, H, z + 0.008)))
 add('Bed_Wall_Feature', 'led', box((0.0, H - 0.02, SZ0), (0.035, H - 0.01, SZ1)))
 add('Artwork', 'walnut', box((0.03, 1.55, 1.48), (0.065, 2.39, 3.12)))
-add('Artwork', 'art', quad((0.066, 1.57, 3.10), (0, 0, -1.60), (0, 0.80, 0)))
+add('Artwork', 'art', quad((0.066, 1.57, 3.10), (0, 0, -1.60), (0, 0.80, 0), norm=True))
 
 # ---- bed (1.80 x 2.10, platform 0.35, headboard 1.20)
 BZ0, BZ1, BX1 = 1.40, 3.20, 2.30
@@ -473,7 +566,7 @@ for s in range(16):
     for j in range(n_leaf):
         t = j / max(n_leaf - 1, 1); p = p + outd * 0.02 * (1 - t) + np.array((0, -0.045, 0)) * (0.3 + t)
         dirv = RNG.normal(size=3); dirv[1] = abs(dirv[1]) * 0.3; dirv += outd * 1.5
-        add('Plants', 'leaf', leaf(p, dirv, (0, 1, 0), 0.06, 0.045))
+        add('Plants', 'leaf', leaf(p, dirv, (0, 1, 0), 0.065, 0.055))
 # monitor, keyboard, mouse, desk lamp
 MZ = 1.05
 add('Desk_Items', 'metal', box((L - 0.22, 0.76, MZ - 0.10), (L - 0.12, 0.77, MZ + 0.10)))
@@ -514,7 +607,7 @@ add('TV_Unit', 'walnut', box((L - 0.43, 0.53, TZ0 - 0.01), (L, 0.555, TZ1 + 0.01
 add('TV_Unit', 'led', box((L - 0.38, 0.175, TZ0 + 0.03), (L - 0.02, 0.18, TZ1 - 0.03)))
 TVZ = 3.30
 add('TV', 'metal', rbox((L - 0.05, 0.92, TVZ - 0.73), (L - 0.01, 1.76, TVZ + 0.73), r=0.006))
-add('TV', 'tv', quad((L - 0.051, 0.935, TVZ - 0.715), (0, 0, 1.43), (0, 0.81, 0)))
+add('TV', 'tv', quad((L - 0.051, 0.935, TVZ - 0.715), (0, 0, 1.43), (0, 0.81, 0), norm=True))
 add('TV', 'led', box((L - 0.01, 0.95, TVZ - 0.65), (L - 0.002, 1.73, TVZ + 0.65)))
 for z, hh, rr in [(TZ0 + 0.25, 0.30, 0.07), (TZ0 + 0.42, 0.20, 0.06)]:
     add('Decor', 'ceramic', revolve([(0, 0), (rr * 0.6, 0), (rr, hh * 0.4), (rr * 0.5, hh * 0.85), (rr * 0.35, hh), (0, hh)], 28).mv((L - 0.2, 0.555, z)))
@@ -582,7 +675,7 @@ def branch_vase(x, z, height=1.25):
             q = p + d * height / 6 * RNG.uniform(0.7, 1.1)
             add('Plants', 'twig', cyl(p, q, 0.006 * (1 - seg_i / 7), 5))
             for _ in range(3):
-                add('Plants', 'leaf_amber', leaf(q, RNG.normal(size=3) + d * 0.5, (0, 1, 0), 0.05, 0.035))
+                add('Plants', 'leaf_amber', leaf(q, RNG.normal(size=3) + d * 0.5, (0, 1, 0), 0.06, 0.035))
             d = d + RNG.normal(0, 0.25, 3); d[1] = abs(d[1]) + 0.4; d /= np.linalg.norm(d); p = q
 def floor_plant(x, z):
     add('Plants', 'ceramic', revolve([(0, 0), (0.14, 0), (0.17, 0.40), (0.175, 0.42), (0, 0.42)], 36).mv((x, 0, z)))
@@ -591,7 +684,7 @@ def floor_plant(x, z):
         add('Plants', 'twig', cyl((x, 0.40, z), top, 0.006, 5))
         for j in range(6):
             t = 0.4 + 0.6 * j / 5; p = np.array((x, 0.40, z)) * (1 - t) + top * t
-            add('Plants', 'leaf', leaf(p, (math.cos(a + j), 0.5, math.sin(a + j)), (0, 1, 0), 0.16, 0.08))
+            add('Plants', 'leaf', leaf(p, (math.cos(a + j), 0.5, math.sin(a + j)), (0, 1, 0), 0.17, 0.10))
 branch_vase(0.38, 0.45)
 floor_plant(L - 0.25, W - 0.26 + 0.0 if False else 4.42)
 add('Plants', 'ceramic', revolve([(0, 0), (0.07, 0), (0.08, 0.10), (0.0, 0.10)], 24).mv((L - 0.15, 0.76, DZ0 + 0.10)))
@@ -613,10 +706,15 @@ add('Ceiling_Lights', 'metal', box((x0 - 0.2, H - 0.004, 0.32), (x1 + 0.2, H, 0.
 
 # ---------------------------------------------------------------- export
 OFF = np.array((-L / 2, 0, -W / 2))   # centre the room on the origin
+TILE = {'wall': 3.0, 'ceiling': 2.0, 'floor': 1.2, 'stone': 1.2, 'walnut': 1.8, 'door': 1.8, 'fab_bed': 0.27,
+        'fab_white': 0.27, 'fab_taupe': 0.28, 'fab_brown': 0.27, 'drape': 0.26, 'sheer': 0.26, 'ceramic': 0.4, 'mesh': 0.12}
+WOOD = {'walnut', 'door'}
 scene = trimesh.Scene(); tris = 0
 for g, mats in GROUPS.items():
     for mname, parts in mats.items():
         p = merge(parts); tris += len(p.f)
+        if mname in WOOD: p.uv = np.c_[p.uv[:, 1], -p.uv[:, 0]]
+        p.uv = p.uv / TILE.get(mname, 1.0)
         vis = trimesh.visual.TextureVisuals(uv=p.uv, material=MAT[mname])
         mesh = trimesh.Trimesh(p.v + OFF, p.f, vertex_normals=p.n, visual=vis, process=False)
         scene.add_geometry(mesh, geom_name=f'{g}__{mname}', node_name=f'{g}__{mname}')
@@ -640,7 +738,7 @@ def add_lights(glb, lights):
 WARM = [1.0, 0.78, 0.55]
 lights = []
 for zc in (1.03, 3.47):
-    lights.append(({'type': 'point', 'color': WARM, 'intensity': 2.5, 'range': 5}, (0.38, 0.80, zc), None, 'Light_Bedside'))
+    lights.append(({'type': 'point', 'color': WARM, 'intensity': 0.35, 'range': 3}, (0.45, 0.78, zc), None, 'Light_Bedside'))
 lights.append(({'type': 'point', 'color': WARM, 'intensity': 1.2, 'range': 3}, (L - 0.36, 1.05, LZ), None, 'Light_DeskLamp'))
 for (p, aim) in SPOTS:
     a = math.radians(-90); qx = (math.sin(a / 2), 0, 0, math.cos(a / 2))                  # point straight down
